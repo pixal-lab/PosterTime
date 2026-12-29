@@ -32,17 +32,21 @@ describe('modo contrarreloj', () => {
     expect(s.status).toBe('playing');
   });
 
-  it('no descuenta vidas al fallar y suma 1 punto por cada póster bien colocado', () => {
+  it('no descuenta vidas ni agrega errores a la línea al fallar, y suma 1 punto por cada acierto', () => {
     let s = createTimedSession(catalog, 'movies', 'popular', 30, {
       seed: 't-play',
     });
 
+    const initialTimelineLength = s.timeline.length;
     // Forzar un fallo
     const wrongIdx = s.currentCard!.year < s.timeline[0].year ? 1 : 0;
+    const missedCardId = s.currentCard!.id;
     s = placeCurrentCard(s, wrongIdx);
     expect(s.lives).toBe(Number.POSITIVE_INFINITY);
     expect(s.score).toBe(0);
     expect(s.status).toBe('playing');
+    expect(s.timeline).toHaveLength(initialTimelineLength);
+    expect(s.timeline.some((c) => c.id === missedCardId)).toBe(false);
 
     // Acertar los 2 siguientes
     for (let i = 0; i < 2; i++) {
@@ -52,6 +56,7 @@ describe('modo contrarreloj', () => {
     }
     expect(s.score).toBe(2);
     expect(s.lives).toBe(Number.POSITIVE_INFINITY);
+    expect(s.timeline).toHaveLength(initialTimelineLength + 2);
     expect(s.status).toBe('playing');
   });
 

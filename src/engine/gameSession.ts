@@ -170,7 +170,8 @@ export function formatDurationLabel(seconds: number): string {
 /**
  * Resuelve la jugada actual cuando el jugador suelta o pulsa la posición `attemptedIndex`.
  * - Si acierta (incluyendo empates de año): suma 1 punto e inserta en `attemptedIndex`.
- * - Si falla: descuenta 1 vida y reubica automáticamente la carta en su posición cronológica real.
+ * - Si falla: en modo libre/diario descuenta 1 vida y reubica la carta en su posición real;
+ *   en modo Contrarreloj no descuenta vidas ni agrega la carta a la línea de tiempo.
  */
 export function placeCurrentCard(
   state: GameSessionState,
@@ -206,7 +207,10 @@ export function placeCurrentCard(
     : findCorrectInsertIndex(state.timeline, card, attemptedIndex);
 
   const isTimed = state.variant === 'timed';
-  const nextTimeline = insertCardAt(state.timeline, card, correctIndex);
+  const nextTimeline =
+    isTimed && !isCorrect
+      ? state.timeline
+      : insertCardAt(state.timeline, card, correctIndex);
   const nextScore = isCorrect ? state.score + 1 : state.score;
   const nextLives = isCorrect || isTimed ? state.lives : state.lives - 1;
   const nextHistory = [...state.history, isCorrect ? 'hit' : 'miss'] as const;
