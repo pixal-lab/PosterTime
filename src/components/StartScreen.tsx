@@ -1,10 +1,11 @@
 import {
-  Award,
   Film,
   Flame,
+  Heart,
   Layers,
   Play,
   Sparkles,
+  Trophy,
   Tv,
 } from 'lucide-react';
 import type { CatalogManifest, Difficulty, GameMode } from '@/types/media';
@@ -20,6 +21,44 @@ export interface StartScreenProps {
   onStart: () => void;
 }
 
+const SHOWCASE_POSTERS: Record<
+  GameMode,
+  Array<{ year?: number; posterUrl: string }>
+> = {
+  movies: [
+    {
+      year: 2010,
+      posterUrl:
+        'https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg',
+    },
+    {
+      posterUrl:
+        'https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg',
+    },
+    {
+      year: 2014,
+      posterUrl:
+        'https://image.tmdb.org/t/p/w500/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg',
+    },
+  ],
+  anime: [
+    {
+      year: 2006,
+      posterUrl:
+        'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg',
+    },
+    {
+      posterUrl:
+        'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg',
+    },
+    {
+      year: 2019,
+      posterUrl:
+        'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg',
+    },
+  ],
+};
+
 export function StartScreen({
   manifest,
   mode,
@@ -30,172 +69,238 @@ export function StartScreen({
   onDifficultyChange,
   onStart,
 }: StartScreenProps) {
-  const moviesPopularCount = manifest.counts.movies.popular;
   const moviesTotalCount =
     manifest.counts.movies.popular + manifest.counts.movies.extended;
-  const animePopularCount = manifest.counts.anime.popular;
   const animeTotalCount =
     manifest.counts.anime.popular + manifest.counts.anime.extended;
 
   const activePoolCount =
     mode === 'movies'
       ? difficulty === 'popular'
-        ? moviesPopularCount
+        ? manifest.counts.movies.popular
         : moviesTotalCount
       : difficulty === 'popular'
-        ? animePopularCount
+        ? manifest.counts.anime.popular
         : animeTotalCount;
 
+  const showcase = SHOWCASE_POSTERS[mode];
+
   return (
-    <div className="h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/50 via-slate-950 to-slate-950 px-4 py-4 sm:py-6">
-      <div className="flex-1 min-h-0 flex items-center justify-center">
-        <div className="w-full max-w-lg rounded-3xl border border-slate-800/90 bg-slate-900/80 p-5 sm:p-7 shadow-2xl backdrop-blur-md">
-          <div className="text-center mb-5 sm:mb-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300 mb-2.5">
-              <Sparkles className="h-3.5 w-3.5" />
-              Desafío Cronológico Visual
+    <div className="relative h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-slate-950 px-4 py-3 sm:py-5">
+      {/* Iluminación ambiental de fondo */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+          mode === 'movies'
+            ? 'bg-[radial-gradient(circle_at_50%_18%,_rgba(99,102,241,0.28),_rgba(15,23,42,0)_62%)]'
+            : 'bg-[radial-gradient(circle_at_50%_18%,_rgba(192,132,252,0.28),_rgba(15,23,42,0)_62%)]'
+        }`}
+      />
+
+      <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center max-w-md w-full mx-auto">
+        {/* Vitrina visual en abanico de 3 pósteres */}
+        <div
+          aria-hidden="true"
+          className="relative flex items-center justify-center mb-4 sm:mb-6 h-32 sm:h-40 select-none"
+        >
+          {/* Carta izquierda con año */}
+          <div className="w-20 sm:w-24 aspect-[2/3] rounded-xl border border-slate-700/80 bg-slate-900 shadow-xl overflow-hidden -rotate-12 -mr-4 opacity-85 transition-transform duration-300">
+            <img
+              src={showcase[0].posterUrl}
+              alt=""
+              className="h-full w-full object-cover"
+            />
+            <span className="absolute top-1.5 left-1.5 rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[10px] font-extrabold text-indigo-300">
+              {showcase[0].year}
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-2">
-              Poster<span className="text-indigo-400">Time</span>
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-              Ubica cada póster en su año correcto dentro de la línea de tiempo.
-              Consigue <strong className="text-white">10 aciertos</strong> antes
-              de agotar tus <strong className="text-rose-400">3 vidas</strong>.
-            </p>
           </div>
 
-          <div className="space-y-4 sm:space-y-5">
-            {/* Selector de categoría */}
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                <Layers className="h-3.5 w-3.5 text-indigo-400" />
-                Elige categoría
+          {/* Carta central destacada (misteriosa) */}
+          <div className="relative z-10 w-24 sm:w-28 aspect-[2/3] rounded-2xl border-2 border-indigo-400 bg-slate-900 shadow-2xl shadow-indigo-500/30 overflow-hidden scale-105 transition-transform duration-300">
+            <img
+              src={showcase[1].posterUrl}
+              alt=""
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-indigo-950/75 via-transparent to-transparent flex items-end justify-center pb-2">
+              <span className="inline-flex items-center justify-center rounded-full bg-indigo-500 p-1.5 text-white shadow-lg">
+                <Sparkles className="h-3.5 w-3.5" />
               </span>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  aria-pressed={mode === 'movies'}
-                  onClick={() => onModeChange('movies')}
-                  className={`flex flex-col items-center gap-1.5 rounded-2xl border p-3 sm:p-4 text-center transition-all cursor-pointer ${
-                    mode === 'movies'
-                      ? 'border-indigo-500 bg-indigo-500/15 text-white shadow-lg shadow-indigo-500/10'
-                      : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
-                  }`}
-                >
-                  <Film
-                    className={`h-6 w-6 sm:h-7 sm:w-7 ${mode === 'movies' ? 'text-indigo-400' : 'text-slate-500'}`}
-                  />
-                  <div>
-                    <p className="font-semibold text-sm sm:text-base">
-                      Películas
-                    </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      {moviesTotalCount} títulos
-                    </p>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  aria-pressed={mode === 'anime'}
-                  onClick={() => onModeChange('anime')}
-                  className={`flex flex-col items-center gap-1.5 rounded-2xl border p-3 sm:p-4 text-center transition-all cursor-pointer ${
-                    mode === 'anime'
-                      ? 'border-indigo-500 bg-indigo-500/15 text-white shadow-lg shadow-indigo-500/10'
-                      : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
-                  }`}
-                >
-                  <Tv
-                    className={`h-6 w-6 sm:h-7 sm:w-7 ${mode === 'anime' ? 'text-indigo-400' : 'text-slate-500'}`}
-                  />
-                  <div>
-                    <p className="font-semibold text-sm sm:text-base">
-                      Series de Anime
-                    </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      {animeTotalCount} series TV
-                    </p>
-                  </div>
-                </button>
-              </div>
             </div>
+          </div>
 
-            {/* Selector de dificultad */}
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                <Award className="h-3.5 w-3.5 text-indigo-400" />
-                Dificultad del mazo
-              </span>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  aria-pressed={difficulty === 'popular'}
-                  onClick={() => onDifficultyChange('popular')}
-                  className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                    difficulty === 'popular'
-                      ? 'border-emerald-500/80 bg-emerald-500/10 text-white'
-                      : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
-                  }`}
-                >
-                  <p className="inline-flex items-center gap-1.5 font-semibold text-sm">
-                    <Flame className="h-4 w-4 text-emerald-400 shrink-0" />
-                    Populares
-                  </p>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    Clásicos y éxitos reconocidos
-                  </p>
-                </button>
+          {/* Carta derecha con año */}
+          <div className="w-20 sm:w-24 aspect-[2/3] rounded-xl border border-slate-700/80 bg-slate-900 shadow-xl overflow-hidden rotate-12 -ml-4 opacity-85 transition-transform duration-300">
+            <img
+              src={showcase[2].posterUrl}
+              alt=""
+              className="h-full w-full object-cover"
+            />
+            <span className="absolute top-1.5 right-1.5 rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[10px] font-extrabold text-indigo-300">
+              {showcase[2].year}
+            </span>
+          </div>
+        </div>
 
-                <button
-                  type="button"
-                  aria-pressed={difficulty === 'all'}
-                  onClick={() => onDifficultyChange('all')}
-                  className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                    difficulty === 'all'
-                      ? 'border-amber-500/80 bg-amber-500/10 text-white'
-                      : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
-                  }`}
-                >
-                  <p className="inline-flex items-center gap-1.5 font-semibold text-sm">
-                    <Layers className="h-4 w-4 text-amber-400 shrink-0" />
-                    Todo
-                  </p>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    Catálogo completo curado
-                  </p>
-                </button>
-              </div>
-            </div>
+        {/* Marca y propuesta de valor directa */}
+        <div className="text-center mb-5">
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white">
+            Poster
+            <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-amber-300 bg-clip-text text-transparent">
+              Time
+            </span>
+          </h1>
+          <p className="mt-1.5 text-sm sm:text-base font-medium text-slate-300">
+            Ordena cada estreno en la historia
+          </p>
 
-            {errorMessage && (
+          {/* Reglas visuales instantáneas con iconos */}
+          <div className="mt-3 inline-flex items-center gap-3 rounded-full border border-slate-800/90 bg-slate-900/75 px-4 py-1.5 text-xs font-semibold text-slate-200 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5">
+              <Trophy className="h-3.5 w-3.5 text-amber-400" />
+              <span>10</span>
+            </span>
+            <span className="h-3.5 w-px bg-slate-800" />
+            <span className="inline-flex items-center gap-1.5">
+              <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
+              <span>3</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Panel comercial de selección y CTA */}
+        <div className="w-full rounded-3xl border border-slate-800/90 bg-slate-900/75 p-4 sm:p-5 shadow-2xl backdrop-blur-md space-y-3.5">
+          {/* Tarjetas de modo */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              aria-pressed={mode === 'movies'}
+              onClick={() => onModeChange('movies')}
+              className={`group relative flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                mode === 'movies'
+                  ? 'border-indigo-400 bg-gradient-to-br from-indigo-500/25 to-slate-900 text-white shadow-lg shadow-indigo-500/15'
+                  : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+              }`}
+            >
               <div
-                role="alert"
-                className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200"
+                className={`rounded-xl p-2.5 transition-colors ${
+                  mode === 'movies'
+                    ? 'bg-indigo-500 text-white'
+                    : 'bg-slate-900 text-slate-400 group-hover:text-slate-200'
+                }`}
               >
-                {errorMessage}
+                <Film className="h-5 w-5" />
               </div>
-            )}
+              <div className="min-w-0">
+                <p className="font-bold text-sm sm:text-base leading-tight">
+                  Películas
+                </p>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  {moviesTotalCount}
+                </p>
+              </div>
+            </button>
 
             <button
               type="button"
-              disabled={isLoading || activePoolCount < 2}
-              onClick={onStart}
-              className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-indigo-600/25 transition-all cursor-pointer"
+              aria-pressed={mode === 'anime'}
+              onClick={() => onModeChange('anime')}
+              className={`group relative flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                mode === 'anime'
+                  ? 'border-violet-400 bg-gradient-to-br from-violet-500/25 to-slate-900 text-white shadow-lg shadow-violet-500/15'
+                  : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+              }`}
             >
-              <Play className="h-5 w-5 fill-current" />
-              {isLoading
-                ? 'Preparando mazo'
-                : `Jugar con ${activePoolCount} obras disponibles`}
+              <div
+                className={`rounded-xl p-2.5 transition-colors ${
+                  mode === 'anime'
+                    ? 'bg-violet-500 text-white'
+                    : 'bg-slate-900 text-slate-400 group-hover:text-slate-200'
+                }`}
+              >
+                <Tv className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-bold text-sm sm:text-base leading-tight">
+                  Anime
+                </p>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  {animeTotalCount}
+                </p>
+              </div>
             </button>
           </div>
+
+          {/* Selector segmentado de dificultad */}
+          <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-800 bg-slate-950/80 p-1">
+            <button
+              type="button"
+              aria-pressed={difficulty === 'popular'}
+              onClick={() => onDifficultyChange('popular')}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2 px-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                difficulty === 'popular'
+                  ? 'bg-slate-800 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Flame
+                className={`h-3.5 w-3.5 ${
+                  difficulty === 'popular'
+                    ? 'text-amber-400'
+                    : 'text-slate-500'
+                }`}
+              />
+              <span>Populares</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={difficulty === 'all'}
+              onClick={() => onDifficultyChange('all')}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2 px-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                difficulty === 'all'
+                  ? 'bg-slate-800 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Layers
+                className={`h-3.5 w-3.5 ${
+                  difficulty === 'all' ? 'text-indigo-400' : 'text-slate-500'
+                }`}
+              />
+              <span>Todo</span>
+            </button>
+          </div>
+
+          {errorMessage && (
+            <div
+              role="alert"
+              className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200 text-center"
+            >
+              {errorMessage}
+            </div>
+          )}
+
+          {/* CTA Principal */}
+          <button
+            type="button"
+            disabled={isLoading || activePoolCount < 2}
+            onClick={onStart}
+            aria-label={`Jugar ${activePoolCount}`}
+            className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-500 hover:via-violet-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed px-6 py-3.5 sm:py-4 text-base font-extrabold text-white shadow-xl shadow-indigo-600/30 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+          >
+            <Play className="h-5 w-5 fill-current" />
+            <span>{isLoading ? 'Cargando' : 'Jugar'}</span>
+            <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs font-bold text-indigo-100">
+              {activePoolCount}
+            </span>
+          </button>
         </div>
       </div>
 
-      <footer className="shrink-0 pt-2 text-center text-[11px] text-slate-500 max-w-md mx-auto leading-snug">
-        PosterTime utiliza metadatos estáticos recopilados previamente de TMDB y
-        AniList. Este producto utiliza datos de TMDB pero no está avalado ni
-        certificado por TMDB.
+      <footer className="relative z-10 shrink-0 pt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-[10px] text-slate-600">
+        <span>Datos de TMDB y AniList</span>
+        <span>No avalado por TMDB</span>
       </footer>
     </div>
   );
