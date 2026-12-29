@@ -4,10 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
+    "deploy": "tsx scripts/deploy-gh-pages.ts",
+    "deploy:check": "tsx scripts/deploy-gh-pages.ts --build-only",
     "data:fetch:movies": "tsx scripts/fetch-tmdb.ts",
     "data:fetch:anime": "tsx scripts/fetch-anilist.ts",
     "data:build": "tsx scripts/build-catalogs.ts",
