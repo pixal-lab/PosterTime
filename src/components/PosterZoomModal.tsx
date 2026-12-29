@@ -1,12 +1,22 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 
-export interface PosterZoomModalProps {
+export interface PosterZoomTarget {
   posterUrl: string;
+  title?: string;
+  year?: number;
+}
+
+export interface PosterZoomModalProps extends PosterZoomTarget {
   onClose: () => void;
 }
 
-export function PosterZoomModal({ posterUrl, onClose }: PosterZoomModalProps) {
+export function PosterZoomModal({
+  posterUrl,
+  title,
+  year,
+  onClose,
+}: PosterZoomModalProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -27,7 +37,7 @@ export function PosterZoomModal({ posterUrl, onClose }: PosterZoomModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[90vh] max-w-md w-full flex flex-col items-center"
+        className="relative max-h-[92dvh] max-w-md w-full flex flex-col items-center"
       >
         <button
           type="button"
@@ -40,9 +50,24 @@ export function PosterZoomModal({ posterUrl, onClose }: PosterZoomModalProps) {
 
         <img
           src={posterUrl}
-          alt="Póster misterioso ampliado"
-          className="max-h-[84vh] w-auto rounded-2xl border border-slate-700 shadow-2xl object-contain"
+          alt={title ? `Póster de ${title}` : 'Póster ampliado'}
+          className="max-h-[80dvh] w-auto rounded-2xl border border-slate-700/90 shadow-2xl object-contain"
         />
+
+        {(title || year !== undefined) && (
+          <div className="mt-3 inline-flex items-center gap-2.5 rounded-full border border-slate-800 bg-slate-900/95 px-4 py-1.5 shadow-lg max-w-full">
+            {year !== undefined && (
+              <span className="shrink-0 rounded-md bg-indigo-500 px-2 py-0.5 text-xs font-extrabold text-white">
+                {year}
+              </span>
+            )}
+            {title && (
+              <span className="text-xs sm:text-sm font-semibold text-slate-100 truncate">
+                {title}
+              </span>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

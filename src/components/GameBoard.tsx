@@ -11,7 +11,7 @@ import {
 import type { GameSessionState } from '@/types/game';
 import { GameHud } from './GameHud';
 import { MYSTERY_CARD_DRAG_ID, MysteryCard } from './MysteryCard';
-import { PosterZoomModal } from './PosterZoomModal';
+import { PosterZoomModal, type PosterZoomTarget } from './PosterZoomModal';
 import { TimelineTrack } from './TimelineTrack';
 
 export interface GameBoardProps {
@@ -29,7 +29,7 @@ export function GameBoard({
   onRestart,
   onExitToMenu,
 }: GameBoardProps) {
-  const [isZoomOpen, setIsZoomOpen] = useState(false);
+  const [zoomTarget, setZoomTarget] = useState<PosterZoomTarget | null>(null);
   const [isDraggingCard, setIsDraggingCard] = useState(false);
 
   const sensors = useSensors(
@@ -71,12 +71,17 @@ export function GameBoard({
         onDragCancel={() => setIsDraggingCard(false)}
         onDragEnd={handleDragEnd}
       >
-        <main className="order-1 md:order-2 flex-1 min-w-0 min-h-0 flex flex-col justify-between overflow-hidden pb-1 sm:pb-3">
+        <main className="order-1 md:order-2 flex-1 min-w-0 min-h-0 flex flex-col justify-between overflow-hidden pb-1 sm:pb-2">
           {session.currentCard && (
             <MysteryCard
               card={session.currentCard}
               lastTurn={session.lastTurn}
-              onOpenZoom={() => setIsZoomOpen(true)}
+              onOpenZoom={() => {
+                if (session.currentCard) {
+                  // Sin título ni año para mantener la carta misteriosa libre de spoilers
+                  setZoomTarget({ posterUrl: session.currentCard.posterUrl });
+                }
+              }}
               onBrokenPoster={onBrokenPoster}
             />
           )}
@@ -85,6 +90,13 @@ export function GameBoard({
             timeline={session.timeline}
             lastTurn={session.lastTurn}
             onPlaceAt={onPlaceCard}
+            onInspectCard={(card) =>
+              setZoomTarget({
+                posterUrl: card.posterUrl,
+                title: card.title,
+                year: card.year,
+              })
+            }
           />
         </main>
 
@@ -101,10 +113,12 @@ export function GameBoard({
         </DragOverlay>
       </DndContext>
 
-      {isZoomOpen && session.currentCard && (
+      {zoomTarget && (
         <PosterZoomModal
-          posterUrl={session.currentCard.posterUrl}
-          onClose={() => setIsZoomOpen(false)}
+          posterUrl={zoomTarget.posterUrl}
+          title={zoomTarget.title}
+          year={zoomTarget.year}
+          onClose={() => setZoomTarget(null)}
         />
       )}
     </div>

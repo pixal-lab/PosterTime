@@ -76,32 +76,26 @@ function getRenderedTimelineYears(): number[] {
 }
 
 describe('Integración UI MVP — PosterTime', () => {
-  it('permite seleccionar modo y dificultad en la pantalla de inicio sin símbolos textuales', async () => {
+  it('permite cambiar categoría y dificultad en el Home comercial actualizando el botón Jugar', async () => {
     const user = userEvent.setup();
     render(<App manifest={testManifest} enablePreload={false} />);
 
     expect(
-      screen.getByRole('button', {
-        name: /Jugar con 450 obras disponibles/i,
-      }),
+      screen.getByRole('button', { name: 'Jugar 450' }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Todo/i }));
     expect(
-      screen.getByRole('button', {
-        name: /Jugar con 1600 obras disponibles/i,
-      }),
+      screen.getByRole('button', { name: 'Jugar 1600' }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Series de Anime/i }));
+    await user.click(screen.getByRole('button', { name: /Anime/i }));
     expect(
-      screen.getByRole('button', {
-        name: /Jugar con 1000 obras disponibles/i,
-      }),
+      screen.getByRole('button', { name: 'Jugar 1000' }),
     ).toBeInTheDocument();
   });
 
-  it('juega una partida completa con iconos de estado, zoom, fallo reubicado, victoria y compartir sin spoilers', async () => {
+  it('juega una partida completa probando zoom en carta misteriosa y en línea de tiempo, fallo reubicado, victoria y compartir', async () => {
     const user = userEvent.setup();
     const writeTextSpy = vi.spyOn(navigator.clipboard, 'writeText');
     const provider = vi.fn().mockResolvedValue(demoCards);
@@ -117,16 +111,16 @@ describe('Integración UI MVP — PosterTime', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: /Jugar con/i }));
+    await user.click(screen.getByRole('button', { name: /Jugar/i }));
     expect(provider).toHaveBeenCalledWith('movies', 'popular');
 
     // Estado inicial: 1 carta ancla, 3 vidas, 0 de 2 aciertos
     expect(
       screen.getByLabelText('Vidas restantes: 3 de 3'),
     ).toBeInTheDocument();
-    expect(screen.getByText('0 de 2')).toBeInTheDocument();
+    expect(screen.getByLabelText('Aciertos: 0 de 2')).toBeInTheDocument();
 
-    // Abrir y cerrar modal de zoom verificando que no filtra el título de la carta misteriosa
+    // 1) Zoom de carta misteriosa (no debe filtrar su título ni año)
     const mysteryImg = screen.getByAltText(
       'Póster misterioso actual',
     ) as HTMLImageElement;
@@ -136,12 +130,39 @@ describe('Integración UI MVP — PosterTime', () => {
     expect(screen.queryByText(mysteryCardObj.title)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Ampliar póster' }));
+    const mysteryDialog = screen.getByRole('dialog', {
+      name: 'Vista ampliada del póster',
+    });
+    expect(mysteryDialog).toBeInTheDocument();
     expect(
-      screen.getByRole('dialog', { name: 'Vista ampliada del póster' }),
-    ).toBeInTheDocument();
-    expect(screen.queryByText(mysteryCardObj.title)).not.toBeInTheDocument();
+      within(mysteryDialog).queryByText(mysteryCardObj.title),
+    ).not.toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: 'Escape' });
+    expect(
+      screen.queryByRole('dialog', { name: 'Vista ampliada del póster' }),
+    ).not.toBeInTheDocument();
+
+    // 2) Botón discreto de zoom sobre la carta ancla de la línea de tiempo (sí muestra su título y año)
+    const track = screen.getByLabelText('Línea de tiempo');
+    const anchorArticle = within(track).getAllByRole('article')[0];
+    const anchorZoomBtn = within(anchorArticle).getByRole('button', {
+      name: /Ver póster de/i,
+    });
+    await user.click(anchorZoomBtn);
+
+    const timelineDialog = screen.getByRole('dialog', {
+      name: 'Vista ampliada del póster',
+    });
+    expect(timelineDialog).toBeInTheDocument();
+    const anchorYearStr = String(anchorArticle.getAttribute('data-year'));
+    expect(within(timelineDialog).getByText(anchorYearStr)).toBeInTheDocument();
+
+    await user.click(
+      within(timelineDialog).getByRole('button', {
+        name: 'Cerrar vista ampliada',
+      }),
+    );
     expect(
       screen.queryByRole('dialog', { name: 'Vista ampliada del póster' }),
     ).not.toBeInTheDocument();
@@ -159,7 +180,7 @@ describe('Integración UI MVP — PosterTime', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole('status', { name: 'Resultado del último turno' }),
-    ).toHaveTextContent(/Fallo con/i);
+    ).toHaveAttribute('data-turn-result', 'miss');
 
     // La línea ahora tiene 2 cartas ordenadas cronológicamente
     const yearsAfterMiss = getRenderedTimelineYears();
@@ -181,7 +202,7 @@ describe('Integración UI MVP — PosterTime', () => {
 
     // Pantalla de Victoria con iconos SVG de secuencia (1 fallo, 2 aciertos)
     expect(
-      screen.getByRole('heading', { name: 'Victoria completada' }),
+      screen.getByRole('heading', { name: 'Victoria' }),
     ).toBeInTheDocument();
 
     const turnSequence = screen.getByLabelText('Secuencia de turnos');
@@ -191,22 +212,16 @@ describe('Integración UI MVP — PosterTime', () => {
     expect(outcomes).toEqual(['miss', 'hit', 'hit']);
 
     // Compartir al portapapeles sin spoilers
-    await user.click(
-      screen.getByRole('button', { name: /Compartir resultado/i }),
-    );
+    await user.click(screen.getByRole('button', { name: /Compartir/i }));
     expect(writeTextSpy).toHaveBeenCalledTimes(1);
     const copiedPayload = String(writeTextSpy.mock.calls[0][0]);
     expect(copiedPayload).toContain('http://postertime.pahumada.cl/');
     expect(copiedPayload).not.toContain('Obra Secreta');
-    expect(
-      screen.getByRole('button', { name: /Resultado copiado/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Copiado/i })).toBeInTheDocument();
 
-    // Volver al selector de modos
-    await user.click(screen.getByRole('button', { name: /Cambiar modo/i }));
-    expect(
-      screen.getByRole('button', { name: /Jugar con/i }),
-    ).toBeInTheDocument();
+    // Volver al Home comercial
+    await user.click(screen.getByRole('button', { name: 'Inicio' }));
+    expect(screen.getByRole('button', { name: /Jugar/i })).toBeInTheDocument();
   });
 
   it('reemplaza automáticamente un póster con error de carga sin penalizar vidas y llega a derrota al agotar vidas', async () => {
@@ -224,7 +239,7 @@ describe('Integración UI MVP — PosterTime', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: /Jugar con/i }));
+    await user.click(screen.getByRole('button', { name: /Jugar/i }));
 
     const firstImg = screen.getByAltText(
       'Póster misterioso actual',
@@ -253,7 +268,7 @@ describe('Integración UI MVP — PosterTime', () => {
     ).toBeInTheDocument();
 
     // Reiniciar desde la pantalla final
-    await user.click(screen.getByRole('button', { name: /Jugar de nuevo/i }));
+    await user.click(screen.getByRole('button', { name: /Rejugar/i }));
     expect(
       screen.getByLabelText('Vidas restantes: 1 de 1'),
     ).toBeInTheDocument();
