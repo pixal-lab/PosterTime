@@ -50,7 +50,7 @@ export function GameBoard({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-slate-950">
+    <div className="h-[100dvh] w-full overflow-hidden flex flex-col md:flex-row bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-slate-950">
       <GameHud
         session={session}
         onRestart={onRestart}
@@ -59,6 +59,10 @@ export function GameBoard({
 
       <DndContext
         sensors={sensors}
+        autoScroll={{
+          layoutShiftCompensation: false,
+          threshold: { x: 0.15, y: 0 },
+        }}
         onDragStart={(e) => {
           if (e.active.id === MYSTERY_CARD_DRAG_ID) {
             setIsDraggingCard(true);
@@ -67,7 +71,7 @@ export function GameBoard({
         onDragCancel={() => setIsDraggingCard(false)}
         onDragEnd={handleDragEnd}
       >
-        <main className="flex-1 flex flex-col justify-between pb-6">
+        <main className="order-1 md:order-2 flex-1 min-w-0 min-h-0 flex flex-col justify-between overflow-hidden pb-1 sm:pb-3">
           {session.currentCard && (
             <MysteryCard
               card={session.currentCard}
@@ -86,7 +90,7 @@ export function GameBoard({
 
         <DragOverlay>
           {isDraggingCard && session.currentCard ? (
-            <div className="w-32 sm:w-36 aspect-[2/3] rounded-2xl border-2 border-indigo-300 bg-slate-900 shadow-2xl overflow-hidden rotate-3 opacity-95 pointer-events-none">
+            <div className="h-[26dvh] max-h-48 min-h-28 aspect-[2/3] rounded-2xl border-2 border-indigo-300 bg-slate-900 shadow-2xl overflow-hidden rotate-3 opacity-95 pointer-events-none">
               <img
                 src={session.currentCard.posterUrl}
                 alt=""
