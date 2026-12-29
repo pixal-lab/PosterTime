@@ -487,4 +487,38 @@ describe('Integración UI MVP — PosterTime', () => {
       vi.useRealTimers();
     }
   });
+
+  it('permite configurar filtros por década, género y reglas de partida en el modal', async () => {
+    const user = userEvent.setup();
+    const provider = vi.fn().mockResolvedValue(demoCards);
+
+    render(
+      <App
+        manifest={testManifest}
+        catalogProvider={provider}
+        enablePreload={false}
+        seed="ui-config-seed"
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Configurar partida' }));
+    const dialog = screen.getByRole('dialog', { name: 'Configurar partida' });
+    expect(dialog).toBeInTheDocument();
+
+    // Elegir meta 5 cartas y 1 vida
+    await user.click(within(dialog).getByRole('button', { name: 'Meta 5 cartas' }));
+    await user.click(within(dialog).getByRole('button', { name: '1 vida' }));
+
+    // Filtrar por década 90s y 2000s (coinciden 2 cartas demo: 1995 y 2005)
+    await user.click(within(dialog).getByRole('button', { name: '90s' }));
+    await user.click(within(dialog).getByRole('button', { name: '2000s' }));
+    expect(
+      await within(dialog).findByTestId('filtered-pool-count'),
+    ).toHaveTextContent('2');
+
+    // Con meta 5 y solo 2 cartas debe avisar y deshabilitar Jugar
+    expect(within(dialog).getByRole('alert')).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: 'Listo' }));
+    expect(screen.getByRole('button', { name: 'Jugar 2' })).toBeDisabled();
+  });
 });

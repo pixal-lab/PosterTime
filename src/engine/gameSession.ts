@@ -13,6 +13,7 @@ import {
 import type { Difficulty, GameMode, MediaCard } from '@/types/media';
 import { getDailyNumber, isValidDateIso } from './daily';
 import { buildDailySeed, generateRandomSeed, shuffleDeck } from './deck';
+import { formatFilterSummary, hasActiveFilters } from './filters';
 import {
   findCorrectInsertIndex,
   insertCardAt,
@@ -74,6 +75,10 @@ export function createGameSession(
     dailyDate: variant === 'daily' ? (config.dailyDate ?? null) : null,
     timeLimitSeconds,
     timeRemainingSeconds: timeLimitSeconds,
+    appliedFilters:
+      config.appliedFilters && hasActiveFilters(config.appliedFilters)
+        ? config.appliedFilters
+        : null,
     mode: config.mode,
     difficulty: config.difficulty,
     seed: resolvedSeed,
@@ -120,7 +125,7 @@ export function createTimedSession(
   mode: GameMode,
   difficulty: Difficulty,
   timeLimitSeconds: TimedDurationSeconds,
-  overrides: Pick<GameConfig, 'seed'> = {},
+  overrides: Pick<GameConfig, 'seed' | 'appliedFilters'> = {},
 ): GameSessionState {
   return createGameSession(catalog, {
     ...overrides,
@@ -373,8 +378,14 @@ export function formatShareResult(
         ? `📅 Diario #${getDailyNumber(state.dailyDate)} · ${modeLabel}`
         : `${modeLabel} (${difficultyLabel})`;
 
+  const filterLine =
+    state.appliedFilters && hasActiveFilters(state.appliedFilters)
+      ? `🏷️ ${formatFilterSummary(state.mode, state.appliedFilters)}`
+      : '';
+
   return [
     `${headline}\n${subtitle}`,
+    filterLine,
     statsLines,
     track,
     `${cta}\n${siteUrl}`,

@@ -1,3 +1,4 @@
+import type { GameFilters } from '@/engine/filters';
 import type { Difficulty, GameMode, MediaCard } from './media';
 
 export const DEFAULT_INITIAL_LIVES = 3;
@@ -26,6 +27,8 @@ export interface GameConfig {
   dailyDate?: string;
   /** Duración en segundos cuando `variant === 'timed'` (30, 60 o 120). */
   timeLimitSeconds?: TimedDurationSeconds;
+  /** Filtros temáticos aplicados a esta partida (si los hubo). */
+  appliedFilters?: GameFilters | null;
 }
 
 export interface DailyStats {
@@ -58,6 +61,7 @@ export interface GameSessionState {
   dailyDate: string | null;
   timeLimitSeconds: number | null;
   timeRemainingSeconds: number | null;
+  appliedFilters: GameFilters | null;
   mode: GameMode;
   difficulty: Difficulty;
   seed: string;

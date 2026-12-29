@@ -9,11 +9,17 @@ import {
   Info,
   Layers,
   Play,
+  SlidersHorizontal,
   Sparkles,
   Timer,
   Trophy,
   Tv,
 } from 'lucide-react';
+import {
+  countCustomSettings,
+  formatFilterSummary,
+  type MatchSettings,
+} from '@/engine/filters';
 import { formatDurationLabel } from '@/engine/gameSession';
 import { buildBugReportUrl } from '@/services/bugReport';
 import { TIMED_DURATIONS, type TimedDurationSeconds } from '@/types/game';
@@ -34,8 +40,11 @@ export interface StartScreenProps {
   isLoading: boolean;
   errorMessage: string | null;
   daily: DailyChallengeSummary;
+  settings: MatchSettings;
+  filteredPoolCount: number | null;
   onModeChange: (mode: GameMode) => void;
   onDifficultyChange: (difficulty: Difficulty) => void;
+  onOpenConfig: () => void;
   onStart: () => void;
   onStartDaily: () => void;
   onStartTimed: (durationSeconds: TimedDurationSeconds) => void;
@@ -87,8 +96,11 @@ export function StartScreen({
   isLoading,
   errorMessage,
   daily,
+  settings,
+  filteredPoolCount,
   onModeChange,
   onDifficultyChange,
+  onOpenConfig,
   onStart,
   onStartDaily,
   onStartTimed,
@@ -107,6 +119,12 @@ export function StartScreen({
       : difficulty === 'popular'
         ? manifest.counts.anime.popular
         : animeTotalCount;
+
+  const effectivePoolCount = filteredPoolCount ?? activePoolCount;
+  const customCount = countCustomSettings(mode, settings);
+  const filterSummary = formatFilterSummary(mode, settings.filters);
+  const minForFree = settings.targetScore + 1;
+  const hasTooFewForFree = effectivePoolCount < minForFree;
 
   const showcase = SHOWCASE_POSTERS[mode];
 
@@ -180,17 +198,38 @@ export function StartScreen({
           </p>
 
           {/* Reglas visuales instantáneas con iconos */}
-          <div className="mt-2 inline-flex items-center gap-3 rounded-full border border-slate-800/90 bg-slate-900/75 px-3.5 py-1 text-xs font-semibold text-slate-200 backdrop-blur-sm">
-            <span className="inline-flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onOpenConfig}
+            aria-label="Configurar partida"
+            className="mt-2 inline-flex items-center gap-2.5 rounded-full border border-slate-800/90 hover:border-indigo-400/60 bg-slate-900/75 hover:bg-slate-800/80 px-3.5 py-1 text-xs font-semibold text-slate-200 backdrop-blur-sm transition-colors cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-1">
               <Trophy className="h-3.5 w-3.5 text-amber-400" />
-              <span>10</span>
+              <span>{settings.targetScore}</span>
             </span>
-            <span className="h-3.5 w-px bg-slate-800" />
-            <span className="inline-flex items-center gap-1.5">
+            <span className="h-3.5 w-px bg-slate-700" />
+            <span className="inline-flex items-center gap-1">
               <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
-              <span>3</span>
+              <span>{settings.initialLives}</span>
             </span>
-          </div>
+            <span className="h-3.5 w-px bg-slate-700" />
+            <span className="inline-flex items-center gap-1 text-indigo-300">
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <span>Configurar</span>
+              {customCount > 0 && (
+                <span className="ml-0.5 rounded-full bg-indigo-500 px-1.5 py-0.2 text-[10px] font-bold text-white">
+                  {customCount}
+                </span>
+              )}
+            </span>
+          </button>
+
+          {filterSummary && (
+            <p className="mt-1.5 text-[11px] font-medium text-cyan-300/90 line-clamp-1 max-w-sm mx-auto">
+              {filterSummary}
+            </p>
+          )}
         </div>
 
         {/* Panel comercial de selección y CTA */}
@@ -309,15 +348,15 @@ export function StartScreen({
           {/* CTA Principal */}
           <button
             type="button"
-            disabled={isLoading || activePoolCount < 2}
+            disabled={isLoading || hasTooFewForFree}
             onClick={onStart}
-            aria-label={`Jugar ${activePoolCount}`}
+            aria-label={`Jugar ${effectivePoolCount}`}
             className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-500 hover:via-violet-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed px-6 py-3 text-base font-extrabold text-white shadow-xl shadow-indigo-600/30 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
           >
             <Play className="h-5 w-5 fill-current" />
             <span>{isLoading ? 'Cargando' : 'Jugar'}</span>
             <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs font-bold text-indigo-100">
-              {activePoolCount}
+              {effectivePoolCount}
             </span>
           </button>
 
@@ -385,7 +424,7 @@ export function StartScreen({
                 <button
                   key={duration}
                   type="button"
-                  disabled={isLoading || activePoolCount < 2}
+                  disabled={isLoading || effectivePoolCount < 2}
                   onClick={() => onStartTimed(duration)}
                   aria-label={`Jugar contrarreloj ${formatDurationLabel(duration)}`}
                   className="rounded-xl border border-cyan-500/35 bg-cyan-500/10 hover:bg-cyan-500/20 hover:border-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed px-2.5 py-1 text-xs font-bold text-cyan-200 transition-colors cursor-pointer"

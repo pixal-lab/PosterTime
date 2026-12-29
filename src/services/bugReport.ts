@@ -1,4 +1,5 @@
 import { getDailyNumber } from '@/engine/daily';
+import { formatFilterSummary, hasActiveFilters } from '@/engine/filters';
 import type { GameSessionState } from '@/types/game';
 
 export const GITHUB_ISSUES_NEW_URL =
@@ -54,6 +55,12 @@ export function buildBugReportUrl(session?: GameSessionState | null): string {
     if (session.variant === 'timed' && session.timeLimitSeconds !== null) {
       details.push(
         `- **Duración contrarreloj:** ${session.timeLimitSeconds}s (restante: ${session.timeRemainingSeconds ?? 0}s)`,
+      );
+    }
+
+    if (session.appliedFilters && hasActiveFilters(session.appliedFilters)) {
+      details.push(
+        `- **Filtros:** ${formatFilterSummary(session.mode, session.appliedFilters)}`,
       );
     }
 

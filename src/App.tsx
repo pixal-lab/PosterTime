@@ -2,12 +2,20 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import manifestData from '@data/manifest.json';
 import { AboutScreen } from '@/components/AboutScreen';
 import { GameBoard } from '@/components/GameBoard';
+import { GameConfigModal } from '@/components/GameConfigModal';
 import { GameOverModal } from '@/components/GameOverModal';
 import {
   StartScreen,
   type DailyChallengeSummary,
 } from '@/components/StartScreen';
 import { getDailyNumber, toLocalDateIso } from '@/engine/daily';
+import {
+  DEFAULT_MATCH_SETTINGS,
+  filterCatalog,
+  hasActiveFilters,
+  sanitizeFiltersForMode,
+  type MatchSettings,
+} from '@/engine/filters';
 import {
   createDailySession,
   createGameSession,
@@ -71,22 +79,76 @@ export default function App({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [session, setSession] = useState<GameSessionState | null>(null);
   const [showAbout, setShowAbout] = useState(false);
+  const [showConfig, setShowConfig] = useState(false);
+  const [settings, setSettings] = useState<MatchSettings>(() => ({
+    ...DEFAULT_MATCH_SETTINGS,
+    targetScore: targetScore ?? DEFAULT_MATCH_SETTINGS.targetScore,
+    initialLives: initialLives ?? DEFAULT_MATCH_SETTINGS.initialLives,
+  }));
+  const [previewCatalog, setPreviewCatalog] = useState<MediaCard[] | null>(
+    null,
+  );
+  const [isLoadingPreview, setIsLoadingPreview] = useState(false);
   // Se incrementa al persistir el reto diario para refrescar resúmenes derivados
   const [dailyVersion, setDailyVersion] = useState(0);
 
   const todayIso = toLocalDateIso(now());
+  const filtersActive = hasActiveFilters(settings.filters);
+
+  // Al cambiar de modo, descartar filtros que no aplican (ej. demografías en Películas)
+  const handleModeChange = useCallback((nextMode: GameMode) => {
+    setMode(nextMode);
+    setSettings((prev) => ({
+      ...prev,
+      filters: sanitizeFiltersForMode(nextMode, prev.filters),
+    }));
+  }, []);
+
+  // Cargar el catálogo en segundo plano cuando se abre Configurar o hay filtros activos
+  useEffect(() => {
+    if (session || (!showConfig && !filtersActive)) {
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingPreview(true);
+    catalogProvider(mode, difficulty)
+      .then((cards) => {
+        if (!cancelled) setPreviewCatalog(cards);
+      })
+      .catch(() => {
+        if (!cancelled) setPreviewCatalog(null);
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingPreview(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [catalogProvider, difficulty, filtersActive, mode, session, showConfig]);
+
+  const filteredPoolCount = useMemo(() => {
+    if (!filtersActive || !previewCatalog) return null;
+    return filterCatalog(previewCatalog, mode, settings.filters).length;
+  }, [filtersActive, mode, previewCatalog, settings.filters]);
 
   const startNewGame = useCallback(
     async (selectedMode: GameMode, selectedDifficulty: Difficulty) => {
       setIsLoading(true);
       setErrorMessage(null);
       try {
-        const cards = await catalogProvider(selectedMode, selectedDifficulty);
+        const rawCards = await catalogProvider(
+          selectedMode,
+          selectedDifficulty,
+        );
+        const cards = hasActiveFilters(settings.filters)
+          ? filterCatalog(rawCards, selectedMode, settings.filters)
+          : rawCards;
         const newSession = createGameSession(cards, {
           mode: selectedMode,
           difficulty: selectedDifficulty,
-          initialLives,
-          targetScore,
+          initialLives: settings.initialLives,
+          targetScore: settings.targetScore,
+          appliedFilters: settings.filters,
           seed,
         });
         setSession(newSession);
@@ -100,7 +162,7 @@ export default function App({
         setIsLoading(false);
       }
     },
-    [catalogProvider, initialLives, seed, targetScore],
+    [catalogProvider, seed, settings],
   );
 
   const startDailyGame = useCallback(
@@ -147,14 +209,20 @@ export default function App({
       setIsLoading(true);
       setErrorMessage(null);
       try {
-        const cards = await catalogProvider(selectedMode, selectedDifficulty);
+        const rawCards = await catalogProvider(
+          selectedMode,
+          selectedDifficulty,
+        );
+        const cards = hasActiveFilters(settings.filters)
+          ? filterCatalog(rawCards, selectedMode, settings.filters)
+          : rawCards;
         setSession(
           createTimedSession(
             cards,
             selectedMode,
             selectedDifficulty,
             durationSeconds,
-            { seed },
+            { seed, appliedFilters: settings.filters },
           ),
         );
       } catch (err) {
@@ -167,7 +235,7 @@ export default function App({
         setIsLoading(false);
       }
     },
-    [catalogProvider, seed],
+    [catalogProvider, seed, settings.filters],
   );
 
   // Reloj del modo contrarreloj
@@ -230,22 +298,38 @@ export default function App({
     }
 
     return (
-      <StartScreen
-        manifest={manifest}
-        mode={mode}
-        difficulty={difficulty}
-        isLoading={isLoading}
-        errorMessage={errorMessage}
-        daily={dailySummary}
-        onModeChange={setMode}
-        onDifficultyChange={setDifficulty}
-        onStart={() => void startNewGame(mode, difficulty)}
-        onStartDaily={() => void startDailyGame(mode)}
-        onStartTimed={(duration) =>
-          void startTimedGame(mode, difficulty, duration)
-        }
-        onOpenAbout={() => setShowAbout(true)}
-      />
+      <>
+        <StartScreen
+          manifest={manifest}
+          mode={mode}
+          difficulty={difficulty}
+          isLoading={isLoading}
+          errorMessage={errorMessage}
+          daily={dailySummary}
+          settings={settings}
+          filteredPoolCount={filteredPoolCount}
+          onModeChange={handleModeChange}
+          onDifficultyChange={setDifficulty}
+          onOpenConfig={() => setShowConfig(true)}
+          onStart={() => void startNewGame(mode, difficulty)}
+          onStartDaily={() => void startDailyGame(mode)}
+          onStartTimed={(duration) =>
+            void startTimedGame(mode, difficulty, duration)
+          }
+          onOpenAbout={() => setShowAbout(true)}
+        />
+        {showConfig && (
+          <GameConfigModal
+            mode={mode}
+            difficulty={difficulty}
+            settings={settings}
+            catalog={previewCatalog}
+            isLoadingCatalog={isLoadingPreview}
+            onChange={setSettings}
+            onClose={() => setShowConfig(false)}
+          />
+        )}
+      </>
     );
   }
 
