@@ -111,25 +111,25 @@ export function StartScreen({
   const showcase = SHOWCASE_POSTERS[mode];
 
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-slate-950 px-4 py-3 sm:py-5">
+    <div className="relative min-h-[100dvh] w-full overflow-x-hidden overflow-y-auto flex flex-col justify-between gap-3 bg-slate-950 px-4 py-3 sm:py-4">
       {/* Iluminación ambiental de fondo */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+        className={`pointer-events-none fixed inset-0 transition-opacity duration-500 ${
           mode === 'movies'
             ? 'bg-[radial-gradient(circle_at_50%_18%,_rgba(99,102,241,0.28),_rgba(15,23,42,0)_62%)]'
             : 'bg-[radial-gradient(circle_at_50%_18%,_rgba(192,132,252,0.28),_rgba(15,23,42,0)_62%)]'
         }`}
       />
 
-      <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center max-w-md w-full mx-auto">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-md w-full mx-auto py-1">
         {/* Vitrina visual en abanico de 3 pósteres */}
         <div
           aria-hidden="true"
-          className="relative flex items-center justify-center mb-4 sm:mb-6 h-32 sm:h-40 select-none"
+          className="relative flex items-center justify-center mb-3 sm:mb-4 h-24 sm:h-32 select-none"
         >
           {/* Carta izquierda con año */}
-          <div className="w-20 sm:w-24 aspect-[2/3] rounded-xl border border-slate-700/80 bg-slate-900 shadow-xl overflow-hidden -rotate-12 -mr-4 opacity-85 transition-transform duration-300">
+          <div className="w-16 sm:w-20 aspect-[2/3] rounded-xl border border-slate-700/80 bg-slate-900 shadow-xl overflow-hidden -rotate-12 -mr-4 opacity-85 transition-transform duration-300">
             <img
               src={showcase[0].posterUrl}
               alt=""
@@ -141,7 +141,7 @@ export function StartScreen({
           </div>
 
           {/* Carta central destacada (misteriosa) */}
-          <div className="relative z-10 w-24 sm:w-28 aspect-[2/3] rounded-2xl border-2 border-indigo-400 bg-slate-900 shadow-2xl shadow-indigo-500/30 overflow-hidden scale-105 transition-transform duration-300">
+          <div className="relative z-10 w-20 sm:w-24 aspect-[2/3] rounded-2xl border-2 border-indigo-400 bg-slate-900 shadow-2xl shadow-indigo-500/30 overflow-hidden scale-105 transition-transform duration-300">
             <img
               src={showcase[1].posterUrl}
               alt=""
@@ -155,7 +155,7 @@ export function StartScreen({
           </div>
 
           {/* Carta derecha con año */}
-          <div className="w-20 sm:w-24 aspect-[2/3] rounded-xl border border-slate-700/80 bg-slate-900 shadow-xl overflow-hidden rotate-12 -ml-4 opacity-85 transition-transform duration-300">
+          <div className="w-16 sm:w-20 aspect-[2/3] rounded-xl border border-slate-700/80 bg-slate-900 shadow-xl overflow-hidden rotate-12 -ml-4 opacity-85 transition-transform duration-300">
             <img
               src={showcase[2].posterUrl}
               alt=""
@@ -168,19 +168,19 @@ export function StartScreen({
         </div>
 
         {/* Marca y propuesta de valor directa */}
-        <div className="text-center mb-5">
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white">
+        <div className="text-center mb-3 sm:mb-4">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
             Poster
             <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-amber-300 bg-clip-text text-transparent">
               Time
             </span>
           </h1>
-          <p className="mt-1.5 text-sm sm:text-base font-medium text-slate-300">
+          <p className="mt-1 text-sm font-medium text-slate-300">
             Ordena cada estreno en la historia
           </p>
 
           {/* Reglas visuales instantáneas con iconos */}
-          <div className="mt-3 inline-flex items-center gap-3 rounded-full border border-slate-800/90 bg-slate-900/75 px-4 py-1.5 text-xs font-semibold text-slate-200 backdrop-blur-sm">
+          <div className="mt-2 inline-flex items-center gap-3 rounded-full border border-slate-800/90 bg-slate-900/75 px-3.5 py-1 text-xs font-semibold text-slate-200 backdrop-blur-sm">
             <span className="inline-flex items-center gap-1.5">
               <Trophy className="h-3.5 w-3.5 text-amber-400" />
               <span>10</span>
@@ -194,14 +194,14 @@ export function StartScreen({
         </div>
 
         {/* Panel comercial de selección y CTA */}
-        <div className="w-full rounded-3xl border border-slate-800/90 bg-slate-900/75 p-4 sm:p-5 shadow-2xl backdrop-blur-md space-y-3.5">
+        <div className="w-full rounded-3xl border border-slate-800/90 bg-slate-900/75 p-3.5 sm:p-4 shadow-2xl backdrop-blur-md space-y-2.5 sm:space-y-3">
           {/* Tarjetas de modo */}
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               aria-pressed={mode === 'movies'}
               onClick={() => onModeChange('movies')}
-              className={`group relative flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+              className={`group relative flex items-center gap-2.5 rounded-2xl border p-2.5 sm:p-3 text-left transition-all cursor-pointer ${
                 mode === 'movies'
                   ? 'border-indigo-400 bg-gradient-to-br from-indigo-500/25 to-slate-900 text-white shadow-lg shadow-indigo-500/15'
                   : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
@@ -230,7 +230,7 @@ export function StartScreen({
               type="button"
               aria-pressed={mode === 'anime'}
               onClick={() => onModeChange('anime')}
-              className={`group relative flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+              className={`group relative flex items-center gap-2.5 rounded-2xl border p-2.5 sm:p-3 text-left transition-all cursor-pointer ${
                 mode === 'anime'
                   ? 'border-violet-400 bg-gradient-to-br from-violet-500/25 to-slate-900 text-white shadow-lg shadow-violet-500/15'
                   : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
@@ -312,7 +312,7 @@ export function StartScreen({
             disabled={isLoading || activePoolCount < 2}
             onClick={onStart}
             aria-label={`Jugar ${activePoolCount}`}
-            className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-500 hover:via-violet-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed px-6 py-3.5 sm:py-4 text-base font-extrabold text-white shadow-xl shadow-indigo-600/30 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-500 hover:via-violet-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed px-6 py-3 text-base font-extrabold text-white shadow-xl shadow-indigo-600/30 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
           >
             <Play className="h-5 w-5 fill-current" />
             <span>{isLoading ? 'Cargando' : 'Jugar'}</span>
@@ -398,7 +398,7 @@ export function StartScreen({
         </div>
       </div>
 
-      <footer className="relative z-10 shrink-0 pt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+      <footer className="relative z-10 shrink-0 pb-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
         <button
           type="button"
           onClick={onOpenAbout}
