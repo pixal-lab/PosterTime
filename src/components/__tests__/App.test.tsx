@@ -93,6 +93,21 @@ describe('Integración UI MVP — PosterTime', () => {
     expect(
       screen.getByRole('button', { name: 'Jugar 1000' }),
     ).toBeInTheDocument();
+
+    // Abrir página "Acerca de" y verificar atribuciones y totales
+    await user.click(screen.getByRole('button', { name: /Acerca de/i }));
+    expect(
+      screen.getByRole('heading', { name: /Acerca de PosterTime/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('2600')).toBeInTheDocument();
+    expect(screen.getByText(/The Movie Database/i)).toBeInTheDocument();
+    expect(screen.getByText(/AniList GraphQL/i)).toBeInTheDocument();
+
+    // Regresar al Home
+    await user.click(screen.getByRole('button', { name: /Volver/i }));
+    expect(
+      screen.getByRole('button', { name: 'Jugar 1000' }),
+    ).toBeInTheDocument();
   });
 
   it('juega una partida completa probando zoom en carta misteriosa y en línea de tiempo, fallo reubicado, victoria y compartir', async () => {

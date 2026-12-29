@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import manifestData from '@data/manifest.json';
+import { AboutScreen } from '@/components/AboutScreen';
 import { GameBoard } from '@/components/GameBoard';
 import { GameOverModal } from '@/components/GameOverModal';
 import { StartScreen } from '@/components/StartScreen';
@@ -47,6 +48,7 @@ export default function App({
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [session, setSession] = useState<GameSessionState | null>(null);
+  const [showAbout, setShowAbout] = useState(false);
 
   const startNewGame = useCallback(
     async (selectedMode: GameMode, selectedDifficulty: Difficulty) => {
@@ -92,6 +94,12 @@ export default function App({
   }, []);
 
   if (!session) {
+    if (showAbout) {
+      return (
+        <AboutScreen manifest={manifest} onBack={() => setShowAbout(false)} />
+      );
+    }
+
     return (
       <StartScreen
         manifest={manifest}
@@ -102,6 +110,7 @@ export default function App({
         onModeChange={setMode}
         onDifficultyChange={setDifficulty}
         onStart={() => void startNewGame(mode, difficulty)}
+        onOpenAbout={() => setShowAbout(true)}
       />
     );
   }

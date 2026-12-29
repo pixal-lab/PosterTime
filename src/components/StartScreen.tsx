@@ -2,6 +2,7 @@ import {
   Film,
   Flame,
   Heart,
+  Info,
   Layers,
   Play,
   Sparkles,
@@ -19,6 +20,7 @@ export interface StartScreenProps {
   onModeChange: (mode: GameMode) => void;
   onDifficultyChange: (difficulty: Difficulty) => void;
   onStart: () => void;
+  onOpenAbout: () => void;
 }
 
 const SHOWCASE_POSTERS: Record<
@@ -68,6 +70,7 @@ export function StartScreen({
   onModeChange,
   onDifficultyChange,
   onStart,
+  onOpenAbout,
 }: StartScreenProps) {
   const moviesTotalCount =
     manifest.counts.movies.popular + manifest.counts.movies.extended;
@@ -298,9 +301,15 @@ export function StartScreen({
         </div>
       </div>
 
-      <footer className="relative z-10 shrink-0 pt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-[10px] text-slate-600">
-        <span>Datos de TMDB y AniList</span>
-        <span>No avalado por TMDB</span>
+      <footer className="relative z-10 shrink-0 pt-1 flex items-center justify-center">
+        <button
+          type="button"
+          onClick={onOpenAbout}
+          className="inline-flex items-center gap-1.5 rounded-full border border-slate-800/80 bg-slate-900/60 hover:bg-slate-800/80 px-3 py-1 text-[11px] font-medium text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+        >
+          <Info className="h-3 w-3 text-indigo-400" />
+          <span>Acerca de</span>
+        </button>
       </footer>
     </div>
   );
