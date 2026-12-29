@@ -220,6 +220,22 @@ describe('Integración UI MVP — PosterTime', () => {
       screen.getByRole('heading', { name: 'Victoria' }),
     ).toBeInTheDocument();
 
+    // Foco explicativo del error cometido durante la partida
+    const errorSpotlight = screen.getByRole('region', {
+      name: 'Detalle del error',
+    });
+    expect(within(errorSpotlight).getByText('Tu intento')).toBeInTheDocument();
+    expect(within(errorSpotlight).getByText('Estreno')).toBeInTheDocument();
+
+    // Línea cronológica horizontal final con las 4 cartas (1 ancla + 1 error + 2 aciertos)
+    const finalTimeline = screen.getByLabelText('Línea cronológica final');
+    const finalCards = within(finalTimeline).getAllByRole('article');
+    expect(finalCards).toHaveLength(4);
+    const states = finalCards.map((c) => c.getAttribute('data-card-state'));
+    expect(states.filter((s) => s === 'anchor')).toHaveLength(1);
+    expect(states.filter((s) => s === 'miss')).toHaveLength(1);
+    expect(states.filter((s) => s === 'hit')).toHaveLength(2);
+
     const turnSequence = screen.getByLabelText('Secuencia de turnos');
     const outcomes = Array.from(
       turnSequence.querySelectorAll('[data-outcome]'),
@@ -280,6 +296,12 @@ describe('Integración UI MVP — PosterTime', () => {
     await user.click(screen.getByTestId(`timeline-slot-${wrongSlot}`));
     expect(
       screen.getByRole('heading', { name: 'Fin de la partida' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('region', { name: 'Detalle del error' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByLabelText('Línea cronológica final'),
     ).toBeInTheDocument();
 
     // Reiniciar desde la pantalla final

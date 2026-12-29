@@ -2,9 +2,11 @@ import {
   DEFAULT_INITIAL_LIVES,
   DEFAULT_SITE_URL,
   DEFAULT_TARGET_SCORE,
+  type AttemptedSlotBounds,
   type GameConfig,
   type GameSessionState,
   type GameStatus,
+  type TurnResolution,
 } from '@/types/game';
 import type { MediaCard } from '@/types/media';
 import { generateRandomSeed, shuffleDeck } from './deck';
@@ -54,10 +56,12 @@ export function createGameSession(
     maxLives,
     score: 0,
     targetScore,
+    anchorCardId: anchorCard.id,
     timeline: [anchorCard],
     currentCard: firstMysteryCard,
     upcomingDeck: restDeck,
     history: [],
+    turns: [],
     lastTurn: null,
   };
 }
@@ -86,6 +90,15 @@ export function placeCurrentCard(
   }
 
   const card = state.currentCard;
+  const attemptedBounds: AttemptedSlotBounds = {
+    leftYear:
+      attemptedIndex > 0 ? state.timeline[attemptedIndex - 1].year : undefined,
+    rightYear:
+      attemptedIndex < state.timeline.length
+        ? state.timeline[attemptedIndex].year
+        : undefined,
+  };
+
   const isCorrect = isPlacementValid(state.timeline, card, attemptedIndex);
   const correctIndex = isCorrect
     ? attemptedIndex
@@ -95,6 +108,15 @@ export function placeCurrentCard(
   const nextScore = isCorrect ? state.score + 1 : state.score;
   const nextLives = isCorrect ? state.lives : state.lives - 1;
   const nextHistory = [...state.history, isCorrect ? 'hit' : 'miss'] as const;
+
+  const turnResolution: TurnResolution = {
+    turnNumber: state.turns.length + 1,
+    card,
+    attemptedIndex,
+    correctIndex,
+    isCorrect,
+    attemptedBounds,
+  };
 
   let nextStatus: GameStatus = 'playing';
   let nextCard: MediaCard | null = null;
@@ -120,12 +142,8 @@ export function placeCurrentCard(
     currentCard: nextCard,
     upcomingDeck: nextDeck,
     history: [...nextHistory],
-    lastTurn: {
-      card,
-      attemptedIndex,
-      correctIndex,
-      isCorrect,
-    },
+    turns: [...state.turns, turnResolution],
+    lastTurn: turnResolution,
   };
 }
 

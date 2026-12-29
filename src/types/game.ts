@@ -16,11 +16,18 @@ export interface GameConfig {
   seed?: string | number;
 }
 
+export interface AttemptedSlotBounds {
+  leftYear?: number;
+  rightYear?: number;
+}
+
 export interface TurnResolution {
+  turnNumber: number;
   card: MediaCard;
   attemptedIndex: number;
   correctIndex: number;
   isCorrect: boolean;
+  attemptedBounds: AttemptedSlotBounds;
 }
 
 export interface GameSessionState {
@@ -32,9 +39,11 @@ export interface GameSessionState {
   maxLives: number;
   score: number;
   targetScore: number;
+  anchorCardId: string;
   timeline: MediaCard[];
   currentCard: MediaCard | null;
   upcomingDeck: MediaCard[];
   history: TurnOutcome[];
+  turns: TurnResolution[];
   lastTurn: TurnResolution | null;
 }

@@ -88,6 +88,12 @@ describe('Máquina de estados de partida (gameSession)', () => {
 
     state = placeCurrentCard(state, wrongIndex);
     expect(state.lastTurn?.isCorrect).toBe(false);
+    expect(state.lastTurn?.turnNumber).toBe(1);
+    expect(
+      wrongIndex === 0
+        ? state.lastTurn?.attemptedBounds.rightYear
+        : state.lastTurn?.attemptedBounds.leftYear,
+    ).toBe(anchorYear);
     expect(state.lives).toBe(2);
     expect(state.score).toBe(0);
     expect(state.history).toEqual(['miss']);
