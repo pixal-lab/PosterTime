@@ -382,19 +382,23 @@ export function GameOverModal({
                 <p className="text-xs sm:text-sm font-bold text-white truncate">
                   {activeErrorTurn.card.title}
                 </p>
-                <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px]">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-rose-500/20 border border-rose-500/35 px-1.5 py-0.5 text-rose-200">
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                  <span
+                    data-error-badge="attempt"
+                    className="inline-flex items-center gap-1 rounded-md bg-rose-500/20 border border-rose-500/35 px-2 py-0.5 text-rose-200"
+                  >
                     <XCircle className="h-3 w-3 text-rose-400 shrink-0" />
-                    <span className="text-rose-300/90">Tu intento</span>
                     <AttemptedRangeBadge
                       bounds={activeErrorTurn.attemptedBounds}
                       compact
                     />
                   </span>
 
-                  <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 border border-emerald-500/35 px-1.5 py-0.5 text-emerald-200">
+                  <span
+                    data-error-badge="actual"
+                    className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 border border-emerald-500/35 px-2 py-0.5 text-emerald-200"
+                  >
                     <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0" />
-                    <span className="text-emerald-300/90">Estreno</span>
                     <strong className="font-extrabold text-white">
                       {activeErrorTurn.card.year}
                     </strong>

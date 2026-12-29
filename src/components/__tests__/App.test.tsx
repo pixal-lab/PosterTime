@@ -220,12 +220,16 @@ describe('Integración UI MVP — PosterTime', () => {
       screen.getByRole('heading', { name: 'Victoria' }),
     ).toBeInTheDocument();
 
-    // Foco explicativo del error cometido durante la partida
+    // Foco visual del error cometido (insignia roja de intento vs verde de año real, sin texto redundante)
     const errorSpotlight = screen.getByRole('region', {
       name: 'Detalle del error',
     });
-    expect(within(errorSpotlight).getByText('Tu intento')).toBeInTheDocument();
-    expect(within(errorSpotlight).getByText('Estreno')).toBeInTheDocument();
+    expect(
+      errorSpotlight.querySelector('[data-error-badge="attempt"]'),
+    ).not.toBeNull();
+    expect(
+      errorSpotlight.querySelector('[data-error-badge="actual"]'),
+    ).toHaveTextContent(String(firstTurnYear));
 
     // Línea cronológica horizontal final con las 4 cartas (1 ancla + 1 error + 2 aciertos)
     const finalTimeline = screen.getByLabelText('Línea cronológica final');
