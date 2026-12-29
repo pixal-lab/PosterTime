@@ -1,0 +1,14 @@
+{
+  "version": "0.1.0",
+  "generatedAt": "2026-12-29T00:00:00.000Z",
+  "counts": {
+    "movies": {
+      "popular": 0,
+      "extended": 0
+    },
+    "anime": {
+      "popular": 0,
+      "extended": 0
+    }
+  }
+}

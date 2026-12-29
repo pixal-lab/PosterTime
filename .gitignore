@@ -1,0 +1,35 @@
+# Documentación interna de desarrollo (excluida del repositorio)
+/[Dd]oc/
+
+# Caché temporal cruda de los scripts externos de extracción
+/data-cache/
+
+# Variables de entorno y claves locales
+.env
+.env.*
+!.env.example
+
+# Dependencias y artefactos de compilación
+/node_modules/
+/dist/
+/dist-ssr/
+*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editores y SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
