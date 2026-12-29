@@ -1,4 +1,5 @@
 import {
+  Bug,
   CalendarDays,
   Check,
   ExternalLink,
@@ -9,9 +10,13 @@ import {
   Layers,
   Play,
   Sparkles,
+  Timer,
   Trophy,
   Tv,
 } from 'lucide-react';
+import { formatDurationLabel } from '@/engine/gameSession';
+import { buildBugReportUrl } from '@/services/bugReport';
+import { TIMED_DURATIONS, type TimedDurationSeconds } from '@/types/game';
 import type { CatalogManifest, Difficulty, GameMode } from '@/types/media';
 
 export type DailyChallengeStatus = 'new' | 'in-progress' | 'done';
@@ -33,6 +38,7 @@ export interface StartScreenProps {
   onDifficultyChange: (difficulty: Difficulty) => void;
   onStart: () => void;
   onStartDaily: () => void;
+  onStartTimed: (durationSeconds: TimedDurationSeconds) => void;
   onOpenAbout: () => void;
 }
 
@@ -85,6 +91,7 @@ export function StartScreen({
   onDifficultyChange,
   onStart,
   onStartDaily,
+  onStartTimed,
   onOpenAbout,
 }: StartScreenProps) {
   const moviesTotalCount =
@@ -362,10 +369,36 @@ export function StartScreen({
               )}
             </span>
           </button>
+
+          {/* Modo Contrarreloj: vidas infinitas y aciertos antes de que se acabe el tiempo */}
+          <div
+            aria-label="Modo contrarreloj"
+            className="flex items-center justify-between gap-2 rounded-2xl border border-slate-800 bg-slate-950/70 px-3 py-2"
+          >
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 shrink-0">
+              <Timer className="h-4 w-4 text-cyan-400" />
+              <span>Contrarreloj</span>
+            </span>
+
+            <div className="flex items-center gap-1.5">
+              {TIMED_DURATIONS.map((duration) => (
+                <button
+                  key={duration}
+                  type="button"
+                  disabled={isLoading || activePoolCount < 2}
+                  onClick={() => onStartTimed(duration)}
+                  aria-label={`Jugar contrarreloj ${formatDurationLabel(duration)}`}
+                  className="rounded-xl border border-cyan-500/35 bg-cyan-500/10 hover:bg-cyan-500/20 hover:border-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed px-2.5 py-1 text-xs font-bold text-cyan-200 transition-colors cursor-pointer"
+                >
+                  {formatDurationLabel(duration)}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      <footer className="relative z-10 shrink-0 pt-1 flex items-center justify-center gap-2">
+      <footer className="relative z-10 shrink-0 pt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
         <button
           type="button"
           onClick={onOpenAbout}
@@ -374,6 +407,15 @@ export function StartScreen({
           <Info className="h-3 w-3 text-indigo-400" />
           <span>Acerca de</span>
         </button>
+        <a
+          href={buildBugReportUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium text-slate-500 hover:text-rose-300 transition-colors"
+        >
+          <Bug className="h-3 w-3" />
+          <span>Reportar bug</span>
+        </a>
         <a
           href="https://pahumada.cl"
           target="_blank"

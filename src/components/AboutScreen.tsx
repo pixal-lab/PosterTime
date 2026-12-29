@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  Bug,
   Database,
   ExternalLink,
   Film,
@@ -9,6 +10,7 @@ import {
   Tv,
   UserRound,
 } from 'lucide-react';
+import { buildBugReportUrl } from '@/services/bugReport';
 import type { CatalogManifest } from '@/types/media';
 
 export interface AboutScreenProps {
@@ -183,22 +185,40 @@ export function AboutScreen({ manifest, onBack }: AboutScreenProps) {
             </p>
           </article>
 
-          {/* Crédito del autor */}
-          <article className="rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-white">
-              <UserRound className="h-4 w-4 text-amber-400 shrink-0" />
-              <h2>Creado por</h2>
-            </div>
-            <a
-              href="https://pahumada.cl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-300 hover:text-amber-200"
-            >
-              <span>pahumada.cl</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </article>
+          {/* Crédito del autor y reporte de bugs */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <article className="rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-sm font-bold text-white">
+                <UserRound className="h-4 w-4 text-amber-400 shrink-0" />
+                <h2>Creado por</h2>
+              </div>
+              <a
+                href="https://pahumada.cl"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-300 hover:text-amber-200"
+              >
+                <span>pahumada.cl</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </article>
+
+            <article className="rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-sm font-bold text-white">
+                <Bug className="h-4 w-4 text-rose-400 shrink-0" />
+                <h2>¿Encontraste un fallo?</h2>
+              </div>
+              <a
+                href={buildBugReportUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-300 hover:text-rose-200"
+              >
+                <span>Reportar bug</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </article>
+          </div>
         </div>
       </section>
     </div>

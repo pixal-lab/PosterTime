@@ -11,8 +11,10 @@ import { getDailyNumber, toLocalDateIso } from '@/engine/daily';
 import {
   createDailySession,
   createGameSession,
+  createTimedSession,
   discardBrokenCurrentCard,
   placeCurrentCard,
+  tickTimedSession,
 } from '@/engine/gameSession';
 import {
   loadCatalog,
@@ -26,7 +28,7 @@ import {
   saveDailySession,
   type StorageLike,
 } from '@/services/dailyStorage';
-import type { GameSessionState } from '@/types/game';
+import type { GameSessionState, TimedDurationSeconds } from '@/types/game';
 import type {
   CatalogManifest,
   Difficulty,
@@ -136,6 +138,49 @@ export default function App({
     [catalogProvider, initialLives, now, storage, targetScore],
   );
 
+  const startTimedGame = useCallback(
+    async (
+      selectedMode: GameMode,
+      selectedDifficulty: Difficulty,
+      durationSeconds: TimedDurationSeconds,
+    ) => {
+      setIsLoading(true);
+      setErrorMessage(null);
+      try {
+        const cards = await catalogProvider(selectedMode, selectedDifficulty);
+        setSession(
+          createTimedSession(
+            cards,
+            selectedMode,
+            selectedDifficulty,
+            durationSeconds,
+            { seed },
+          ),
+        );
+      } catch (err) {
+        setErrorMessage(
+          err instanceof Error
+            ? err.message
+            : 'No se pudo iniciar el modo contrarreloj.',
+        );
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [catalogProvider, seed],
+  );
+
+  // Reloj del modo contrarreloj
+  const isTimedPlaying =
+    session?.variant === 'timed' && session.status === 'playing';
+  useEffect(() => {
+    if (!isTimedPlaying) return;
+    const timerId = window.setInterval(() => {
+      setSession((prev) => (prev ? tickTimedSession(prev, 1) : prev));
+    }, 1000);
+    return () => window.clearInterval(timerId);
+  }, [isTimedPlaying]);
+
   // Persistir el reto diario en cada jugada y registrar estadísticas al terminar
   useEffect(() => {
     if (!session || session.variant !== 'daily') return;
@@ -196,13 +241,21 @@ export default function App({
         onDifficultyChange={setDifficulty}
         onStart={() => void startNewGame(mode, difficulty)}
         onStartDaily={() => void startDailyGame(mode)}
+        onStartTimed={(duration) =>
+          void startTimedGame(mode, difficulty, duration)
+        }
         onOpenAbout={() => setShowAbout(true)}
       />
     );
   }
 
-  if (session.status === 'won' || session.status === 'lost') {
+  if (
+    session.status === 'won' ||
+    session.status === 'lost' ||
+    session.status === 'finished'
+  ) {
     const isDaily = session.variant === 'daily';
+    const isTimed = session.variant === 'timed';
     return (
       <GameOverModal
         session={session}
@@ -210,12 +263,20 @@ export default function App({
           isDaily ? loadDailyStats(session.mode, todayIso, storage) : null
         }
         now={now}
-        onPlayAgain={() =>
+        onPlayAgain={() => {
+          if (isTimed && session.timeLimitSeconds !== null) {
+            void startTimedGame(
+              session.mode,
+              session.difficulty,
+              session.timeLimitSeconds as TimedDurationSeconds,
+            );
+            return;
+          }
           void startNewGame(
             session.mode,
             isDaily ? 'popular' : session.difficulty,
-          )
-        }
+          );
+        }}
         onChangeMode={() => setSession(null)}
       />
     );
@@ -226,7 +287,17 @@ export default function App({
       session={session}
       onPlaceCard={handlePlaceCard}
       onBrokenPoster={handleBrokenPoster}
-      onRestart={() => void startNewGame(session.mode, session.difficulty)}
+      onRestart={() => {
+        if (session.variant === 'timed' && session.timeLimitSeconds !== null) {
+          void startTimedGame(
+            session.mode,
+            session.difficulty,
+            session.timeLimitSeconds as TimedDurationSeconds,
+          );
+          return;
+        }
+        void startNewGame(session.mode, session.difficulty);
+      }}
       onExitToMenu={() => setSession(null)}
     />
   );

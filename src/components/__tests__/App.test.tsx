@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import App from '@/App';
@@ -136,7 +136,7 @@ describe('Integración UI MVP — PosterTime', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: /Jugar/i }));
+    await user.click(screen.getByRole('button', { name: 'Jugar 450' }));
     expect(provider).toHaveBeenCalledWith('movies', 'popular');
 
     // Estado inicial: 1 carta ancla, 3 vidas, 0 de 2 aciertos
@@ -266,7 +266,7 @@ describe('Integración UI MVP — PosterTime', () => {
 
     // Volver al Home comercial
     await user.click(screen.getByRole('button', { name: 'Inicio' }));
-    expect(screen.getByRole('button', { name: /Jugar/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Jugar 450' })).toBeInTheDocument();
   });
 
   it('reemplaza automáticamente un póster con error de carga sin penalizar vidas y llega a derrota al agotar vidas', async () => {
@@ -284,7 +284,7 @@ describe('Integración UI MVP — PosterTime', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: /Jugar/i }));
+    await user.click(screen.getByRole('button', { name: 'Jugar 450' }));
 
     const firstImg = screen.getByAltText(
       'Póster misterioso actual',
@@ -421,5 +421,70 @@ describe('Integración UI MVP — PosterTime', () => {
     expect(
       JSON.parse(storage.getItem('postertime:daily:stats:movies') ?? '{}'),
     ).toMatchObject({ played: 1, wins: 1, currentStreak: 1 });
+  });
+
+  it('incluye el link de reportar bug sin seed en Home y con seed en partida', async () => {
+    const user = userEvent.setup();
+    const provider = vi.fn().mockResolvedValue(demoCards);
+
+    render(
+      <App
+        manifest={testManifest}
+        catalogProvider={provider}
+        enablePreload={false}
+        seed="seed-bug-test"
+      />,
+    );
+
+    const homeBugLink = screen.getByRole('link', { name: /Reportar bug/i });
+    expect(homeBugLink.getAttribute('href')).not.toContain('seed-bug-test');
+    expect(homeBugLink.getAttribute('href')).toContain(
+      'https://github.com/pixal-lab/PosterTime/issues/new',
+    );
+
+    await user.click(screen.getByRole('button', { name: /Jugar 450/i }));
+    const hudBugLink = screen.getByRole('link', { name: /Reportar bug/i });
+    expect(hudBugLink.getAttribute('href')).toContain('seed-bug-test');
+  });
+
+  it('juega el modo contrarreloj de 30s con vidas infinitas y termina al llegar a 0', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({
+        advanceTimers: vi.advanceTimersByTime,
+      });
+      const provider = vi.fn().mockResolvedValue(demoCards);
+
+      render(
+        <App
+          manifest={testManifest}
+          catalogProvider={provider}
+          enablePreload={false}
+          seed="ui-timed-seed"
+        />,
+      );
+
+      await user.click(
+        screen.getByRole('button', { name: 'Jugar contrarreloj 30s' }),
+      );
+
+      expect(screen.getByTestId('timed-clock')).toHaveTextContent('0:30');
+      expect(screen.getByLabelText('Vidas infinitas')).toBeInTheDocument();
+
+      // Avanzar 30 ticks de 1 segundo para terminar el reto
+      await act(async () => {
+        for (let i = 0; i < 30; i++) {
+          await vi.advanceTimersByTimeAsync(1_000);
+        }
+      });
+
+      expect(
+        screen.getByRole('heading', { name: 'Tiempo terminado' }),
+      ).toBeInTheDocument();
+      const bugLink = screen.getByRole('link', { name: /Reportar bug/i });
+      expect(bugLink.getAttribute('href')).toContain('ui-timed-seed');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

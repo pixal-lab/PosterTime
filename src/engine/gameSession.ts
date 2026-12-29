@@ -2,13 +2,15 @@ import {
   DEFAULT_INITIAL_LIVES,
   DEFAULT_SITE_URL,
   DEFAULT_TARGET_SCORE,
+  TIMED_DURATIONS,
   type AttemptedSlotBounds,
   type GameConfig,
   type GameSessionState,
   type GameStatus,
+  type TimedDurationSeconds,
   type TurnResolution,
 } from '@/types/game';
-import type { GameMode, MediaCard } from '@/types/media';
+import type { Difficulty, GameMode, MediaCard } from '@/types/media';
 import { getDailyNumber, isValidDateIso } from './daily';
 import { buildDailySeed, generateRandomSeed, shuffleDeck } from './deck';
 import {
@@ -46,6 +48,19 @@ export function createGameSession(
   if (variant === 'daily' && !isValidDateIso(config.dailyDate ?? '')) {
     throw new Error('El Modo Diario requiere una fecha válida (YYYY-MM-DD).');
   }
+  if (
+    variant === 'timed' &&
+    (!config.timeLimitSeconds ||
+      !TIMED_DURATIONS.includes(config.timeLimitSeconds))
+  ) {
+    throw new Error(
+      'El modo Contrarreloj requiere una duración válida (30, 60 o 120 segundos).',
+    );
+  }
+
+  const isTimed = variant === 'timed';
+  const timeLimitSeconds = isTimed ? (config.timeLimitSeconds ?? null) : null;
+  const resolvedLives = isTimed ? Number.POSITIVE_INFINITY : maxLives;
 
   const resolvedSeed =
     config.seed !== undefined ? String(config.seed) : generateRandomSeed();
@@ -57,11 +72,13 @@ export function createGameSession(
     status: 'playing',
     variant,
     dailyDate: variant === 'daily' ? (config.dailyDate ?? null) : null,
+    timeLimitSeconds,
+    timeRemainingSeconds: timeLimitSeconds,
     mode: config.mode,
     difficulty: config.difficulty,
     seed: resolvedSeed,
-    lives: maxLives,
-    maxLives,
+    lives: resolvedLives,
+    maxLives: resolvedLives,
     score: 0,
     targetScore,
     anchorCardId: anchorCard.id,
@@ -92,6 +109,62 @@ export function createDailySession(
     dailyDate: dateIso,
     seed: buildDailySeed(dateIso, mode),
   });
+}
+
+/**
+ * Crea una partida en modo Contrarreloj: vidas infinitas y los puntos corresponden
+ * a los pósteres posicionados correctamente antes de que el tiempo llegue a 0.
+ */
+export function createTimedSession(
+  catalog: readonly MediaCard[],
+  mode: GameMode,
+  difficulty: Difficulty,
+  timeLimitSeconds: TimedDurationSeconds,
+  overrides: Pick<GameConfig, 'seed'> = {},
+): GameSessionState {
+  return createGameSession(catalog, {
+    ...overrides,
+    mode,
+    difficulty,
+    variant: 'timed',
+    timeLimitSeconds,
+  });
+}
+
+/**
+ * Descuenta segundos al reloj en una partida Contrarreloj y la finaliza al llegar a 0.
+ */
+export function tickTimedSession(
+  state: GameSessionState,
+  elapsedSeconds = 1,
+): GameSessionState {
+  if (
+    state.variant !== 'timed' ||
+    state.status !== 'playing' ||
+    state.timeRemainingSeconds === null
+  ) {
+    return state;
+  }
+
+  const remaining = Math.max(0, state.timeRemainingSeconds - elapsedSeconds);
+  return {
+    ...state,
+    timeRemainingSeconds: remaining,
+    status: remaining <= 0 ? 'finished' : 'playing',
+  };
+}
+
+/** Formatea segundos restantes como `M:SS` (ej. `0:30`, `1:05`). */
+export function formatTimer(seconds: number): string {
+  const safe = Math.max(0, Math.ceil(seconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
+
+/** Etiqueta corta de duración para contrarreloj (`30s`, `1 min`, `2 min`). */
+export function formatDurationLabel(seconds: number): string {
+  return seconds >= 60 ? `${seconds / 60} min` : `${seconds}s`;
 }
 
 /**
@@ -132,9 +205,10 @@ export function placeCurrentCard(
     ? attemptedIndex
     : findCorrectInsertIndex(state.timeline, card, attemptedIndex);
 
+  const isTimed = state.variant === 'timed';
   const nextTimeline = insertCardAt(state.timeline, card, correctIndex);
   const nextScore = isCorrect ? state.score + 1 : state.score;
-  const nextLives = isCorrect ? state.lives : state.lives - 1;
+  const nextLives = isCorrect || isTimed ? state.lives : state.lives - 1;
   const nextHistory = [...state.history, isCorrect ? 'hit' : 'miss'] as const;
 
   const turnResolution: TurnResolution = {
@@ -150,12 +224,12 @@ export function placeCurrentCard(
   let nextCard: MediaCard | null = null;
   let nextDeck = state.upcomingDeck;
 
-  if (nextLives <= 0) {
+  if (!isTimed && nextLives <= 0) {
     nextStatus = 'lost';
-  } else if (nextScore >= state.targetScore) {
+  } else if (!isTimed && nextScore >= state.targetScore) {
     nextStatus = 'won';
   } else if (state.upcomingDeck.length === 0) {
-    nextStatus = 'won';
+    nextStatus = isTimed ? 'finished' : 'won';
   } else {
     nextCard = state.upcomingDeck[0];
     nextDeck = state.upcomingDeck.slice(1);
@@ -164,7 +238,7 @@ export function placeCurrentCard(
   return {
     ...state,
     status: nextStatus,
-    lives: Math.max(0, nextLives),
+    lives: isTimed ? Number.POSITIVE_INFINITY : Math.max(0, nextLives),
     score: nextScore,
     timeline: nextTimeline,
     currentCard: nextCard,
@@ -189,7 +263,7 @@ export function discardBrokenCurrentCard(
   if (state.upcomingDeck.length === 0) {
     return {
       ...state,
-      status: 'won',
+      status: state.variant === 'timed' ? 'finished' : 'won',
       currentCard: null,
     };
   }
@@ -228,24 +302,28 @@ export function formatShareResult(
   state: GameSessionState,
   siteUrl = DEFAULT_SITE_URL,
 ): string {
+  const isTimed = state.variant === 'timed';
   const isVictory = state.status === 'won';
   const isPerfect =
     isVictory && state.lives === state.maxLives && !state.history.includes('miss');
 
-  const headline = isPerfect
-    ? '🏆 PosterTime · ¡Partida Perfecta!'
-    : isVictory
-      ? '🏆 PosterTime · ¡Línea Completada!'
-      : '🎞️ PosterTime · Reto Cronológico';
+  const headline = isTimed
+    ? '⏱️ PosterTime · Contrarreloj'
+    : isPerfect
+      ? '🏆 PosterTime · ¡Partida Perfecta!'
+      : isVictory
+        ? '🏆 PosterTime · ¡Línea Completada!'
+        : '🎞️ PosterTime · Reto Cronológico';
 
   const modeLabel =
     state.mode === 'movies' ? '🎬 Películas' : '📺 Series de Anime';
   const difficultyLabel =
     state.difficulty === 'popular' ? 'Populares' : 'Todo';
 
-  const hearts =
-    '❤️'.repeat(state.lives) +
-    '🖤'.repeat(Math.max(0, state.maxLives - state.lives));
+  const hearts = isTimed
+    ? '∞ vidas'
+    : '❤️'.repeat(state.lives) +
+      '🖤'.repeat(Math.max(0, state.maxLives - state.lives));
 
   const bestStreak = computeBestStreak(state.history);
   const years = state.timeline.map((c) => c.year);
@@ -268,21 +346,28 @@ export function formatShareResult(
   }
   const track = groupedChunks.join(' ');
 
-  const cta = isVictory
-    ? '¿Cuánto sabes de estrenos? Juega aquí:'
-    : '¿Puedes superar mi marca? Juega aquí:';
+  const cta =
+    isVictory || isTimed
+      ? '¿Cuánto sabes de estrenos? Juega aquí:'
+      : '¿Puedes superar mi marca? Juega aquí:';
+
+  const scoreLine = isTimed
+    ? `🎯 Aciertos: ${state.score}  ·  ${hearts}`
+    : `🎯 Aciertos: ${state.score}/${state.targetScore}  ·  ${hearts}`;
 
   const statsLines = [
-    `🎯 Aciertos: ${state.score}/${state.targetScore}  ·  ${hearts}`,
+    scoreLine,
     yearSpan
       ? `🔥 Mejor racha: ${bestStreak}  ·  📅 ${yearSpan}`
       : `🔥 Mejor racha: ${bestStreak}`,
   ].join('\n');
 
   const subtitle =
-    state.variant === 'daily' && state.dailyDate
-      ? `📅 Diario #${getDailyNumber(state.dailyDate)} · ${modeLabel}`
-      : `${modeLabel} (${difficultyLabel})`;
+    isTimed && state.timeLimitSeconds !== null
+      ? `${modeLabel} (${difficultyLabel}) · ${formatDurationLabel(state.timeLimitSeconds)}`
+      : state.variant === 'daily' && state.dailyDate
+        ? `📅 Diario #${getDailyNumber(state.dailyDate)} · ${modeLabel}`
+        : `${modeLabel} (${difficultyLabel})`;
 
   return [
     `${headline}\n${subtitle}`,

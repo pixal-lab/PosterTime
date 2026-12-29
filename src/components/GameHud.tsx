@@ -1,17 +1,22 @@
 import {
+  Bug,
   CalendarDays,
   CheckCircle2,
   Film,
   Flame,
   Heart,
   Home,
+  Infinity as InfinityIcon,
   Layers,
   RotateCcw,
+  Timer,
   Trophy,
   Tv,
   XCircle,
 } from 'lucide-react';
 import { getDailyNumber } from '@/engine/daily';
+import { formatDurationLabel, formatTimer } from '@/engine/gameSession';
+import { buildBugReportUrl } from '@/services/bugReport';
 import type { GameSessionState } from '@/types/game';
 
 export interface GameHudProps {
@@ -30,6 +35,10 @@ export function GameHud({ session, onRestart, onExitToMenu }: GameHudProps) {
   const modeName = session.mode === 'movies' ? 'Películas' : 'Anime';
   const diffName = session.difficulty === 'popular' ? 'Populares' : 'Todo';
   const isDaily = session.variant === 'daily' && session.dailyDate !== null;
+  const isTimed =
+    session.variant === 'timed' && session.timeRemainingSeconds !== null;
+  const isUrgent =
+    isTimed && (session.timeRemainingSeconds ?? 0) <= 10;
 
   return (
     <aside
@@ -59,6 +68,12 @@ export function GameHud({ session, onRestart, onExitToMenu }: GameHudProps) {
             <span>Diario #{getDailyNumber(session.dailyDate)}</span>
           </span>
         )}
+        {isTimed && session.timeLimitSeconds !== null && (
+          <span className="inline-flex items-center gap-1.5 w-fit rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1.5 text-xs font-bold text-cyan-200">
+            <Timer className="h-3.5 w-3.5 shrink-0" />
+            <span>{formatDurationLabel(session.timeLimitSeconds)}</span>
+          </span>
+        )}
       </div>
 
       {/* Botón único de Inicio: izquierda en móvil, abajo en escritorio */}
@@ -72,29 +87,60 @@ export function GameHud({ session, onRestart, onExitToMenu }: GameHudProps) {
         <span className="hidden md:inline">Inicio</span>
       </button>
 
-      {/* Bloque central minimalista: Corazones + Progreso visual + Racha de iconos */}
+      {/* Bloque central minimalista: Reloj/Corazones + Progreso visual + Racha de iconos */}
       <div className="order-2 md:order-2 flex flex-row md:flex-col items-center md:items-stretch gap-2.5 md:gap-3 md:my-auto">
-        <div
-          aria-label={`Vidas restantes: ${session.lives} de ${session.maxLives}`}
-          className="rounded-xl md:rounded-2xl border border-slate-800 bg-slate-950/75 px-2.5 py-1.5 md:p-3 flex items-center justify-center gap-1.5"
-        >
-          {Array.from({ length: session.maxLives }, (_, idx) => {
-            const alive = idx < session.lives;
-            return (
-              <Heart
-                key={idx}
-                className={`h-4 w-4 md:h-5 md:w-5 transition-all duration-300 ${
-                  alive
-                    ? 'fill-rose-500 text-rose-500 scale-100'
-                    : 'fill-slate-800 text-slate-700 scale-90'
-                }`}
-              />
-            );
-          })}
-        </div>
+        {isTimed ? (
+          <>
+            <div
+              aria-label={`Tiempo restante: ${formatTimer(session.timeRemainingSeconds ?? 0)}`}
+              data-testid="timed-clock"
+              className={`rounded-xl md:rounded-2xl border px-3 py-1.5 md:p-3 flex items-center justify-center gap-1.5 transition-colors ${
+                isUrgent
+                  ? 'border-rose-500/60 bg-rose-500/15 text-rose-300 animate-pulse'
+                  : 'border-cyan-500/40 bg-cyan-500/10 text-cyan-200'
+              }`}
+            >
+              <Timer className="h-4 w-4 md:h-5 md:w-5 shrink-0" />
+              <strong className="text-sm md:text-xl font-black tabular-nums leading-none">
+                {formatTimer(session.timeRemainingSeconds ?? 0)}
+              </strong>
+            </div>
+
+            <div
+              aria-label="Vidas infinitas"
+              className="hidden md:flex rounded-2xl border border-slate-800 bg-slate-950/75 p-2.5 items-center justify-center gap-1.5 text-rose-400"
+            >
+              <Heart className="h-4 w-4 fill-rose-500 text-rose-500" />
+              <InfinityIcon className="h-4 w-4 text-slate-300" />
+            </div>
+          </>
+        ) : (
+          <div
+            aria-label={`Vidas restantes: ${session.lives} de ${session.maxLives}`}
+            className="rounded-xl md:rounded-2xl border border-slate-800 bg-slate-950/75 px-2.5 py-1.5 md:p-3 flex items-center justify-center gap-1.5"
+          >
+            {Array.from({ length: session.maxLives }, (_, idx) => {
+              const alive = idx < session.lives;
+              return (
+                <Heart
+                  key={idx}
+                  className={`h-4 w-4 md:h-5 md:w-5 transition-all duration-300 ${
+                    alive
+                      ? 'fill-rose-500 text-rose-500 scale-100'
+                      : 'fill-slate-800 text-slate-700 scale-90'
+                  }`}
+                />
+              );
+            })}
+          </div>
+        )}
 
         <div
-          aria-label={`Aciertos: ${session.score} de ${session.targetScore}`}
+          aria-label={
+            isTimed
+              ? `Aciertos: ${session.score}`
+              : `Aciertos: ${session.score} de ${session.targetScore}`
+          }
           className="rounded-xl md:rounded-2xl border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 md:p-3"
         >
           <div className="flex items-center justify-center md:justify-between gap-2">
@@ -104,21 +150,25 @@ export function GameHud({ session, onRestart, onExitToMenu }: GameHudProps) {
                 {session.score}
               </strong>
             </div>
-            <span className="text-[11px] font-semibold text-indigo-300/80">
-              {session.targetScore}
-            </span>
+            {!isTimed && (
+              <span className="text-[11px] font-semibold text-indigo-300/80">
+                {session.targetScore}
+              </span>
+            )}
           </div>
 
-          <div className="hidden md:grid grid-cols-10 gap-1 mt-2.5">
-            {Array.from({ length: session.targetScore }, (_, idx) => (
-              <span
-                key={idx}
-                className={`h-1.5 rounded-full transition-colors ${
-                  idx < session.score ? 'bg-indigo-400' : 'bg-slate-800'
-                }`}
-              />
-            ))}
-          </div>
+          {!isTimed && (
+            <div className="hidden md:grid grid-cols-10 gap-1 mt-2.5">
+              {Array.from({ length: session.targetScore }, (_, idx) => (
+                <span
+                  key={idx}
+                  className={`h-1.5 rounded-full transition-colors ${
+                    idx < session.score ? 'bg-indigo-400' : 'bg-slate-800'
+                  }`}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         {session.history.length > 0 && (
@@ -133,6 +183,18 @@ export function GameHud({ session, onRestart, onExitToMenu }: GameHudProps) {
           </div>
         )}
       </div>
+
+      {/* Reportar bug con datos de la partida (incluye seed) */}
+      <a
+        href={buildBugReportUrl(session)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Reportar bug"
+        className="order-4 md:order-5 hidden md:inline-flex items-center justify-center gap-1.5 rounded-xl px-2 py-1 text-[11px] font-medium text-slate-500 hover:text-rose-300 transition-colors"
+      >
+        <Bug className="h-3.5 w-3.5 shrink-0" />
+        <span>Reportar bug</span>
+      </a>
 
       {/* Botón único de Reiniciar: derecha en móvil, sobre Inicio en escritorio.
           En el reto diario no se puede reiniciar (habría ventaja al conocer las cartas). */}

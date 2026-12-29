@@ -6,10 +6,14 @@ export const DEFAULT_SITE_URL = 'http://postertime.pahumada.cl/';
 
 export type TurnOutcome = 'hit' | 'miss';
 
-export type GameStatus = 'playing' | 'won' | 'lost';
+export type GameStatus = 'playing' | 'won' | 'lost' | 'finished';
 
-/** `free`: partida libre con semilla aleatoria. `daily`: reto diario con semilla por fecha. */
-export type GameVariant = 'free' | 'daily';
+/** `free`: partida libre. `daily`: reto diario. `timed`: contrarreloj con vidas infinitas. */
+export type GameVariant = 'free' | 'daily' | 'timed';
+
+export type TimedDurationSeconds = 30 | 60 | 120;
+
+export const TIMED_DURATIONS: readonly TimedDurationSeconds[] = [30, 60, 120];
 
 export interface GameConfig {
   mode: GameMode;
@@ -20,6 +24,8 @@ export interface GameConfig {
   variant?: GameVariant;
   /** Obligatoria cuando `variant === 'daily'` (formato `YYYY-MM-DD`). */
   dailyDate?: string;
+  /** Duración en segundos cuando `variant === 'timed'` (30, 60 o 120). */
+  timeLimitSeconds?: TimedDurationSeconds;
 }
 
 export interface DailyStats {
@@ -50,6 +56,8 @@ export interface GameSessionState {
   status: GameStatus;
   variant: GameVariant;
   dailyDate: string | null;
+  timeLimitSeconds: number | null;
+  timeRemainingSeconds: number | null;
   mode: GameMode;
   difficulty: Difficulty;
   seed: string;

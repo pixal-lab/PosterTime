@@ -3,6 +3,7 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
+  Bug,
   CalendarDays,
   Check,
   CheckCircle2,
@@ -12,12 +13,14 @@ import {
   Flame,
   Heart,
   Home,
+  Infinity as InfinityIcon,
   Layers,
   Play,
   RotateCcw,
   Share2,
   Skull,
   Sparkles,
+  Timer,
   Trophy,
   XCircle,
   ZoomIn,
@@ -27,7 +30,12 @@ import {
   getDailyNumber,
   msUntilNextLocalDay,
 } from '@/engine/daily';
-import { computeBestStreak, formatShareResult } from '@/engine/gameSession';
+import {
+  computeBestStreak,
+  formatDurationLabel,
+  formatShareResult,
+} from '@/engine/gameSession';
+import { buildBugReportUrl } from '@/services/bugReport';
 import { computeDailyAccuracy } from '@/services/dailyStorage';
 import type {
   AttemptedSlotBounds,
@@ -139,6 +147,7 @@ export function GameOverModal({
 
   const isVictory = session.status === 'won';
   const isDaily = session.variant === 'daily' && session.dailyDate !== null;
+  const isTimed = session.variant === 'timed';
   const bestStreak = computeBestStreak(session.history);
 
   const turnByCardId = useMemo(() => {
@@ -227,9 +236,11 @@ export function GameOverModal({
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 ${
-          isVictory
-            ? 'bg-[radial-gradient(circle_at_50%_0%,_rgba(16,185,129,0.20),_rgba(15,23,42,0)_58%)]'
-            : 'bg-[radial-gradient(circle_at_50%_0%,_rgba(244,63,94,0.20),_rgba(15,23,42,0)_58%)]'
+          isTimed
+            ? 'bg-[radial-gradient(circle_at_50%_0%,_rgba(6,182,212,0.20),_rgba(15,23,42,0)_58%)]'
+            : isVictory
+              ? 'bg-[radial-gradient(circle_at_50%_0%,_rgba(16,185,129,0.20),_rgba(15,23,42,0)_58%)]'
+              : 'bg-[radial-gradient(circle_at_50%_0%,_rgba(244,63,94,0.20),_rgba(15,23,42,0)_58%)]'
         }`}
       />
 
@@ -242,12 +253,16 @@ export function GameOverModal({
               <div className="flex items-center gap-2.5">
                 <div
                   className={`inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl border ${
-                    isVictory
-                      ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-400'
-                      : 'border-rose-500/40 bg-rose-500/15 text-rose-400'
+                    isTimed
+                      ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300'
+                      : isVictory
+                        ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-400'
+                        : 'border-rose-500/40 bg-rose-500/15 text-rose-400'
                   }`}
                 >
-                  {isVictory ? (
+                  {isTimed ? (
+                    <Timer className="h-5 w-5 sm:h-6 sm:w-6" />
+                  ) : isVictory ? (
                     <Trophy className="h-5 w-5 sm:h-6 sm:w-6" />
                   ) : (
                     <Skull className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -256,7 +271,11 @@ export function GameOverModal({
 
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white leading-none">
-                    {isVictory ? 'Victoria' : 'Fin de la partida'}
+                    {isTimed
+                      ? 'Tiempo terminado'
+                      : isVictory
+                        ? 'Victoria'
+                        : 'Fin de la partida'}
                   </h2>
 
                   <div className="mt-1.5 flex items-center gap-3 text-xs">
@@ -276,21 +295,34 @@ export function GameOverModal({
                       <span>{bestStreak}</span>
                     </span>
 
-                    <span className="inline-flex items-center gap-1">
-                      {Array.from({ length: session.maxLives }, (_, idx) => {
-                        const alive = idx < session.lives;
-                        return (
-                          <Heart
-                            key={idx}
-                            className={`h-3.5 w-3.5 ${
-                              alive
-                                ? 'fill-rose-500 text-rose-500'
-                                : 'fill-slate-800 text-slate-700'
-                            }`}
-                          />
-                        );
-                      })}
-                    </span>
+                    {isTimed ? (
+                      <span
+                        title="Vidas infinitas"
+                        className="inline-flex items-center gap-1 font-bold text-cyan-300"
+                      >
+                        <Timer className="h-3.5 w-3.5" />
+                        <span>
+                          {formatDurationLabel(session.timeLimitSeconds ?? 0)}
+                        </span>
+                        <InfinityIcon className="h-3.5 w-3.5 text-slate-400 ml-0.5" />
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1">
+                        {Array.from({ length: session.maxLives }, (_, idx) => {
+                          const alive = idx < session.lives;
+                          return (
+                            <Heart
+                              key={idx}
+                              className={`h-3.5 w-3.5 ${
+                                alive
+                                  ? 'fill-rose-500 text-rose-500'
+                                  : 'fill-slate-800 text-slate-700'
+                              }`}
+                            />
+                          );
+                        })}
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -391,47 +423,61 @@ export function GameOverModal({
           )}
 
           {/* Tira interactiva de turnos: pulsar cualquiera centra esa carta en la línea */}
-          {session.turns.length > 0 && (
-            <div
-              aria-label="Secuencia de turnos"
-              className="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center gap-1.5"
+          <div className="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            {session.turns.length > 0 ? (
+              <div
+                aria-label="Secuencia de turnos"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                {session.turns.map((turn) => {
+                  const isSelected = focusedCardId === turn.card.id;
+                  return turn.isCorrect ? (
+                    <button
+                      key={turn.card.id}
+                      type="button"
+                      data-outcome="hit"
+                      aria-label={`Ver turno ${turn.turnNumber} acertado ${turn.card.title}`}
+                      onClick={() => setFocusedCardId(turn.card.id)}
+                      className={`inline-flex items-center justify-center rounded-lg border p-1 transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-emerald-500/30 border-emerald-400 text-emerald-300 scale-110'
+                          : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400/85 hover:bg-emerald-500/20'
+                      }`}
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                    </button>
+                  ) : (
+                    <button
+                      key={turn.card.id}
+                      type="button"
+                      data-outcome="miss"
+                      aria-label={`Ver error del turno ${turn.turnNumber} ${turn.card.title}`}
+                      onClick={() => setFocusedCardId(turn.card.id)}
+                      className={`inline-flex items-center justify-center rounded-lg border p-1 transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-rose-500/35 border-rose-400 text-rose-200 scale-110 ring-2 ring-rose-500/30'
+                          : 'bg-rose-500/15 border-rose-500/40 text-rose-400 hover:bg-rose-500/25'
+                      }`}
+                    >
+                      <XCircle className="h-3.5 w-3.5" />
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <span />
+            )}
+
+            <a
+              href={buildBugReportUrl(session)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-rose-300 transition-colors shrink-0 ml-auto"
             >
-              {session.turns.map((turn) => {
-                const isSelected = focusedCardId === turn.card.id;
-                return turn.isCorrect ? (
-                  <button
-                    key={turn.card.id}
-                    type="button"
-                    data-outcome="hit"
-                    aria-label={`Ver turno ${turn.turnNumber} acertado ${turn.card.title}`}
-                    onClick={() => setFocusedCardId(turn.card.id)}
-                    className={`inline-flex items-center justify-center rounded-lg border p-1 transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-emerald-500/30 border-emerald-400 text-emerald-300 scale-110'
-                        : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400/85 hover:bg-emerald-500/20'
-                    }`}
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                  </button>
-                ) : (
-                  <button
-                    key={turn.card.id}
-                    type="button"
-                    data-outcome="miss"
-                    aria-label={`Ver error del turno ${turn.turnNumber} ${turn.card.title}`}
-                    onClick={() => setFocusedCardId(turn.card.id)}
-                    className={`inline-flex items-center justify-center rounded-lg border p-1 transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-rose-500/35 border-rose-400 text-rose-200 scale-110 ring-2 ring-rose-500/30'
-                        : 'bg-rose-500/15 border-rose-500/40 text-rose-400 hover:bg-rose-500/25'
-                    }`}
-                  >
-                    <XCircle className="h-3.5 w-3.5" />
-                  </button>
-                );
-              })}
-            </div>
-          )}
+              <Bug className="h-3 w-3" />
+              <span>Reportar bug</span>
+            </a>
+          </div>
         </div>
 
         {/* Foco explicativo del error: compara visualmente el intento vs el año real */}
