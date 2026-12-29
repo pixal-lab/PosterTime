@@ -1,1 +1,5513 @@
-[]
+[
+  {
+    "id": "anilist-101922",
+    "title": "Demon Slayer: Kimetsu no Yaiba",
+    "originalTitle": "Kimetsu no Yaiba",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/101922"
+  },
+  {
+    "id": "anilist-1535",
+    "title": "Death Note",
+    "originalTitle": "DEATH NOTE",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg",
+    "genres": [
+      "Misterio",
+      "Psicológico",
+      "Sobrenatural",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/1535"
+  },
+  {
+    "id": "anilist-21459",
+    "title": "My Hero Academia",
+    "originalTitle": "Boku no Hero Academia",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia"
+    ],
+    "externalUrl": "https://anilist.co/anime/21459"
+  },
+  {
+    "id": "anilist-11061",
+    "title": "Hunter x Hunter (2011)",
+    "originalTitle": "HUNTER×HUNTER (2011)",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-y5gsT1hoHuHw.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/11061"
+  },
+  {
+    "id": "anilist-5114",
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "originalTitle": "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "year": 2009,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5114-nSWCgQlmOMtj.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/5114"
+  },
+  {
+    "id": "anilist-20",
+    "title": "Naruto",
+    "originalTitle": "NARUTO",
+    "year": 2002,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20-dE6UHbFFg1A5.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Drama",
+      "Fantasía",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20"
+  },
+  {
+    "id": "anilist-11757",
+    "title": "Sword Art Online",
+    "originalTitle": "Sword Art Online",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/11757"
+  },
+  {
+    "id": "anilist-127230",
+    "title": "Chainsaw Man",
+    "originalTitle": "Chainsaw Man",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-DdP4vAdssLoz.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Terror",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/127230"
+  },
+  {
+    "id": "anilist-101759",
+    "title": "The Promised Neverland",
+    "originalTitle": "Yakusoku no Neverland",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101759-8UR7r9MNVpz2.jpg",
+    "genres": [
+      "Drama",
+      "Fantasía",
+      "Terror",
+      "Misterio",
+      "Psicológico",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/101759"
+  },
+  {
+    "id": "anilist-21355",
+    "title": "Re:ZERO -Starting Life in Another World-",
+    "originalTitle": "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21355-wRVUrGxpvIQQ.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía",
+      "Psicológico",
+      "Romance",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/21355"
+  },
+  {
+    "id": "anilist-21507",
+    "title": "Mob Psycho 100",
+    "originalTitle": "Mob Psycho 100",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21507-6YUSbh2m0N1p.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama",
+      "Psicológico",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/21507"
+  },
+  {
+    "id": "anilist-20755",
+    "title": "Assassination Classroom",
+    "originalTitle": "Ansatsu Kyoushitsu",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20755-dWrhs569YGUO.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20755"
+  },
+  {
+    "id": "anilist-21234",
+    "title": "ERASED",
+    "originalTitle": "Boku dake ga Inai Machi",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21234-XmqW39aQ9o7O.jpg",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Sobrenatural",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/21234"
+  },
+  {
+    "id": "anilist-97940",
+    "title": "Black Clover",
+    "originalTitle": "Black Clover",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97940-fyh8o7gNbha0.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/97940"
+  },
+  {
+    "id": "anilist-9253",
+    "title": "Steins;Gate",
+    "originalTitle": "Steins;Gate",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9253-tIUXF2gfU8Sg.jpg",
+    "genres": [
+      "Drama",
+      "Psicológico",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/9253"
+  },
+  {
+    "id": "anilist-20464",
+    "title": "HAIKYU!!",
+    "originalTitle": "Haikyuu!!",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20464-ooZUyBe4ptp9.png",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/20464"
+  },
+  {
+    "id": "anilist-101291",
+    "title": "Rascal Does Not Dream of Bunny Girl Senpai",
+    "originalTitle": "Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101291-wfEdgPqtfU0l.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/101291"
+  },
+  {
+    "id": "anilist-140960",
+    "title": "SPY x FAMILY",
+    "originalTitle": "SPY×FAMILY",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140960-Kb6R5nYQfjmP.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/140960"
+  },
+  {
+    "id": "anilist-101921",
+    "title": "Kaguya-sama: Love is War",
+    "originalTitle": "Kaguya-sama wa Kokurasetai: Tensaitachi no Renai Zunousen",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101921-ufrjLzhSz7L1.jpg",
+    "genres": [
+      "Comedia",
+      "Psicológico",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/101921"
+  },
+  {
+    "id": "anilist-105333",
+    "title": "Dr. STONE",
+    "originalTitle": "Dr. STONE",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105333-GybuoSoOZfpH.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/105333"
+  },
+  {
+    "id": "anilist-101348",
+    "title": "Vinland Saga",
+    "originalTitle": "VINLAND SAGA",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101348-2fhDFPCuMNiz.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama"
+    ],
+    "externalUrl": "https://anilist.co/anime/101348"
+  },
+  {
+    "id": "anilist-124080",
+    "title": "Horimiya",
+    "originalTitle": "Horimiya",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124080-3i22mRVPBS0T.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/124080"
+  },
+  {
+    "id": "anilist-21827",
+    "title": "Violet Evergarden",
+    "originalTitle": "Violet Evergarden",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21827-ubzq619ZA2E9.png",
+    "genres": [
+      "Drama",
+      "Fantasía",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/21827"
+  },
+  {
+    "id": "anilist-4224",
+    "title": "Toradora!",
+    "originalTitle": "Toradora!",
+    "year": 2008,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4224-PXVMBLNwy2aF.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/4224"
+  },
+  {
+    "id": "anilist-20613",
+    "title": "Akame ga Kill!",
+    "originalTitle": "Akame ga Kill!",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20613-HXHpec4bemk5.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía",
+      "Terror",
+      "Psicológico",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/20613"
+  },
+  {
+    "id": "anilist-20447",
+    "title": "Noragami",
+    "originalTitle": "Noragami",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20447-EoQXeygHaVCK.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20447"
+  },
+  {
+    "id": "anilist-269",
+    "title": "Bleach",
+    "originalTitle": "BLEACH",
+    "year": 2004,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx269-d2GmRkJbMopq.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/269"
+  },
+  {
+    "id": "anilist-20789",
+    "title": "The Seven Deadly Sins",
+    "originalTitle": "Nanatsu no Taizai",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20789-Ma5ouSYPkru9.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Ecchi",
+      "Fantasía",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20789"
+  },
+  {
+    "id": "anilist-21202",
+    "title": "KONOSUBA -God's blessing on this wonderful world!",
+    "originalTitle": "Kono Subarashii Sekai ni Shukufuku wo!",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21202-mPOr80AEjUcZ.png",
+    "genres": [
+      "Aventura",
+      "Comedia",
+      "Ecchi",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/21202"
+  },
+  {
+    "id": "anilist-1575",
+    "title": "Code Geass: Lelouch of the Rebellion",
+    "originalTitle": "Code Geass: Hangyaku no Lelouch",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1575-hsmWM2ydNm1m.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Mecha",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/1575"
+  },
+  {
+    "id": "anilist-99423",
+    "title": "DARLING in the FRANXX",
+    "originalTitle": "Darling in the Franxx",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99423-8MBxtwCeHf8B.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Mecha",
+      "Psicológico",
+      "Romance",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/99423"
+  },
+  {
+    "id": "anilist-20623",
+    "title": "Parasyte -the maxim-",
+    "originalTitle": "Kiseijuu: Sei no Kakuritsu",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20623-dUARfggnNDOe.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Terror",
+      "Psicológico",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/20623"
+  },
+  {
+    "id": "anilist-30",
+    "title": "Neon Genesis Evangelion",
+    "originalTitle": "Shin Seiki Evangelion",
+    "year": 1995,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx30-AI1zr74Dh4ye.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Mecha",
+      "Misterio",
+      "Psicológico",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/30"
+  },
+  {
+    "id": "anilist-154587",
+    "title": "Frieren: Beyond Journey’s End",
+    "originalTitle": "Sousou no Frieren",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg",
+    "genres": [
+      "Aventura",
+      "Drama",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/154587"
+  },
+  {
+    "id": "anilist-105310",
+    "title": "Fire Force",
+    "originalTitle": "Enen no Shouboutai",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105310-2PKUvoaA6fTn.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Ciencia ficción",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/105310"
+  },
+  {
+    "id": "anilist-14719",
+    "title": "JoJo's Bizarre Adventure (TV)",
+    "originalTitle": "JoJo no Kimyou na Bouken (TV)",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14719-VT5dRzTBSZ0w.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/14719"
+  },
+  {
+    "id": "anilist-101280",
+    "title": "That Time I Got Reincarnated as a Slime",
+    "originalTitle": "Tensei Shitara Slime Datta Ken",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101280-tDxCVJm714nt.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/101280"
+  },
+  {
+    "id": "anilist-1",
+    "title": "Cowboy Bebop",
+    "originalTitle": "Cowboy Bebop",
+    "year": 1998,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1-GCsPm7waJ4kS.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/1"
+  },
+  {
+    "id": "anilist-108465",
+    "title": "Mushoku Tensei: Jobless Reincarnation",
+    "originalTitle": "Mushoku Tensei: Isekai Ittara Honki Dasu",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108465-1ANspF1EWyFx.jpg",
+    "genres": [
+      "Aventura",
+      "Drama",
+      "Ecchi",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/108465"
+  },
+  {
+    "id": "anilist-20931",
+    "title": "Death Parade",
+    "originalTitle": "Death Parade",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20931-bktYqOcxPERi.jpg",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Sobrenatural",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/20931"
+  },
+  {
+    "id": "anilist-99263",
+    "title": "The Rising of the Shield Hero",
+    "originalTitle": "Tate no Yuusha no Nariagari",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99263-LcazQwdlWzMy.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/99263"
+  },
+  {
+    "id": "anilist-151807",
+    "title": "Solo Leveling",
+    "originalTitle": "Ore dake Level Up na Ken",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/151807"
+  },
+  {
+    "id": "anilist-9919",
+    "title": "Blue Exorcist",
+    "originalTitle": "Ao no Exorcist",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9919-nXS7JOZrWHfS.jpg",
+    "genres": [
+      "Acción",
+      "Fantasía",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/9919"
+  },
+  {
+    "id": "anilist-98314",
+    "title": "Kakegurui",
+    "originalTitle": "Kakegurui",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b98314-TSJykxVwCCQN.jpg",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico"
+    ],
+    "externalUrl": "https://anilist.co/anime/98314"
+  },
+  {
+    "id": "anilist-98659",
+    "title": "Classroom of the Elite",
+    "originalTitle": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98659-WNyPLIZDpGGY.jpg",
+    "genres": [
+      "Drama",
+      "Psicológico"
+    ],
+    "externalUrl": "https://anilist.co/anime/98659"
+  },
+  {
+    "id": "anilist-120120",
+    "title": "Tokyo Revengers",
+    "originalTitle": "Tokyo Revengers",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120120-cWDmnmeEntSe.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/120120"
+  },
+  {
+    "id": "anilist-6547",
+    "title": "Angel Beats!",
+    "originalTitle": "Angel Beats!",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6547-SYexAn5aFyss.png",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/6547"
+  },
+  {
+    "id": "anilist-132405",
+    "title": "My Dress-Up Darling",
+    "originalTitle": "Sono Bisque Doll wa Koi wo Suru",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132405-qP7FQYGmNI3d.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/132405"
+  },
+  {
+    "id": "anilist-20997",
+    "title": "Charlotte",
+    "originalTitle": "Charlotte",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20997-axVYrsIfjtYJ.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Ciencia ficción",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20997"
+  },
+  {
+    "id": "anilist-10620",
+    "title": "The Future Diary",
+    "originalTitle": "Mirai Nikki",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10620-dUZeNej0W4QN.png",
+    "genres": [
+      "Acción",
+      "Terror",
+      "Misterio",
+      "Psicológico",
+      "Sobrenatural",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/10620"
+  },
+  {
+    "id": "anilist-21311",
+    "title": "Bungo Stray Dogs",
+    "originalTitle": "Bungou Stray Dogs",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21311-hAXyT8Yoh6G9.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/21311"
+  },
+  {
+    "id": "anilist-18679",
+    "title": "Kill la Kill",
+    "originalTitle": "Kill la Kill",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18679-lbkq7iYESoFW.png",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Ecchi"
+    ],
+    "externalUrl": "https://anilist.co/anime/18679"
+  },
+  {
+    "id": "anilist-20832",
+    "title": "Overlord",
+    "originalTitle": "Overlord",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20832-vUNm5zrYWifc.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/20832"
+  },
+  {
+    "id": "anilist-97986",
+    "title": "Made in Abyss",
+    "originalTitle": "Made in Abyss",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97986-TQ7dCgbS3y5s.jpg",
+    "genres": [
+      "Aventura",
+      "Drama",
+      "Fantasía",
+      "Terror",
+      "Misterio",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/97986"
+  },
+  {
+    "id": "anilist-20923",
+    "title": "Food Wars!",
+    "originalTitle": "Shokugeki no Souma",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20923-pNT38pjW3RFH.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi"
+    ],
+    "externalUrl": "https://anilist.co/anime/20923"
+  },
+  {
+    "id": "anilist-20920",
+    "title": "Is It Wrong to Try to Pick Up Girls in a Dungeon?",
+    "originalTitle": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20920-MTREwZOG4BAD.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/20920"
+  },
+  {
+    "id": "anilist-171018",
+    "title": "DAN DA DAN",
+    "originalTitle": "Dandadan",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171018-60q1B6GK2Ghb.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Ciencia ficción",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/171018"
+  },
+  {
+    "id": "anilist-3588",
+    "title": "Soul Eater",
+    "originalTitle": "Soul Eater",
+    "year": 2008,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3588-fSMggQoFSbUI.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/3588"
+  },
+  {
+    "id": "anilist-15809",
+    "title": "The Devil is a Part-Timer!",
+    "originalTitle": "Hataraku Maou-sama!",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15809-ECv3HyOYJKrk.jpg",
+    "genres": [
+      "Comedia",
+      "Fantasía",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/15809"
+  },
+  {
+    "id": "anilist-9989",
+    "title": "Anohana: The Flower We Saw That Day",
+    "originalTitle": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9989-hImMg6kCMm6I.jpg",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/9989"
+  },
+  {
+    "id": "anilist-14813",
+    "title": "My Teen Romantic Comedy SNAFU",
+    "originalTitle": "Yahari Ore no Seishun Love Come wa Machigatteiru.",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14813-3mNvcKNEQcDs.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/14813"
+  },
+  {
+    "id": "anilist-2001",
+    "title": "Gurren Lagann",
+    "originalTitle": "Tengen Toppa Gurren Lagann",
+    "year": 2007,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2001-XwRnjzGeFWRQ.png",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama",
+      "Mecha",
+      "Romance",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/2001"
+  },
+  {
+    "id": "anilist-6702",
+    "title": "Fairy Tail",
+    "originalTitle": "FAIRY TAIL",
+    "year": 2009,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b6702-KI4qgSMyI8Pm.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/6702"
+  },
+  {
+    "id": "anilist-101347",
+    "title": "Dororo",
+    "originalTitle": "Dororo",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101347-TGaDwEYqLfm1.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/101347"
+  },
+  {
+    "id": "anilist-128893",
+    "title": "Hell’s Paradise",
+    "originalTitle": "Jigokuraku",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128893-Gc2t8b8M0mVu.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/128893"
+  },
+  {
+    "id": "anilist-13601",
+    "title": "PSYCHO-PASS",
+    "originalTitle": "PSYCHO-PASS",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13601-i42VFuHpqEOJ.jpg",
+    "genres": [
+      "Acción",
+      "Psicológico",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/13601"
+  },
+  {
+    "id": "anilist-14741",
+    "title": "Love, Chunibyo & Other Delusions",
+    "originalTitle": "Chuunibyou demo Koi ga Shitai!",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14741-CGXEIeUe2roA.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/14741"
+  },
+  {
+    "id": "anilist-12189",
+    "title": "Hyouka",
+    "originalTitle": "Hyouka",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12189-zj5AWUYO53Fv.jpg",
+    "genres": [
+      "Misterio",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/12189"
+  },
+  {
+    "id": "anilist-19",
+    "title": "Monster",
+    "originalTitle": "MONSTER",
+    "year": 2004,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx19-gtMC64182sm4.jpg",
+    "genres": [
+      "Drama",
+      "Terror",
+      "Misterio",
+      "Psicológico",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/19"
+  },
+  {
+    "id": "anilist-161645",
+    "title": "The Apothecary Diaries",
+    "originalTitle": "Kusuriya no Hitorigoto",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx161645-QLbzHXiYRgV2.jpg",
+    "genres": [
+      "Drama",
+      "Misterio"
+    ],
+    "externalUrl": "https://anilist.co/anime/161645"
+  },
+  {
+    "id": "anilist-10087",
+    "title": "Fate/Zero",
+    "originalTitle": "Fate/Zero",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10087-M4Hd9qrHGrXk.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/10087"
+  },
+  {
+    "id": "anilist-115230",
+    "title": "Tower of God",
+    "originalTitle": "Kami no Tou: Tower of God",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx115230-QHOdSN7yt8ab.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía",
+      "Misterio"
+    ],
+    "externalUrl": "https://anilist.co/anime/115230"
+  },
+  {
+    "id": "anilist-150672",
+    "title": "OSHI NO KO",
+    "originalTitle": "[Oshi no Ko]",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx150672-WqmmwZ4nMzAy.png",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/150672"
+  },
+  {
+    "id": "anilist-116589",
+    "title": "86 EIGHTY-SIX",
+    "originalTitle": "86: Eighty Six",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116589-KawXHB6sApFt.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Mecha",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/116589"
+  },
+  {
+    "id": "anilist-137822",
+    "title": "BLUE LOCK",
+    "originalTitle": "Blue Lock",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137822-U8naszP96vzC.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/137822"
+  },
+  {
+    "id": "anilist-20829",
+    "title": "Seraph of the End: Vampire Reign",
+    "originalTitle": "Owari no Seraph",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20829-pgsXVjrfyI5V.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20829"
+  },
+  {
+    "id": "anilist-9756",
+    "title": "Puella Magi Madoka Magica",
+    "originalTitle": "Mahou Shoujo Madoka☆Magica",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9756-QnUGwlwwnsuN.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Mahou Shoujo",
+      "Psicológico",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/9756"
+  },
+  {
+    "id": "anilist-99578",
+    "title": "Wotakoi: Love is Hard for Otaku",
+    "originalTitle": "Wotaku ni Koi wa Muzukashii",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99578-oO5KChtfhzln.png",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/99578"
+  },
+  {
+    "id": "anilist-21776",
+    "title": "Miss Kobayashi's Dragon Maid",
+    "originalTitle": "Kobayashi-san Chi no Maidragon",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21776-bwPaYKhnKfUs.png",
+    "genres": [
+      "Comedia",
+      "Fantasía",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/21776"
+  },
+  {
+    "id": "anilist-103572",
+    "title": "The Quintessential Quintuplets",
+    "originalTitle": "Go-toubun no Hanayome",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx103572-cchriAdH95cQ.png",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/103572"
+  },
+  {
+    "id": "anilist-130298",
+    "title": "The Eminence in Shadow",
+    "originalTitle": "Kage no Jitsuryokusha ni Naritakute!",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx130298-YMdcKHytpWNH.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/130298"
+  },
+  {
+    "id": "anilist-133965",
+    "title": "Komi Can’t Communicate",
+    "originalTitle": "Komi-san wa, Komyushou desu.",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx133965-9TZBS4m4yvED.png",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/133965"
+  },
+  {
+    "id": "anilist-114535",
+    "title": "To Your Eternity",
+    "originalTitle": "Fumetsu no Anata e",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114535-y3NnjexcqKG1.jpg",
+    "genres": [
+      "Aventura",
+      "Drama",
+      "Fantasía",
+      "Psicológico",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/114535"
+  },
+  {
+    "id": "anilist-11617",
+    "title": "High School DxD",
+    "originalTitle": "High School DxD",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx11617-nmxMU9Zh3H5R.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/11617"
+  },
+  {
+    "id": "anilist-105334",
+    "title": "Fruits Basket (2019)",
+    "originalTitle": "Fruits Basket: 1st Season",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105334-AZwEdMu4KFtV.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/105334"
+  },
+  {
+    "id": "anilist-100388",
+    "title": "BANANA FISH",
+    "originalTitle": "BANANA FISH",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100388-hjkg1AnlJR5z.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Psicológico",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/100388"
+  },
+  {
+    "id": "anilist-113813",
+    "title": "Rent-a-Girlfriend",
+    "originalTitle": "Kanojo, Okarishimasu",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113813-SnljeXpU3Pw7.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/113813"
+  },
+  {
+    "id": "anilist-101165",
+    "title": "GOBLIN SLAYER",
+    "originalTitle": "Goblin Slayer",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101165-v5NwPXWPFDuD.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/101165"
+  },
+  {
+    "id": "anilist-2167",
+    "title": "Clannad",
+    "originalTitle": "CLANNAD",
+    "year": 2007,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2167-pSDBcyc0vjej.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/2167"
+  },
+  {
+    "id": "anilist-116006",
+    "title": "The God of High School",
+    "originalTitle": "THE GOD OF HIGH SCHOOL",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116006-Wt8JSA1ZQxlM.png",
+    "genres": [
+      "Acción",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/116006"
+  },
+  {
+    "id": "anilist-151801",
+    "title": "MASHLE: MAGIC AND MUSCLES",
+    "originalTitle": "MASHLE",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151801-XxVf22Le6C8o.png",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/151801"
+  },
+  {
+    "id": "anilist-918",
+    "title": "Gintama",
+    "originalTitle": "Gintama",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx918-iOaeBVUn4uK7.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/918"
+  },
+  {
+    "id": "anilist-6746",
+    "title": "Durarara!!",
+    "originalTitle": "Durarara!!",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6746-3LTwM95Uqeoa.png",
+    "genres": [
+      "Acción",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/6746"
+  },
+  {
+    "id": "anilist-20661",
+    "title": "Terror in Resonance",
+    "originalTitle": "Zankyou no Terror",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20661-aCR7QgzDfOSI.png",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/20661"
+  },
+  {
+    "id": "anilist-153288",
+    "title": "Kaiju No. 8",
+    "originalTitle": "Kaijuu 8-gou",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153288-25FBfFJzEQ5O.jpg",
+    "genres": [
+      "Acción",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/153288"
+  },
+  {
+    "id": "anilist-141391",
+    "title": "Call of the Night",
+    "originalTitle": "Yofukashi no Uta",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141391-M3ZgUKTPENUk.jpg",
+    "genres": [
+      "Comedia",
+      "Psicológico",
+      "Romance",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/141391"
+  },
+  {
+    "id": "anilist-7054",
+    "title": "Maid-Sama!",
+    "originalTitle": "Kaichou wa Maid-sama!",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7054-GW4D7VAZG19W.png",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/7054"
+  },
+  {
+    "id": "anilist-8074",
+    "title": "High School of the Dead",
+    "originalTitle": "Gakuen Mokushiroku: HIGHSCHOOL OF THE DEAD",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8074-YB63Ik96fjPj.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Ecchi",
+      "Terror",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/8074"
+  },
+  {
+    "id": "anilist-124845",
+    "title": "WONDER EGG PRIORITY",
+    "originalTitle": "Wonder Egg Priority",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124845-JXORhqCTGt04.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Misterio",
+      "Psicológico",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/124845"
+  },
+  {
+    "id": "anilist-21613",
+    "title": "Saga of Tanya the Evil",
+    "originalTitle": "Youjo Senki",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21613-qT3NiwYP5dYc.png",
+    "genres": [
+      "Acción",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/21613"
+  },
+  {
+    "id": "anilist-205",
+    "title": "Samurai Champloo",
+    "originalTitle": "Samurai Champloo",
+    "year": 2004,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205-7tHVFu6dPBm9.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia"
+    ],
+    "externalUrl": "https://anilist.co/anime/205"
+  },
+  {
+    "id": "anilist-5680",
+    "title": "K-ON!",
+    "originalTitle": "K-ON!",
+    "year": 2009,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5680-r3AI3Cwfv0Aq.png",
+    "genres": [
+      "Comedia",
+      "Música",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/5680"
+  },
+  {
+    "id": "anilist-226",
+    "title": "Elfen Lied",
+    "originalTitle": "Elfen Lied",
+    "year": 2004,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx226-MibyRKhIrnTe.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Ecchi",
+      "Terror",
+      "Psicológico",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/226"
+  },
+  {
+    "id": "anilist-13759",
+    "title": "The Pet Girl of Sakurasou",
+    "originalTitle": "Sakurasou no Pet na Kanojo",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13759-xNf0gJK4Axt2.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/13759"
+  },
+  {
+    "id": "anilist-178025",
+    "title": "Gachiakuta",
+    "originalTitle": "Gachiakuta",
+    "year": 2025,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178025-cWJKEsZynkil.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/178025"
+  },
+  {
+    "id": "anilist-112301",
+    "title": "The Misfit of Demon King Academy: History’s Strongest Demon King Reincarnates and Goes to School with His Descendants",
+    "originalTitle": "Maou Gakuin no Futekigousha: Shijou Saikyou no Maou no Shiso, Tensei shite Shison-tachi no Gakkou e Kayou",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112301-f88Fs2es4pSr.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/112301"
+  },
+  {
+    "id": "anilist-120697",
+    "title": "DON'T TOY WITH ME, MISS NAGATORO",
+    "originalTitle": "Ijiranaide, Nagatoro-san",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120697-BA2TqxB1I5bJ.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/120697"
+  },
+  {
+    "id": "anilist-18897",
+    "title": "Nisekoi",
+    "originalTitle": "Nisekoi",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18897-G2Fx2ZACsXBU.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/18897"
+  },
+  {
+    "id": "anilist-17895",
+    "title": "Golden Time",
+    "originalTitle": "Golden Time",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx17895-M8yjOyMxHf5X.jpg",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/17895"
+  },
+  {
+    "id": "anilist-121",
+    "title": "Fullmetal Alchemist",
+    "originalTitle": "Hagane no Renkinjutsushi",
+    "year": 2003,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx121-zjmixZ428Mwv.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/121"
+  },
+  {
+    "id": "anilist-14227",
+    "title": "My Little Monster",
+    "originalTitle": "Tonari no Kaibutsu-kun",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14227-VGxPG1xDZG7v.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/14227"
+  },
+  {
+    "id": "anilist-4898",
+    "title": "Black Butler",
+    "originalTitle": "Kuroshitsuji",
+    "year": 2008,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx4898-mW4gabZvwmLC.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Fantasía",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/4898"
+  },
+  {
+    "id": "anilist-20872",
+    "title": "Plastic Memories",
+    "originalTitle": "Plastic Memories",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20872-j5PBzzVtrYDM.jpg",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Ciencia ficción",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/20872"
+  },
+  {
+    "id": "anilist-853",
+    "title": "Ouran High School Host Club",
+    "originalTitle": "Ouran Koukou Host Club",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx853-fiUtW8yohsSF.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/853"
+  },
+  {
+    "id": "anilist-107660",
+    "title": "BEASTARS",
+    "originalTitle": "BEASTARS",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx107660-hgknnyaLchJW.png",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/107660"
+  },
+  {
+    "id": "anilist-339",
+    "title": "Serial Experiments Lain",
+    "originalTitle": "serial experiments lain",
+    "year": 1998,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx339-xF2wp1NQuQ4r.png",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Ciencia ficción",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/339"
+  },
+  {
+    "id": "anilist-6045",
+    "title": "Kimi ni Todoke: From Me to You",
+    "originalTitle": "Kimi ni Todoke",
+    "year": 2009,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6045-JujXjoWtslUM.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/6045"
+  },
+  {
+    "id": "anilist-889",
+    "title": "Black Lagoon",
+    "originalTitle": "BLACK LAGOON",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx889-4S7N2ciq2cwA.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/889"
+  },
+  {
+    "id": "anilist-20807",
+    "title": "Prison School",
+    "originalTitle": "Prison School",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20807-8nFoO0AUdGsy.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi"
+    ],
+    "externalUrl": "https://anilist.co/anime/20807"
+  },
+  {
+    "id": "anilist-6880",
+    "title": "Deadman Wonderland",
+    "originalTitle": "Deadman Wonderland",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6880-qZ1jIqIYpST2.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Ciencia ficción",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/6880"
+  },
+  {
+    "id": "anilist-116267",
+    "title": "TONIKAWA: Over The Moon For You",
+    "originalTitle": "Tonikaku Kawaii",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116267-Eo1biPBTlL4i.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/116267"
+  },
+  {
+    "id": "anilist-15583",
+    "title": "Date A Live",
+    "originalTitle": "Date A Live",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15583-Sxd2J4RJdRhj.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Ecchi",
+      "Fantasía",
+      "Mecha",
+      "Romance",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/15583"
+  },
+  {
+    "id": "anilist-21092",
+    "title": "Chivalry of a Failed Knight",
+    "originalTitle": "Rakudai Kishi no Cavalry",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx21092-1NML6TdngmBq.jpg",
+    "genres": [
+      "Acción",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/21092"
+  },
+  {
+    "id": "anilist-98436",
+    "title": "The Ancient Magus' Bride",
+    "originalTitle": "Mahoutsukai no Yome",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98436-n7sK6POCd0XV.png",
+    "genres": [
+      "Drama",
+      "Fantasía",
+      "Romance",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/98436"
+  },
+  {
+    "id": "anilist-21857",
+    "title": "Masamune-kun's Revenge",
+    "originalTitle": "Masamune-kun no Revenge",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx21857-haPDVD7DKDpg.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/21857"
+  },
+  {
+    "id": "anilist-159831",
+    "title": "Zom 100: Bucket List of the Dead",
+    "originalTitle": "Zom 100: Zombie ni Naru Made ni Shitai 100 no Koto",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx159831-cJUNqCqzuApc.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Terror",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/159831"
+  },
+  {
+    "id": "anilist-10165",
+    "title": "Nichijou - My Ordinary Life",
+    "originalTitle": "Nichijou",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10165-tw8Cz7K9tfVJ.png",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/10165"
+  },
+  {
+    "id": "anilist-108463",
+    "title": "Toilet-bound Hanako-kun",
+    "originalTitle": "Jibaku Shounen Hanako-kun",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108463-u03vrYnyB3L9.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/108463"
+  },
+  {
+    "id": "anilist-17265",
+    "title": "Log Horizon",
+    "originalTitle": "Log Horizon",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx17265-RyErURYesjJt.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/17265"
+  },
+  {
+    "id": "anilist-100922",
+    "title": "Grand Blue Dreaming",
+    "originalTitle": "Grand Blue",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100922-uxEhaCsqMMp3.png",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/100922"
+  },
+  {
+    "id": "anilist-223",
+    "title": "Dragon Ball",
+    "originalTitle": "Dragon Ball",
+    "year": 1986,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx223-scE5uJfXqqj8.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Ciencia ficción",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/223"
+  },
+  {
+    "id": "anilist-21647",
+    "title": "Orange",
+    "originalTitle": "orange",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21647-zMUXNhcVyRyv.png",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/21647"
+  },
+  {
+    "id": "anilist-124153",
+    "title": "SK8 the Infinity",
+    "originalTitle": "SK∞",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124153-uEBI764OSavB.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/124153"
+  },
+  {
+    "id": "anilist-153518",
+    "title": "Delicious in Dungeon",
+    "originalTitle": "Dungeon Meshi",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153518-IVXPDY5ph3kO.jpg",
+    "genres": [
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/153518"
+  },
+  {
+    "id": "anilist-21709",
+    "title": "Yuri!!! on ICE",
+    "originalTitle": "Yuuri!!! on ICE",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21709-aqPBDxJPruYR.png",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/21709"
+  },
+  {
+    "id": "anilist-20727",
+    "title": "Blood Blockade Battlefront",
+    "originalTitle": "Kekkai Sensen",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20727-jgVnxLCHAKqZ.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20727"
+  },
+  {
+    "id": "anilist-129201",
+    "title": "Summer Time Rendering",
+    "originalTitle": "Summer Time Render",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx129201-HJBauga2be8I.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Misterio",
+      "Sobrenatural",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/129201"
+  },
+  {
+    "id": "anilist-113717",
+    "title": "Ranking of Kings",
+    "originalTitle": "Ousama Ranking",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113717-9sNnN8WRgK15.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/113717"
+  },
+  {
+    "id": "anilist-103139",
+    "title": "Domestic Girlfriend",
+    "originalTitle": "Domestic na Kanojo",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx103139-2TfvRyGTE1qp.jpg",
+    "genres": [
+      "Drama",
+      "Ecchi",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/103139"
+  },
+  {
+    "id": "anilist-181444",
+    "title": "The Fragrant Flower Blooms With Dignity",
+    "originalTitle": "Kaoru Hana wa Rin to Saku",
+    "year": 2025,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181444-Ut9DDUZdfHwg.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/181444"
+  },
+  {
+    "id": "anilist-20668",
+    "title": "Monthly Girls' Nozaki-kun",
+    "originalTitle": "Gekkan Shoujo Nozaki-kun",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20668-6UslJY5NDYNh.png",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/20668"
+  },
+  {
+    "id": "anilist-127911",
+    "title": "Shikimori's Not Just a Cutie",
+    "originalTitle": "Kawaii dake ja Nai Shikimori-san",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127911-qfJDzUt0qCna.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/127911"
+  },
+  {
+    "id": "anilist-20770",
+    "title": "Yona of the Dawn",
+    "originalTitle": "Akatsuki no Yona",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20770-brCDvhTXlums.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Drama",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/20770"
+  },
+  {
+    "id": "anilist-99629",
+    "title": "Angels of Death",
+    "originalTitle": "Satsuriku no Tenshi",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99629-BXyAJ6PDq4sr.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Terror",
+      "Psicológico",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/99629"
+  },
+  {
+    "id": "anilist-155783",
+    "title": "Tengoku Daimakyo",
+    "originalTitle": "Tengoku Daimakyou",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx155783-YosKbsmZzuDE.jpg",
+    "genres": [
+      "Aventura",
+      "Misterio",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/155783"
+  },
+  {
+    "id": "anilist-162804",
+    "title": "Alya Sometimes Hides Her Feelings in Russian",
+    "originalTitle": "Tokidoki Bosotto Rossiya-go de Dereru Tonari no Alya-san",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx162804-TBeptcAfvqTd.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/162804"
+  },
+  {
+    "id": "anilist-21366",
+    "title": "March comes in like a lion",
+    "originalTitle": "3-gatsu no Lion",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21366-0wrYK0kjKeFn.jpg",
+    "genres": [
+      "Drama",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/21366"
+  },
+  {
+    "id": "anilist-143270",
+    "title": "Lycoris Recoil",
+    "originalTitle": "Lycoris Recoil",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx143270-rfkyiYXhek5w.jpg",
+    "genres": [
+      "Acción",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/143270"
+  },
+  {
+    "id": "anilist-154965",
+    "title": "My Love Story with Yamada-kun at Lv999",
+    "originalTitle": "Yamada-kun to Lv999 no Koi wo Suru",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154965-vZbBRjtmLp7S.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/154965"
+  },
+  {
+    "id": "anilist-131646",
+    "title": "The Case Study of Vanitas",
+    "originalTitle": "Vanitas no Carte",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131646-cuyGfKcekZ62.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/131646"
+  },
+  {
+    "id": "anilist-877",
+    "title": "NANA",
+    "originalTitle": "NANA",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx877-6BUYEWp8By8j.png",
+    "genres": [
+      "Drama",
+      "Música",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/877"
+  },
+  {
+    "id": "anilist-108430",
+    "title": "given",
+    "originalTitle": "Given",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108430-UdruJPro4vDK.jpg",
+    "genres": [
+      "Drama",
+      "Música",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/108430"
+  },
+  {
+    "id": "anilist-129898",
+    "title": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
+    "originalTitle": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx129898-FRUzDtPhRigt.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía",
+      "Misterio",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/129898"
+  },
+  {
+    "id": "anilist-20910",
+    "title": "SHIMONETA: A Boring World Where the Concept of Dirty Jokes Doesn’t Exist",
+    "originalTitle": "Shimoneta to Iu Gainen ga Sonzai Shinai Taikutsu na Sekai",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20910-U7txwG3o9gma.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi"
+    ],
+    "externalUrl": "https://anilist.co/anime/20910"
+  },
+  {
+    "id": "anilist-101004",
+    "title": "How NOT to Summon a Demon Lord",
+    "originalTitle": "Isekai Maou to Shoukan Shoujo no Dorei Majutsu",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101004-rJLBIWGypbYK.png",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/101004"
+  },
+  {
+    "id": "anilist-1210",
+    "title": "Welcome to the N-H-K",
+    "originalTitle": "NHK ni Youkoso!",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1210-2XotjcgqdcaX.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Psicológico",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/1210"
+  },
+  {
+    "id": "anilist-21700",
+    "title": "Akashic Records of Bastard Magic Instructor",
+    "originalTitle": "Rokudenashi Majutsu Koushi to Akashic Records",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21700-HhTEXPZKxupP.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/21700"
+  },
+  {
+    "id": "anilist-21421",
+    "title": "Kiznaiver",
+    "originalTitle": "Kiznaiver",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21421-5y8ryXsMB7aJ.jpg",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/21421"
+  },
+  {
+    "id": "anilist-105156",
+    "title": "Cautious Hero: The Hero Is Overpowered but Overly Cautious",
+    "originalTitle": "Shinchou Yuusha: Kono Yuusha ga Ore TUEEE Kuse ni Shinchou Sugiru",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105156-ZVtxISdoUqnY.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/105156"
+  },
+  {
+    "id": "anilist-849",
+    "title": "The Melancholy of Haruhi Suzumiya",
+    "originalTitle": "Suzumiya Haruhi no Yuuutsu",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx849-wQM3GqLvl62P.png",
+    "genres": [
+      "Comedia",
+      "Misterio",
+      "Ciencia ficción",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/849"
+  },
+  {
+    "id": "anilist-100977",
+    "title": "Cells at Work!",
+    "originalTitle": "Hataraku Saibou",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100977-nH1J2dR7GGAk.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/100977"
+  },
+  {
+    "id": "anilist-151970",
+    "title": "Shangri-La Frontier",
+    "originalTitle": "Shangri-La Frontier",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151970-xtIx3VqEk02X.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/151970"
+  },
+  {
+    "id": "anilist-20994",
+    "title": "Gate",
+    "originalTitle": "GATE: Jieitai Kanochi nite, Kaku Tatakaeri",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20994-pSDk4I58jAK5.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/20994"
+  },
+  {
+    "id": "anilist-21711",
+    "title": "91 Days",
+    "originalTitle": "91Days",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21711-EQN4sCIXRhKf.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Psicológico"
+    ],
+    "externalUrl": "https://anilist.co/anime/21711"
+  },
+  {
+    "id": "anilist-20631",
+    "title": "TRINITY SEVEN",
+    "originalTitle": "Trinity Seven",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20631-LdCiy3goitcT.png",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/20631"
+  },
+  {
+    "id": "anilist-21196",
+    "title": "Kabaneri of the Iron Fortress",
+    "originalTitle": "Koutetsujou no Kabaneri",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21196-2PfPfIDrxKki.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Terror",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/21196"
+  },
+  {
+    "id": "anilist-163270",
+    "title": "WIND BREAKER",
+    "originalTitle": "WIND BREAKER",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx163270-wboZJp0ybwVK.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama"
+    ],
+    "externalUrl": "https://anilist.co/anime/163270"
+  },
+  {
+    "id": "anilist-20457",
+    "title": "Black Bullet",
+    "originalTitle": "Black Bullet",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20457-ftrNiYhZzgoY.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Misterio",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/20457"
+  },
+  {
+    "id": "anilist-457",
+    "title": "MUSHI-SHI",
+    "originalTitle": "Mushishi",
+    "year": 2005,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx457-l6cTtNgI9Bi6.png",
+    "genres": [
+      "Aventura",
+      "Fantasía",
+      "Misterio",
+      "Psicológico",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/457"
+  },
+  {
+    "id": "anilist-11843",
+    "title": "Daily Lives of High School Boys",
+    "originalTitle": "Danshi Koukousei no Nichijou",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11843-ui2jBcuQUqnl.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/11843"
+  },
+  {
+    "id": "anilist-105228",
+    "title": "Dorohedoro",
+    "originalTitle": "Dorohedoro",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105228-I4xr84QS9Pvk.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Terror",
+      "Misterio"
+    ],
+    "externalUrl": "https://anilist.co/anime/105228"
+  },
+  {
+    "id": "anilist-4654",
+    "title": "A Certain Magical Index",
+    "originalTitle": "Toaru Majutsu no Index",
+    "year": 2008,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4654-ba44icsxDQZd.jpg",
+    "genres": [
+      "Acción",
+      "Ciencia ficción",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/4654"
+  },
+  {
+    "id": "anilist-20966",
+    "title": "Yamada and the Seven Witches",
+    "originalTitle": "Yamada-kun to 7-nin no Majo",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20966-HboUtUzEKWl6.jpg",
+    "genres": [
+      "Comedia",
+      "Misterio",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20966"
+  },
+  {
+    "id": "anilist-21595",
+    "title": "Haven't You Heard? I'm Sakamoto",
+    "originalTitle": "Sakamoto desu ga?",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21595-vQ658r2Roe1g.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/21595"
+  },
+  {
+    "id": "anilist-11887",
+    "title": "Kokoro Connect",
+    "originalTitle": "Kokoro Connect",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11887-ypZTwcRqopiL.jpg",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/11887"
+  },
+  {
+    "id": "anilist-2251",
+    "title": "Baccano!",
+    "originalTitle": "Baccano!",
+    "year": 2007,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2251-tTQoWxVy4472.jpg",
+    "genres": [
+      "Acción",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/2251"
+  },
+  {
+    "id": "anilist-33",
+    "title": "Berserk",
+    "originalTitle": "Kenpuu Denki Berserk",
+    "year": 1997,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx33-PSwfE5B0gejI.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía",
+      "Terror",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/33"
+  },
+  {
+    "id": "anilist-114232",
+    "title": "Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway",
+    "originalTitle": "Hige wo Soru. Soshite Joshikousei wo Hirou.",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114232-2rm50ZD1cQgP.jpg",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/114232"
+  },
+  {
+    "id": "anilist-100112",
+    "title": "Wise Man’s Grandchild",
+    "originalTitle": "Kenja no Mago",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100112-eExFpnYG2QAK.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/100112"
+  },
+  {
+    "id": "anilist-21685",
+    "title": "Eromanga Sensei",
+    "originalTitle": "Eromanga Sensei",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21685-h1SrcpaNnrIq.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Ecchi",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/21685"
+  },
+  {
+    "id": "anilist-106479",
+    "title": "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.",
+    "originalTitle": "Itai no wa Iya nano de Bougyoryoku ni Kyokufuri Shitai to Omoimasu.",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx106479-JmPk1F5ubMtm.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/106479"
+  },
+  {
+    "id": "anilist-174576",
+    "title": "Wistoria: Wand and Sword",
+    "originalTitle": "Tsue to Tsurugi no Wistoria",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx174576-tpKcHG0eO6CS.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/174576"
+  },
+  {
+    "id": "anilist-21428",
+    "title": "Grimgar of Fantasy and Ash",
+    "originalTitle": "Hai to Gensou no Grimgar",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21428-dFVIHeZ8McBe.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/21428"
+  },
+  {
+    "id": "anilist-21058",
+    "title": "Snow White with the Red Hair",
+    "originalTitle": "Akagami no Shirayuki-hime",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21058-GRqasG1xk3bD.jpg",
+    "genres": [
+      "Drama",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/21058"
+  },
+  {
+    "id": "anilist-2966",
+    "title": "Spice and Wolf",
+    "originalTitle": "Ookami to Koushinryou",
+    "year": 2008,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2966-AEULMyYA9WKb.png",
+    "genres": [
+      "Aventura",
+      "Fantasía",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/2966"
+  },
+  {
+    "id": "anilist-21701",
+    "title": "Scum's Wish",
+    "originalTitle": "Kuzu no Honkai",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21701-j81oh6WCNlsQ.jpg",
+    "genres": [
+      "Drama",
+      "Ecchi",
+      "Psicológico",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/21701"
+  },
+  {
+    "id": "anilist-128546",
+    "title": "Vivy -Fluorite Eye's Song-",
+    "originalTitle": "Vivy: Fluorite Eye’s Song",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128546-UIwyhuhjxmL0.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Música",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/128546"
+  },
+  {
+    "id": "anilist-151806",
+    "title": "Tomo-chan Is a Girl!",
+    "originalTitle": "Tomo-chan wa Onnanoko!",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151806-IAMi2ctI5xJI.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/151806"
+  },
+  {
+    "id": "anilist-143338",
+    "title": "The Angel Next Door Spoils Me Rotten",
+    "originalTitle": "Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx143338-zhyDVYgEzsm5.png",
+    "genres": [
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/143338"
+  },
+  {
+    "id": "anilist-97994",
+    "title": "BLEND-S",
+    "originalTitle": "Blend S",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97994-JZ1rLkJBcO8V.png",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/97994"
+  },
+  {
+    "id": "anilist-125206",
+    "title": "TSUKIMICHI -Moonlit Fantasy-",
+    "originalTitle": "Tsuki ga Michibiku Isekai Douchuu",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx125206-O2MsOWdW1lVi.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/125206"
+  },
+  {
+    "id": "anilist-20657",
+    "title": "Saekano: How to Raise a Boring Girlfriend",
+    "originalTitle": "Saenai Heroine no Sodatekata",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20657-pMZBj6K6mLhi.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/20657"
+  },
+  {
+    "id": "anilist-13125",
+    "title": "From the New World",
+    "originalTitle": "Shinsekai yori",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13125-2EDZb8ahshQc.png",
+    "genres": [
+      "Drama",
+      "Terror",
+      "Misterio",
+      "Psicológico",
+      "Ciencia ficción",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/13125"
+  },
+  {
+    "id": "anilist-934",
+    "title": "When They Cry",
+    "originalTitle": "Higurashi no Naku Koro ni",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx934-wjMlVEl4CWwg.jpg",
+    "genres": [
+      "Terror",
+      "Misterio",
+      "Psicológico",
+      "Sobrenatural",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/934"
+  },
+  {
+    "id": "anilist-2025",
+    "title": "Darker than Black",
+    "originalTitle": "DARKER THAN BLACK: Kuro no Keiyakusha",
+    "year": 2007,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b2025-ZKVteVzUyFLH.png",
+    "genres": [
+      "Acción",
+      "Misterio",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/2025"
+  },
+  {
+    "id": "anilist-97766",
+    "title": "GAMERS!",
+    "originalTitle": "Gamers!",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97766-AKr0m3uHkKyW.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/97766"
+  },
+  {
+    "id": "anilist-97922",
+    "title": "INUYASHIKI LAST HERO",
+    "originalTitle": "Inuyashiki",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97922-qrGn5fkQinDs.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Psicológico",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/97922"
+  },
+  {
+    "id": "anilist-105190",
+    "title": "Darwin's Game",
+    "originalTitle": "Darwin's Game",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105190-lSoQNlnMF6UP.jpg",
+    "genres": [
+      "Acción",
+      "Misterio",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/105190"
+  },
+  {
+    "id": "anilist-141949",
+    "title": "More than a Married Couple, but Not Lovers.",
+    "originalTitle": "Fuufu Ijou, Koibito Miman.",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141949-tViCIRHPZAyG.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Ecchi",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/141949"
+  },
+  {
+    "id": "anilist-249",
+    "title": "InuYasha",
+    "originalTitle": "Inuyasha",
+    "year": 2000,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx249-jVBkyLnBvnRE.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/249"
+  },
+  {
+    "id": "anilist-20987",
+    "title": "Himouto! Umaru-chan",
+    "originalTitle": "Himouto! Umaru-chan",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20987-9Tq7kZTeJPMo.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/20987"
+  },
+  {
+    "id": "anilist-14467",
+    "title": "K",
+    "originalTitle": "K",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14467-TQjwOvq4jkYS.png",
+    "genres": [
+      "Acción",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/14467"
+  },
+  {
+    "id": "anilist-14713",
+    "title": "Kamisama Kiss",
+    "originalTitle": "Kamisama Hajimemashita",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx14713-RyZ7bA7CdvGw.jpg",
+    "genres": [
+      "Comedia",
+      "Fantasía",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/14713"
+  },
+  {
+    "id": "anilist-107693",
+    "title": "Welcome to Demon School! Iruma-kun",
+    "originalTitle": "Mairimashita! Iruma-kun",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx107693-A9bSSFAMxA6j.jpg",
+    "genres": [
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/107693"
+  },
+  {
+    "id": "anilist-21093",
+    "title": "Monster Musume: Everyday Life With Monster Girls",
+    "originalTitle": "Monster Musume no Iru Nichijou",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21093-fVFDznAnJZmL.png",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/21093"
+  },
+  {
+    "id": "anilist-6",
+    "title": "Trigun",
+    "originalTitle": "TRIGUN",
+    "year": 1998,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6-wd4saT1JzStH.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Drama",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/6"
+  },
+  {
+    "id": "anilist-167152",
+    "title": "Sentenced to Be a Hero",
+    "originalTitle": "Yuusha Kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+    "year": 2026,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx167152-O1pm6DWwifBD.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/167152"
+  },
+  {
+    "id": "anilist-99468",
+    "title": "Teasing Master Takagi-san",
+    "originalTitle": "Karakai Jouzu no Takagi-san",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99468-XayCplkIL3Gf.png",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/99468"
+  },
+  {
+    "id": "anilist-163132",
+    "title": "Horimiya: The Missing Pieces",
+    "originalTitle": "Horimiya: piece",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx163132-C220CO5UrTxY.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/163132"
+  },
+  {
+    "id": "anilist-131565",
+    "title": "takt op.Destiny",
+    "originalTitle": "takt op.Destiny",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131565-3W2YEX6V3K3i.jpg",
+    "genres": [
+      "Acción",
+      "Fantasía",
+      "Música"
+    ],
+    "externalUrl": "https://anilist.co/anime/131565"
+  },
+  {
+    "id": "anilist-99426",
+    "title": "A Place Further Than the Universe",
+    "originalTitle": "Sora yori mo Tooi Basho",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99426-ti5BL69Ip3kZ.png",
+    "genres": [
+      "Aventura",
+      "Comedia",
+      "Drama"
+    ],
+    "externalUrl": "https://anilist.co/anime/99426"
+  },
+  {
+    "id": "anilist-100183",
+    "title": "Sword Art Online Alternative: Gun Gale Online",
+    "originalTitle": "Sword Art Online Alternative: Gun Gale Online",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx100183-v4S2sGAG3A24.jpg",
+    "genres": [
+      "Acción",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/100183"
+  },
+  {
+    "id": "anilist-21858",
+    "title": "Little Witch Academia (TV)",
+    "originalTitle": "Little Witch Academia (TV)",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21858-huBrbIOGMYXv.jpg",
+    "genres": [
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/21858"
+  },
+  {
+    "id": "anilist-153152",
+    "title": "The Dangers in My Heart",
+    "originalTitle": "Boku no Kokoro no Yabai Yatsu",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153152-Xnwmx7wuoIWV.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/153152"
+  },
+  {
+    "id": "anilist-98444",
+    "title": "Laid-Back Camp",
+    "originalTitle": "Yuru Camp△",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98444-Vzysp1EsrzgD.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/98444"
+  },
+  {
+    "id": "anilist-20602",
+    "title": "Amagi Brilliant Park",
+    "originalTitle": "Amagi Brilliant Park",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20602-f6CfipBF44kV.png",
+    "genres": [
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/20602"
+  },
+  {
+    "id": "anilist-116566",
+    "title": "Akudama Drive",
+    "originalTitle": "Akudama Drive",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116566-PPIVQt359vQY.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/116566"
+  },
+  {
+    "id": "anilist-14345",
+    "title": "BTOOOM!",
+    "originalTitle": "BTOOOM!",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14345-BeDPCuhQGtL5.jpg",
+    "genres": [
+      "Acción",
+      "Psicológico",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/14345"
+  },
+  {
+    "id": "anilist-20678",
+    "title": "The Testament of Sister New Devil",
+    "originalTitle": "Shinmai Maou no Testament",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20678-58D9Yhi4GcH2.png",
+    "genres": [
+      "Acción",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/20678"
+  },
+  {
+    "id": "anilist-131083",
+    "title": "Mieruko-chan",
+    "originalTitle": "Mieruko-chan",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131083-sKGHkpVDksaZ.png",
+    "genres": [
+      "Comedia",
+      "Terror",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/131083"
+  },
+  {
+    "id": "anilist-107201",
+    "title": "In/Spectre",
+    "originalTitle": "Kyokou Suiri",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx107201-zQYOPotwmSXO.png",
+    "genres": [
+      "Comedia",
+      "Misterio",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/107201"
+  },
+  {
+    "id": "anilist-114888",
+    "title": "The Millionaire Detective - Balance: UNLIMITED",
+    "originalTitle": "Fugou Keiji: Balance:UNLIMITED",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114888-lgecUF3O1AWS.png",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Misterio",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/114888"
+  },
+  {
+    "id": "anilist-98707",
+    "title": "Land of the Lustrous",
+    "originalTitle": "Houseki no Kuni",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98707-25nUKb4XUFgY.png",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Misterio",
+      "Psicológico"
+    ],
+    "externalUrl": "https://anilist.co/anime/98707"
+  },
+  {
+    "id": "anilist-392",
+    "title": "Yu Yu Hakusho: Ghostfiles",
+    "originalTitle": "Yuu☆Yuu☆Hakusho",
+    "year": 1992,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx392-z90299zIvYmx.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/392"
+  },
+  {
+    "id": "anilist-98202",
+    "title": "Tsukigakirei",
+    "originalTitle": "Tsuki ga Kirei",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98202-H6RtsIMZPALF.png",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/98202"
+  },
+  {
+    "id": "anilist-790",
+    "title": "Ergo Proxy",
+    "originalTitle": "Ergo Proxy",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx790-YTUCvBKX8ZWK.jpg",
+    "genres": [
+      "Aventura",
+      "Misterio",
+      "Psicológico",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/790"
+  },
+  {
+    "id": "anilist-98491",
+    "title": "In Another World With My Smartphone",
+    "originalTitle": "Isekai wa Smartphone to Tomo ni.",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx98491-5vyX89aabiHz.jpg",
+    "genres": [
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/98491"
+  },
+  {
+    "id": "anilist-114124",
+    "title": "Moriarty the Patriot",
+    "originalTitle": "Yuukoku no Moriarty",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114124-def92qPuIVeK.jpg",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/114124"
+  },
+  {
+    "id": "anilist-20946",
+    "title": "My Love Story!!",
+    "originalTitle": "Ore Monogatari!!",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20946-ejH7JhG6z25y.png",
+    "genres": [
+      "Comedia",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/20946"
+  },
+  {
+    "id": "anilist-21131",
+    "title": "The Asterisk War",
+    "originalTitle": "Gakusen Toshi Asterisk",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21131-sh1HBXuF6qHH.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Ecchi",
+      "Fantasía",
+      "Romance",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/21131"
+  },
+  {
+    "id": "anilist-1195",
+    "title": "The Familiar of Zero",
+    "originalTitle": "Zero no Tsukaima",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1195-odpKgDQ7A1fV.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/1195"
+  },
+  {
+    "id": "anilist-103632",
+    "title": "So I'm a Spider, So What?",
+    "originalTitle": "Kumo desu ga, Nani ka?",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx103632-2wsy9wFUdm1C.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Misterio"
+    ],
+    "externalUrl": "https://anilist.co/anime/103632"
+  },
+  {
+    "id": "anilist-153845",
+    "title": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too",
+    "originalTitle": "Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153845-C47aoKy7wf19.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/153845"
+  },
+  {
+    "id": "anilist-14289",
+    "title": "Say \"I love you\".",
+    "originalTitle": "Sukitte Ii na yo.",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx14289-vRTzC8u4XuvW.png",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/14289"
+  },
+  {
+    "id": "anilist-6213",
+    "title": "A Certain Scientific Railgun",
+    "originalTitle": "Toaru Kagaku no Railgun",
+    "year": 2009,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6213-QtrlDQnexApL.jpg",
+    "genres": [
+      "Acción",
+      "Fantasía",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/6213"
+  },
+  {
+    "id": "anilist-16742",
+    "title": "WataMote: No Matter How I Look At It, It's You Guys' Fault I'm Not Popular!",
+    "originalTitle": "Watashi ga Motenai no wa Dou Kangaetemo Omaera ga Warui!",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16742-apAy622TmkVd.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/16742"
+  },
+  {
+    "id": "anilist-112609",
+    "title": "Wandering Witch: The Journey of Elaina",
+    "originalTitle": "Majo no Tabitabi",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112609-hBCbnYlEHluz.jpg",
+    "genres": [
+      "Aventura",
+      "Fantasía",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/112609"
+  },
+  {
+    "id": "anilist-103871",
+    "title": "ZOMBIE LAND SAGA",
+    "originalTitle": "Zombie Land Saga",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx103871-KEWbn3fkz499.png",
+    "genres": [
+      "Comedia",
+      "Música",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/103871"
+  },
+  {
+    "id": "anilist-108241",
+    "title": "Gleipnir",
+    "originalTitle": "Gleipnir",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108241-Mc28QvkdUkfp.jpg",
+    "genres": [
+      "Acción",
+      "Ecchi",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/108241"
+  },
+  {
+    "id": "anilist-20912",
+    "title": "Sound! Euphonium",
+    "originalTitle": "Hibike! Euphonium",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20912-SiiG4HPrjQlX.jpg",
+    "genres": [
+      "Drama",
+      "Música",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/20912"
+  },
+  {
+    "id": "anilist-115113",
+    "title": "Uzaki-chan Wants to Hang Out!",
+    "originalTitle": "Uzaki-chan wa Asobitai!",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx115113-bJDZV7kP0XrP.png",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/115113"
+  },
+  {
+    "id": "anilist-128547",
+    "title": "ODDTAXI",
+    "originalTitle": "Odd Taxi",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128547-nNekWTKqmvEi.jpg",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/128547"
+  },
+  {
+    "id": "anilist-177689",
+    "title": "The Summer Hikaru Died",
+    "originalTitle": "Hikaru ga Shinda Natsu",
+    "year": 2025,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177689-d0mB5nYgdnhi.jpg",
+    "genres": [
+      "Terror",
+      "Misterio",
+      "Psicológico",
+      "Sobrenatural",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/177689"
+  },
+  {
+    "id": "anilist-527",
+    "title": "Pokémon",
+    "originalTitle": "Pocket Monsters",
+    "year": 1997,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b527-t6dBVJ5OVcXK.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/527"
+  },
+  {
+    "id": "anilist-97863",
+    "title": "My First Girlfriend is a Gal",
+    "originalTitle": "Hajimete no Gal",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97863-79AXrUZ7VQa5.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/97863"
+  },
+  {
+    "id": "anilist-7785",
+    "title": "The Tatami Galaxy",
+    "originalTitle": "Yojouhan Shinwa Taikei",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7785-aTjIhsYva8cJ.jpg",
+    "genres": [
+      "Comedia",
+      "Misterio",
+      "Psicológico",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/7785"
+  },
+  {
+    "id": "anilist-100077",
+    "title": "HINAMATSURI",
+    "originalTitle": "Hinamatsuri",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100077-FgGYIt8gGyrn.jpg",
+    "genres": [
+      "Comedia",
+      "Ciencia ficción",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/100077"
+  },
+  {
+    "id": "anilist-101001",
+    "title": "Asobi Asobase - workshop of fun -",
+    "originalTitle": "Asobi Asobase",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101001-UERCW0UGi0P7.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/101001"
+  },
+  {
+    "id": "anilist-104647",
+    "title": "My Next Life as a Villainess: All Routes Lead to Doom!",
+    "originalTitle": "Otome Game no Hametsu Flag shika Nai Akuyaku Reijou ni Tensei shiteshimatta…",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104647-dMGZSavRxHcM.jpg",
+    "genres": [
+      "Comedia",
+      "Fantasía",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/104647"
+  },
+  {
+    "id": "anilist-263",
+    "title": "Hajime no Ippo: The Fighting!",
+    "originalTitle": "Hajime no Ippo: THE FIGHTING!",
+    "year": 2000,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx263-ivVyn9xAgwSZ.png",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/263"
+  },
+  {
+    "id": "anilist-195600",
+    "title": "Daemons of the Shadow Realm",
+    "originalTitle": "Yomi no Tsugai",
+    "year": 2026,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195600-moI0UFArtOme.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/195600"
+  },
+  {
+    "id": "anilist-270",
+    "title": "Hellsing",
+    "originalTitle": "HELLSING",
+    "year": 2001,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b270-S2ProngvO6BU.jpg",
+    "genres": [
+      "Acción",
+      "Terror",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/270"
+  },
+  {
+    "id": "anilist-21290",
+    "title": "And you thought there is never a girl online?",
+    "originalTitle": "Netoge no Yome wa Onnanoko ja Nai to Omotta?",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21290-R6qYWnylwpbL.png",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/21290"
+  },
+  {
+    "id": "anilist-147103",
+    "title": "My Happy Marriage",
+    "originalTitle": "Watashi no Shiawase na Kekkon",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx147103-Om2LOXlhHNAe.png",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/147103"
+  },
+  {
+    "id": "anilist-1887",
+    "title": "Lucky☆Star",
+    "originalTitle": "Lucky☆Star",
+    "year": 2007,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1887-P36Pucd4qKji.png",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/1887"
+  },
+  {
+    "id": "anilist-8769",
+    "title": "Oreimo",
+    "originalTitle": "Ore no Imouto ga Konna ni Kawaii Wake ga Nai",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8769-Lat76qlOwdBN.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/8769"
+  },
+  {
+    "id": "anilist-17729",
+    "title": "The Fruit of Grisaia",
+    "originalTitle": "Grisaia no Kajitsu",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx17729-Xhgile3kCpqB.jpg",
+    "genres": [
+      "Drama",
+      "Ecchi",
+      "Psicológico",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/17729"
+  },
+  {
+    "id": "anilist-166794",
+    "title": "A Sign of Affection",
+    "originalTitle": "Yubisaki to Renren",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx166794-1MAXFMgND6qS.jpg",
+    "genres": [
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/166794"
+  },
+  {
+    "id": "anilist-97832",
+    "title": "Citrus",
+    "originalTitle": "citrus",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97832-uMSoHPCn5BnJ.png",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/97832"
+  },
+  {
+    "id": "anilist-112443",
+    "title": "Bottom-Tier Character Tomozaki",
+    "originalTitle": "Jaku-Chara Tomozaki-kun",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112443-UVB1oKdblsIx.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/112443"
+  },
+  {
+    "id": "anilist-126546",
+    "title": "Seirei Gensouki: Spirit Chronicles",
+    "originalTitle": "Seirei Gensouki",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx126546-Jujx9OvKxLzA.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/126546"
+  },
+  {
+    "id": "anilist-101168",
+    "title": "Plunderer",
+    "originalTitle": "Plunderer",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101168-LY3XA61byAVo.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Drama",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/101168"
+  },
+  {
+    "id": "anilist-117612",
+    "title": "How a Realist Hero Rebuilt the Kingdom",
+    "originalTitle": "Genjitsu Shugi Yuusha no Oukoku Saikenki",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx117612-MCbAaq2ypJlp.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/117612"
+  },
+  {
+    "id": "anilist-3455",
+    "title": "To Love Ru",
+    "originalTitle": "To LOVE-Ru",
+    "year": 2008,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3455-oNiJmsZZTAAj.png",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/3455"
+  },
+  {
+    "id": "anilist-196187",
+    "title": "Smoking Behind the Supermarket with You",
+    "originalTitle": "Super no Ura de Yani Suu Futari",
+    "year": 2026,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx196187-0dgFi2CPp3xn.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/196187"
+  },
+  {
+    "id": "anilist-112608",
+    "title": "I've Been Killing Slimes for 300 Years and Maxed Out My Level",
+    "originalTitle": "Slime Taoshite 300-nen, Shiranai Uchi ni Level MAX ni Nattemashita",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112608-T3OKdLhxYUfe.png",
+    "genres": [
+      "Aventura",
+      "Comedia",
+      "Fantasía",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/112608"
+  },
+  {
+    "id": "anilist-99699",
+    "title": "Golden Kamuy",
+    "originalTitle": "Golden Kamuy",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99699-mBCjpoWpAVGX.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia"
+    ],
+    "externalUrl": "https://anilist.co/anime/99699"
+  },
+  {
+    "id": "anilist-104464",
+    "title": "ORESUKI: Are you the only one who loves me?",
+    "originalTitle": "Ore wo Suki nano wa Omae dake ka yo",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104464-UdOCt3uyA2K9.png",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Ecchi",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/104464"
+  },
+  {
+    "id": "anilist-2034",
+    "title": "Lovely Complex",
+    "originalTitle": "Lovely★Complex",
+    "year": 2007,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2034-erjg6gzDetAp.png",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/2034"
+  },
+  {
+    "id": "anilist-11633",
+    "title": "Blood Lad",
+    "originalTitle": "Blood Lad",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11633-vIjtabJq64Xt.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Ecchi",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/11633"
+  },
+  {
+    "id": "anilist-99420",
+    "title": "Girls' Last Tour",
+    "originalTitle": "Shoujo Shuumatsu Ryokou",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99420-k5Tel6yRMwA8.png",
+    "genres": [
+      "Aventura",
+      "Ciencia ficción",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/99420"
+  },
+  {
+    "id": "anilist-162694",
+    "title": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You",
+    "originalTitle": "Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx162694-QFBei5pbjSh8.png",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/162694"
+  },
+  {
+    "id": "anilist-100298",
+    "title": "Megalobox",
+    "originalTitle": "Megalo Box",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b100298-A5VQUcw7ZC64.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Ciencia ficción",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/100298"
+  },
+  {
+    "id": "anilist-101573",
+    "title": "Bloom Into You",
+    "originalTitle": "Yagate Kimi ni Naru",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx101573-Gql3Q3UX1jcu.jpg",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/101573"
+  },
+  {
+    "id": "anilist-132126",
+    "title": "Sonny Boy",
+    "originalTitle": "Sonny Boy",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132126-4ugVjXMQLAps.png",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Ciencia ficción",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/132126"
+  },
+  {
+    "id": "anilist-21306",
+    "title": "Myriad Colors Phantom World",
+    "originalTitle": "Musaigen no Phantom World",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21306-nXw2pY43S2ox.png",
+    "genres": [
+      "Acción",
+      "Ecchi",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/21306"
+  },
+  {
+    "id": "anilist-184951",
+    "title": "You and I Are Polar Opposites",
+    "originalTitle": "Seihantai na Kimi to Boku",
+    "year": 2026,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx184951-s8Lg2muPBhdX.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/184951"
+  },
+  {
+    "id": "anilist-97907",
+    "title": "Death March to the Parallel World Rhapsody",
+    "originalTitle": "Death March Kara Hajimaru Isekai Kyousoukyoku",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97907-MAOO4oDANGXm.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/97907"
+  },
+  {
+    "id": "anilist-16067",
+    "title": "A Lull in the Sea",
+    "originalTitle": "Nagi no Asukara",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16067-CFX0g435pLob.png",
+    "genres": [
+      "Drama",
+      "Fantasía",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/16067"
+  },
+  {
+    "id": "anilist-20773",
+    "title": "GANGSTA.",
+    "originalTitle": "GANGSTA.",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20773-yfJQMyHqZyJr.jpg",
+    "genres": [
+      "Acción",
+      "Drama"
+    ],
+    "externalUrl": "https://anilist.co/anime/20773"
+  },
+  {
+    "id": "anilist-171457",
+    "title": "Makeine: Too Many Losing Heroines!",
+    "originalTitle": "Make Heroine ga Oosugiru!",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171457-nmMIk0gNiWsm.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/171457"
+  },
+  {
+    "id": "anilist-11499",
+    "title": "Sankarea: Undying Love",
+    "originalTitle": "Sankarea",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11499-SeYog5nP4Uks.png",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Terror",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/11499"
+  },
+  {
+    "id": "anilist-99726",
+    "title": "Recovery of an MMO Junkie",
+    "originalTitle": "Net-juu no Susume",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99726-tta6v7TKGYKa.jpg",
+    "genres": [
+      "Comedia",
+      "Fantasía",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/99726"
+  },
+  {
+    "id": "anilist-136",
+    "title": "Hunter x Hunter",
+    "originalTitle": "HUNTER×HUNTER",
+    "year": 1999,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx136-gj0bbCpDNrKG.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/136"
+  },
+  {
+    "id": "anilist-135806",
+    "title": "Uncle from Another World",
+    "originalTitle": "Isekai Oji-san",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx135806-uhqZSNTYZe04.jpg",
+    "genres": [
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/135806"
+  },
+  {
+    "id": "anilist-141911",
+    "title": "Skip and Loafer",
+    "originalTitle": "Skip to Loafer",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141911-o6Jwav7hRPPM.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/141911"
+  },
+  {
+    "id": "anilist-97980",
+    "title": "Re:CREATORS",
+    "originalTitle": "Re:CREATORS",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97980-9NQwPW0igSMk.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Mecha",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/97980"
+  },
+  {
+    "id": "anilist-142074",
+    "title": "Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs",
+    "originalTitle": "Otomege Sekai wa Mob ni Kibishii Sekai desu",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142074-pHe4bX791PJh.jpg",
+    "genres": [
+      "Acción",
+      "Fantasía",
+      "Mecha",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/142074"
+  },
+  {
+    "id": "anilist-137908",
+    "title": "The Wrong Way to Use Healing Magic",
+    "originalTitle": "Chiyu Mahou no Machigatta Tsukaikata",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137908-50af3lKVbst2.jpg",
+    "genres": [
+      "Acción",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/137908"
+  },
+  {
+    "id": "anilist-21123",
+    "title": "DRIFTERS",
+    "originalTitle": "DRIFTERS",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21123-bCuqm8wLDqOw.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/21123"
+  },
+  {
+    "id": "anilist-154116",
+    "title": "Undead Unluck",
+    "originalTitle": "Undead Unluck",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154116-3ydDI9hhvPgw.png",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Ciencia ficción",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/154116"
+  },
+  {
+    "id": "anilist-6594",
+    "title": "Katanagatari",
+    "originalTitle": "Katanagatari",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6594-xrrFyCacxUle.png",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/6594"
+  },
+  {
+    "id": "anilist-20955",
+    "title": "Rokka -Braves of the Six Flowers-",
+    "originalTitle": "Rokka no Yuusha",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20955-MeZp4OtwKGl1.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía",
+      "Misterio"
+    ],
+    "externalUrl": "https://anilist.co/anime/20955"
+  },
+  {
+    "id": "anilist-128712",
+    "title": "The Detective Is Already Dead",
+    "originalTitle": "Tantei wa Mou, Shindeiru.",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128712-AlVwHbrugvj6.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Misterio",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/128712"
+  },
+  {
+    "id": "anilist-9041",
+    "title": "Infinite Stratos",
+    "originalTitle": "IS: Infinite Stratos",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9041-nyIdVMM8q27K.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Ecchi",
+      "Mecha",
+      "Romance",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/9041"
+  },
+  {
+    "id": "anilist-126192",
+    "title": "Girlfriend, Girlfriend",
+    "originalTitle": "Kanojo mo Kanojo",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx126192-3fFbZJFSwrHH.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/126192"
+  },
+  {
+    "id": "anilist-323",
+    "title": "Paranoia Agent",
+    "originalTitle": "Mousou Dairinin",
+    "year": 2004,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx323-ZGkUcJOn4ngy.png",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Sobrenatural",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/323"
+  },
+  {
+    "id": "anilist-11759",
+    "title": "Accel World",
+    "originalTitle": "Accel World",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11759-o3ZRpFYnP5Lc.jpg",
+    "genres": [
+      "Acción",
+      "Romance",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/11759"
+  },
+  {
+    "id": "anilist-14749",
+    "title": "Oreshura",
+    "originalTitle": "Ore no Kanojo to Osananajimi ga Shuraba Sugiru",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14749-aq6aPtIPPVOY.png",
+    "genres": [
+      "Comedia",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/14749"
+  },
+  {
+    "id": "anilist-98035",
+    "title": "Fate/Apocrypha",
+    "originalTitle": "Fate/Apocrypha",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98035-rdkjeqUUsG2j.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/98035"
+  },
+  {
+    "id": "anilist-7724",
+    "title": "Shiki",
+    "originalTitle": "Shiki",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7724-NwNnRsI34eDa.jpg",
+    "genres": [
+      "Terror",
+      "Misterio",
+      "Sobrenatural",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/7724"
+  },
+  {
+    "id": "anilist-103900",
+    "title": "We Never Learn: BOKUBEN",
+    "originalTitle": "Bokutachi wa Benkyou ga Dekinai",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx103900-E3rqgpq4X0Py.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/103900"
+  },
+  {
+    "id": "anilist-118375",
+    "title": "The Hidden Dungeon Only I Can Enter",
+    "originalTitle": "Ore dake Haireru Kakushi Dungeon",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx118375-95ClbAh2EQMD.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/118375"
+  },
+  {
+    "id": "anilist-155907",
+    "title": "Buddy Daddies",
+    "originalTitle": "Buddy Daddies",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx155907-wY1RqFUHvZ60.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/155907"
+  },
+  {
+    "id": "anilist-137281",
+    "title": "Aharen-san wa Hakarenai",
+    "originalTitle": "Aharen-san wa Hakarenai",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137281-i4UHcGkUi7j6.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/137281"
+  },
+  {
+    "id": "anilist-21878",
+    "title": "Gabriel DropOut",
+    "originalTitle": "Gabriel Dropout",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21878-rfzDjP2gjxGR.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/21878"
+  },
+  {
+    "id": "anilist-127401",
+    "title": "Platinum End",
+    "originalTitle": "Platinum End",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127401-fVKVbuIE5W5Q.jpg",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/127401"
+  },
+  {
+    "id": "anilist-126213",
+    "title": "Banished from the Hero’s Party, I Decided to Live a Quiet Life in the Countryside",
+    "originalTitle": "Shin no Nakama ja Nai to Yuusha no Party wo Oidasareta node, Henkyou de Slow Life suru Koto ni shimashita",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx126213-cXF3hsCcOipI.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/126213"
+  },
+  {
+    "id": "anilist-151514",
+    "title": "Orb: On the Movements of the Earth",
+    "originalTitle": "Chi. Chikyuu no Undou ni Tsuite",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151514-Y0d82Ah2ZOHX.jpg",
+    "genres": [
+      "Drama",
+      "Psicológico"
+    ],
+    "externalUrl": "https://anilist.co/anime/151514"
+  },
+  {
+    "id": "anilist-16417",
+    "title": "Tamako Market",
+    "originalTitle": "Tamako Market",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx16417-r8Njy5UnwvDE.png",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/16417"
+  },
+  {
+    "id": "anilist-2476",
+    "title": "School Days (TV)",
+    "originalTitle": "School Days (TV)",
+    "year": 2007,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2476-GSeJUpMGnj40.jpg",
+    "genres": [
+      "Drama",
+      "Psicológico",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/2476"
+  },
+  {
+    "id": "anilist-4081",
+    "title": "Natsume's Book of Friends Season 1",
+    "originalTitle": "Natsume Yuujinchou",
+    "year": 2008,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4081-xi08naD69tjr.jpg",
+    "genres": [
+      "Drama",
+      "Fantasía",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/4081"
+  },
+  {
+    "id": "anilist-18277",
+    "title": "Strike the Blood",
+    "originalTitle": "Strike the Blood",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18277-Vwm314Nr6vsg.jpg",
+    "genres": [
+      "Acción",
+      "Ecchi",
+      "Fantasía",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/18277"
+  },
+  {
+    "id": "anilist-110350",
+    "title": "ID: INVADED",
+    "originalTitle": "ID: INVADED",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx110350-uchN78wglmhN.png",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/110350"
+  },
+  {
+    "id": "anilist-114085",
+    "title": "Kemono Jihen",
+    "originalTitle": "Kemono Jihen",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114085-2w5rYZTOa7ER.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/114085"
+  },
+  {
+    "id": "anilist-8425",
+    "title": "Gosick",
+    "originalTitle": "GOSICK",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx8425-Bn14ayPjnq9o.jpg",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/8425"
+  },
+  {
+    "id": "anilist-2993",
+    "title": "Rosario + Vampire",
+    "originalTitle": "Rosario to Vampire",
+    "year": 2008,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/2993.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/2993"
+  },
+  {
+    "id": "anilist-21495",
+    "title": "Tanaka-kun is Always Listless",
+    "originalTitle": "Tanaka-kun wa Itsumo Kedaruge",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21495-I6p0OKzKBFjw.png",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/21495"
+  },
+  {
+    "id": "anilist-116588",
+    "title": "Combatants Will Be Dispatched!",
+    "originalTitle": "Sentouin, Hakenshimasu!",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116588-noyscGIN8FIr.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Ecchi",
+      "Fantasía",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/116588"
+  },
+  {
+    "id": "anilist-20607",
+    "title": "Ping Pong the Animation",
+    "originalTitle": "Ping Pong THE ANIMATION",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20607-fIOxVISIl0HY.jpg",
+    "genres": [
+      "Drama",
+      "Psicológico",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/20607"
+  },
+  {
+    "id": "anilist-21499",
+    "title": "Twin Star Exorcists",
+    "originalTitle": "Sousei no Onmyouji",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21499-JCxvIXc27mVT.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Drama",
+      "Fantasía",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/21499"
+  },
+  {
+    "id": "anilist-150075",
+    "title": "KONOSUBA -An Explosion on This Wonderful World!",
+    "originalTitle": "Kono Subarashii Sekai ni Bakuen wo!",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx150075-QIGcA7oVyO6l.jpg",
+    "genres": [
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/150075"
+  },
+  {
+    "id": "anilist-20754",
+    "title": "SCHOOL-LIVE!",
+    "originalTitle": "Gakkou Gurashi!",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20754-e5JXeLpHoN7w.jpg",
+    "genres": [
+      "Terror",
+      "Misterio",
+      "Psicológico",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20754"
+  },
+  {
+    "id": "anilist-132474",
+    "title": "Skeleton Knight in Another World",
+    "originalTitle": "Gaikotsu Kishi-sama, Tadaima Isekai e Odekakechuu",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132474-J2ECHSPkfb9g.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/132474"
+  },
+  {
+    "id": "anilist-156067",
+    "title": "Campfire Cooking in Another World with my Absurd Skill",
+    "originalTitle": "Tondemo Skill de Isekai Hourou Meshi",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx156067-Jovklss4VWIx.jpg",
+    "genres": [
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/156067"
+  },
+  {
+    "id": "anilist-107226",
+    "title": "How Heavy Are the Dumbbells You Lift?",
+    "originalTitle": "Dumbbell Nan Kilo Moteru?",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx107226-zIyl8iIdR8JA.png",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Recuentos de la vida",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/107226"
+  },
+  {
+    "id": "anilist-10800",
+    "title": "Chihayafuru",
+    "originalTitle": "Chihayafuru",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10800-hofcUL0YEL7O.png",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Recuentos de la vida",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/10800"
+  },
+  {
+    "id": "anilist-117343",
+    "title": "Talentless Nana",
+    "originalTitle": "Munou na Nana",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx117343-NgCLZTaxallv.jpg",
+    "genres": [
+      "Drama",
+      "Terror",
+      "Misterio",
+      "Psicológico",
+      "Sobrenatural",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/117343"
+  },
+  {
+    "id": "anilist-1818",
+    "title": "Claymore",
+    "originalTitle": "CLAYMORE",
+    "year": 2007,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1818-KieLJv0qo3mO.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía",
+      "Terror"
+    ],
+    "externalUrl": "https://anilist.co/anime/1818"
+  },
+  {
+    "id": "anilist-15315",
+    "title": "Problem Children Are Coming From Another World, Aren't They?",
+    "originalTitle": "Mondaiji-tachi ga Isekai kara Kuru Sou desu yo?",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15315-mvKPcy8Z2QkB.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Fantasía",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/15315"
+  },
+  {
+    "id": "anilist-21341",
+    "title": "AJIN: Demi-Human",
+    "originalTitle": "Ajin",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21341-Pyc7SkMEuGsl.jpg",
+    "genres": [
+      "Acción",
+      "Terror",
+      "Misterio",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/21341"
+  },
+  {
+    "id": "anilist-20729",
+    "title": "World Trigger",
+    "originalTitle": "World Trigger",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20729-DnBXnUxFon1B.png",
+    "genres": [
+      "Acción",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/20729"
+  },
+  {
+    "id": "anilist-145665",
+    "title": "NieR:Automata Ver1.1a",
+    "originalTitle": "NieR:Automata Ver1.1a",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx145665-Qs53Mta5ngqs.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Misterio",
+      "Psicológico",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/145665"
+  },
+  {
+    "id": "anilist-7674",
+    "title": "Bakuman.",
+    "originalTitle": "Bakuman.",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7674-J0QHrtN50kzj.png",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/7674"
+  },
+  {
+    "id": "anilist-20785",
+    "title": "Absolute Duo",
+    "originalTitle": "Absolute Duo",
+    "year": 2015,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20785-AsFpG5XMj7ip.jpg",
+    "genres": [
+      "Acción",
+      "Ecchi",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20785"
+  },
+  {
+    "id": "anilist-108268",
+    "title": "Ascendance of a Bookworm",
+    "originalTitle": "Honzuki no Gekokujou: Shisho ni Naru Tame ni wa Shudan wo Erandeiraremasen",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108268-Dtt82uOi3vq5.jpg",
+    "genres": [
+      "Fantasía",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/108268"
+  },
+  {
+    "id": "anilist-21860",
+    "title": "WorldEnd: What are you doing at the end of the world? Are you busy? Will you save us?",
+    "originalTitle": "Shuumatsu Nani Shitemasu ka? Isogashii desu ka? Sukutte Moratte Ii desu ka?",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21860-lSIbYJtEbAXu.jpg",
+    "genres": [
+      "Drama",
+      "Fantasía",
+      "Misterio",
+      "Romance",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/21860"
+  },
+  {
+    "id": "anilist-4382",
+    "title": "The Melancholy of Haruhi Suzumiya (2009)",
+    "originalTitle": "Suzumiya Haruhi no Yuuutsu (2009)",
+    "year": 2009,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4382-ojMWjGFfJFmN.png",
+    "genres": [
+      "Comedia",
+      "Misterio",
+      "Ciencia ficción",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/4382"
+  },
+  {
+    "id": "anilist-21455",
+    "title": "NEW GAME!",
+    "originalTitle": "NEW GAME!",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21455-hTd6T0s9fvYj.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/21455"
+  },
+  {
+    "id": "anilist-17549",
+    "title": "Non Non Biyori",
+    "originalTitle": "Non Non Biyori",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx17549-ROdV36u4nWkU.png",
+    "genres": [
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/17549"
+  },
+  {
+    "id": "anilist-21394",
+    "title": "Magi: Adventure of Sinbad",
+    "originalTitle": "Magi: Sinbad no Bouken",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21394-yauvzIHGAoZv.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/21394"
+  },
+  {
+    "id": "anilist-146493",
+    "title": "Ragna Crimson",
+    "originalTitle": "Ragna Crimson",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146493-bThyDJ4ZmbfV.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía",
+      "Misterio"
+    ],
+    "externalUrl": "https://anilist.co/anime/146493"
+  },
+  {
+    "id": "anilist-21365",
+    "title": "Dagashi Kashi",
+    "originalTitle": "Dagashi Kashi",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21365-FRalqWQn0lf9.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/21365"
+  },
+  {
+    "id": "anilist-6347",
+    "title": "Baka and Test - Summon the Beasts",
+    "originalTitle": "Baka to Test to Shoukanjuu",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6347-DCSHLkCY7UT3.jpg",
+    "genres": [
+      "Comedia",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/6347"
+  },
+  {
+    "id": "anilist-141821",
+    "title": "Chained Soldier",
+    "originalTitle": "Mato Seihei no Slave",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141821-lkVTjKqL4BU2.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/141821"
+  },
+  {
+    "id": "anilist-185",
+    "title": "Initial D 1st Stage",
+    "originalTitle": "Initial D",
+    "year": 1998,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b185-GvXiR8AKTmdn.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/185"
+  },
+  {
+    "id": "anilist-1482",
+    "title": "D.Gray-man",
+    "originalTitle": "D.Gray-man",
+    "year": 2006,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1482-6jc8ZVSmHuLo.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/1482"
+  },
+  {
+    "id": "anilist-101310",
+    "title": "Boarding School Juliet",
+    "originalTitle": "Kishuku Gakkou no Juliet",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx101310-w1PLPsyg0XHr.jpg",
+    "genres": [
+      "Comedia",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/101310"
+  },
+  {
+    "id": "anilist-146850",
+    "title": "Farming Life in Another World",
+    "originalTitle": "Isekai Nonbiri Nouka",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146850-xfeAFIE0M9hl.jpg",
+    "genres": [
+      "Fantasía",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/146850"
+  },
+  {
+    "id": "anilist-130586",
+    "title": "The Greatest Demon Lord Is Reborn as a Typical Nobody",
+    "originalTitle": "Shijou Saikyou no Daimaou, Murabito A ni Tensei suru",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx130586-vzoz4X37RZwc.jpg",
+    "genres": [
+      "Acción",
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/130586"
+  },
+  {
+    "id": "anilist-132052",
+    "title": "A Couple of Cuckoos",
+    "originalTitle": "Kakkou no Iinazuke",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132052-3gDTi19HyW6E.png",
+    "genres": [
+      "Comedia",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/132052"
+  },
+  {
+    "id": "anilist-167336",
+    "title": "LAZARUS",
+    "originalTitle": "Lazarus",
+    "year": 2025,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx167336-KpGIIBie71OX.png",
+    "genres": [
+      "Acción",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/167336"
+  },
+  {
+    "id": "anilist-109298",
+    "title": "Keep Your Hands Off Eizouken!",
+    "originalTitle": "Eizouken ni wa Te wo Dasu na!",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx109298-suwdIUbJEPJx.png",
+    "genres": [
+      "Aventura",
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/109298"
+  },
+  {
+    "id": "anilist-120646",
+    "title": "My Senpai is Annoying",
+    "originalTitle": "Senpai ga Uzai Kouhai no Hanashi",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120646-CeYcpChKQt0F.jpg",
+    "genres": [
+      "Comedia",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/120646"
+  },
+  {
+    "id": "anilist-8841",
+    "title": "Is this a Zombie?",
+    "originalTitle": "Kore wa Zombie desu ka?",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8841-pitrO5QSdfmA.png",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Ecchi",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/8841"
+  },
+  {
+    "id": "anilist-98320",
+    "title": "LOVE and LIES",
+    "originalTitle": "Koi to Uso",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98320-VwCcTBeEs08J.jpg",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/98320"
+  },
+  {
+    "id": "anilist-146210",
+    "title": "Vermeil in Gold",
+    "originalTitle": "Kinsou no Vermeil: Gakeppuchi Majutsushi wa Saikyou no Yakusai to Mahou Sekai wo Tsukisusumu",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146210-ZnIithxFLLHn.jpg",
+    "genres": [
+      "Ecchi",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/146210"
+  },
+  {
+    "id": "anilist-112667",
+    "title": "Our Last Crusade or the Rise of a New World",
+    "originalTitle": "Kimi to Boku no Saigo no Senjo, Arui wa Sekai ga Hajimaru Seisen",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112667-GYFeAlZ38mXK.jpg",
+    "genres": [
+      "Acción",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/112667"
+  },
+  {
+    "id": "anilist-14075",
+    "title": "Blast of Tempest",
+    "originalTitle": "Zetsuen no Tempest",
+    "year": 2012,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14075-EIJcGXq5hd9O.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Fantasía",
+      "Misterio",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/14075"
+  },
+  {
+    "id": "anilist-66",
+    "title": "Azumanga Daioh",
+    "originalTitle": "Azumanga Daiou THE ANIMATION",
+    "year": 2002,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx66-ZqYQWl6LsfeI.png",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/66"
+  },
+  {
+    "id": "anilist-8795",
+    "title": "Panty & Stocking with Garterbelt",
+    "originalTitle": "Panty & Stocking with Garterbelt",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8795-485Q8MOYeMZx.png",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Ecchi",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/8795"
+  },
+  {
+    "id": "anilist-114065",
+    "title": "Remake Our Life!",
+    "originalTitle": "Bokutachi no Remake",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114065-YPPyW7ZSxfYU.jpg",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/114065"
+  },
+  {
+    "id": "anilist-129190",
+    "title": "The Genius Prince's Guide to Raising a Nation Out of Debt",
+    "originalTitle": "Tensai Ouji no Akaji Kokka Saisei Jutsu",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx129190-UnaPbNhTCTOR.jpg",
+    "genres": [
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/129190"
+  },
+  {
+    "id": "anilist-15051",
+    "title": "Love Live! School Idol Project",
+    "originalTitle": "Love Live! School idol project",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b15051-lwm0wVRWjKub.jpg",
+    "genres": [
+      "Música",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/15051"
+  },
+  {
+    "id": "anilist-143653",
+    "title": "Insomniacs After School",
+    "originalTitle": "Kimi wa Houkago Insomnia",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx143653-uq3motvR9kb4.png",
+    "genres": [
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/143653"
+  },
+  {
+    "id": "anilist-140457",
+    "title": "I'm Quitting Heroing",
+    "originalTitle": "Yuusha, Yamemasu",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140457-iC0heNEKV9q1.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Comedia",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/140457"
+  },
+  {
+    "id": "anilist-5630",
+    "title": "Eden of the East",
+    "originalTitle": "Higashi no Eden",
+    "year": 2009,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5630-l1YM9YDO8tpt.png",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Psicológico",
+      "Romance",
+      "Ciencia ficción",
+      "Suspense"
+    ],
+    "externalUrl": "https://anilist.co/anime/5630"
+  },
+  {
+    "id": "anilist-104722",
+    "title": "ASSASSINS PRIDE",
+    "originalTitle": "Assassins Pride",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104722-XVscwgdGzfnO.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Drama",
+      "Fantasía",
+      "Misterio",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/104722"
+  },
+  {
+    "id": "anilist-20812",
+    "title": "SHIROBAKO",
+    "originalTitle": "SHIROBAKO",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20812-KvIP1yffJEPZ.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/20812"
+  },
+  {
+    "id": "anilist-14833",
+    "title": "Maoyu: Archenemy & Hero",
+    "originalTitle": "Maoyuu Maou Yuusha",
+    "year": 2013,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14833-6M3yEmu4SJkH.png",
+    "genres": [
+      "Aventura",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/14833"
+  },
+  {
+    "id": "anilist-105932",
+    "title": "O Maidens in Your Savage Season",
+    "originalTitle": "Araburu Kisetsu no Otome-domo yo.",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105932-OCI48MaTvGXT.png",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/105932"
+  },
+  {
+    "id": "anilist-8675",
+    "title": "Seitokai Yakuindomo",
+    "originalTitle": "Seitokai Yakuindomo",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8675-5H2QSLvXA7bH.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/8675"
+  },
+  {
+    "id": "anilist-21639",
+    "title": "Keijo!!!!!!!!",
+    "originalTitle": "Keijo!!!!!!!!",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21639-tdDGBK68CQk0.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Deportes"
+    ],
+    "externalUrl": "https://anilist.co/anime/21639"
+  },
+  {
+    "id": "anilist-132473",
+    "title": "The Faraway Paladin",
+    "originalTitle": "Saihate no Paladin",
+    "year": 2021,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132473-L64hP24nJyEV.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía",
+      "Misterio",
+      "Psicológico"
+    ],
+    "externalUrl": "https://anilist.co/anime/132473"
+  },
+  {
+    "id": "anilist-136934",
+    "title": "My Stepmom's Daughter is My Ex",
+    "originalTitle": "Mamahaha no Tsurego ga Motokano datta",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx136934-BXmmENtggiHr.jpg",
+    "genres": [
+      "Comedia",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/136934"
+  },
+  {
+    "id": "anilist-169580",
+    "title": "I Made Friends with the Second Prettiest Girl in My Class",
+    "originalTitle": "Class de 2-banme ni Kawaii Onnanoko to Tomodachi ni Natta",
+    "year": 2026,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169580-nXxpmqu6UVux.jpg",
+    "genres": [
+      "Comedia",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/169580"
+  },
+  {
+    "id": "anilist-105914",
+    "title": "The Helpful Fox Senko-san",
+    "originalTitle": "Sewayaki Kitsune no Senko-san",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105914-WBCcucTOrU0L.png",
+    "genres": [
+      "Comedia",
+      "Fantasía",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/105914"
+  },
+  {
+    "id": "anilist-156415",
+    "title": "I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability",
+    "originalTitle": "Tensei Shitara Dai Nana Ouji Datta node, Kimamani Majutsu wo Kiwamemasu",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx156415-zwP9deA786S1.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/156415"
+  },
+  {
+    "id": "anilist-170130",
+    "title": "Chillin' in Another World with Level 2 Super Cheat Powers",
+    "originalTitle": "Lv2 Kara Cheat datta Moto Yuusha Kouho no Mattari Isekai Life",
+    "year": 2024,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx170130-tvhn13WYQ2qM.jpg",
+    "genres": [
+      "Aventura",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/170130"
+  },
+  {
+    "id": "anilist-9513",
+    "title": "Beelzebub",
+    "originalTitle": "Beelzebub",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx9513-is6YiSgKbyQX.jpg",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/9513"
+  },
+  {
+    "id": "anilist-20646",
+    "title": "When Supernatural Battles Became Commonplace",
+    "originalTitle": "Inou-Battle wa Nichijou-kei no Naka de",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20646-LgR1T1MSR493.jpg",
+    "genres": [
+      "Comedia",
+      "Fantasía",
+      "Romance",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/20646"
+  },
+  {
+    "id": "anilist-113311",
+    "title": "Kakushigoto",
+    "originalTitle": "Kakushigoto",
+    "year": 2020,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113311-6bSvvCHBpjpI.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/113311"
+  },
+  {
+    "id": "anilist-103302",
+    "title": "Kono Oto Tomare!: Sounds of Life",
+    "originalTitle": "Kono Oto Tomare!",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx103302-RVGwGRDGdMQq.jpg",
+    "genres": [
+      "Drama",
+      "Música",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/103302"
+  },
+  {
+    "id": "anilist-530",
+    "title": "Sailor Moon",
+    "originalTitle": "Bishoujo Senshi Sailor Moon",
+    "year": 1992,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx530-O8q6KpJ244Qk.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía",
+      "Mahou Shoujo",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/530"
+  },
+  {
+    "id": "anilist-7593",
+    "title": "kiss×sis (TV)",
+    "originalTitle": "kiss×sis (TV)",
+    "year": 2010,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b7593-6a0TvcDmgjP9.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/7593"
+  },
+  {
+    "id": "anilist-21686",
+    "title": "Kiss Him, Not Me",
+    "originalTitle": "Watashi ga Motete Dousunda",
+    "year": 2016,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21686-N3dWHyKnzoKk.jpg",
+    "genres": [
+      "Comedia",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/21686"
+  },
+  {
+    "id": "anilist-107663",
+    "title": "ASTRA LOST IN SPACE",
+    "originalTitle": "Kanata no Astra",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx107663-gfIpy1h36kUL.jpg",
+    "genres": [
+      "Aventura",
+      "Misterio",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/107663"
+  },
+  {
+    "id": "anilist-156039",
+    "title": "Berserk of Gluttony",
+    "originalTitle": "Boushoku no Berserk",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx156039-JnepQcVxXLLW.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Fantasía",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/156039"
+  },
+  {
+    "id": "anilist-99424",
+    "title": "SSSS.GRIDMAN",
+    "originalTitle": "SSSS.GRIDMAN",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99424-9bV9lbUhynar.jpg",
+    "genres": [
+      "Acción",
+      "Mecha",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/99424"
+  },
+  {
+    "id": "anilist-141774",
+    "title": "Ya Boy Kongming!",
+    "originalTitle": "Paripi Koumei",
+    "year": 2022,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141774-iteNFzPq2oGw.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Música",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/141774"
+  },
+  {
+    "id": "anilist-180367",
+    "title": "WITCH WATCH",
+    "originalTitle": "Witch Watch",
+    "year": 2025,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180367-GlRuB2lG7Kaa.jpg",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Fantasía",
+      "Romance",
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/180367"
+  },
+  {
+    "id": "anilist-232",
+    "title": "Cardcaptor Sakura",
+    "originalTitle": "Cardcaptor Sakura",
+    "year": 1998,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx232-ERyKCNNPJJeh.png",
+    "genres": [
+      "Comedia",
+      "Drama",
+      "Fantasía",
+      "Mahou Shoujo",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/232"
+  },
+  {
+    "id": "anilist-20632",
+    "title": "ALDNOAH.ZERO",
+    "originalTitle": "Aldnoah.Zero",
+    "year": 2014,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20632-Mkgbtvi1kmhD.jpg",
+    "genres": [
+      "Acción",
+      "Mecha",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/20632"
+  },
+  {
+    "id": "anilist-98596",
+    "title": "A Sister's All You Need.",
+    "originalTitle": "Imouto sae Ireba Ii.",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98596-E2aZouOyuQ8G.jpg",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/98596"
+  },
+  {
+    "id": "anilist-98503",
+    "title": "School Babysitters",
+    "originalTitle": "Gakuen Babysitters",
+    "year": 2018,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98503-oUCGDkv2osNK.jpg",
+    "genres": [
+      "Comedia",
+      "Recuentos de la vida"
+    ],
+    "externalUrl": "https://anilist.co/anime/98503"
+  },
+  {
+    "id": "anilist-144553",
+    "title": "The Reincarnation of the Strongest Exorcist in Another World",
+    "originalTitle": "Saikyou Onmyouji no Isekai Tenseiki",
+    "year": 2023,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx144553-Q5M7iNLHMuCl.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía",
+      "Romance",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/144553"
+  },
+  {
+    "id": "anilist-10161",
+    "title": "No.6",
+    "originalTitle": "NO.6",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10161-iJAey1M4zFrX.jpg",
+    "genres": [
+      "Acción",
+      "Drama",
+      "Psicológico",
+      "Ciencia ficción"
+    ],
+    "externalUrl": "https://anilist.co/anime/10161"
+  },
+  {
+    "id": "anilist-10110",
+    "title": "Mayo Chiki!",
+    "originalTitle": "Mayo Chiki!",
+    "year": 2011,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10110-BXC37EbeTL3h.png",
+    "genres": [
+      "Comedia",
+      "Ecchi",
+      "Romance"
+    ],
+    "externalUrl": "https://anilist.co/anime/10110"
+  },
+  {
+    "id": "anilist-101547",
+    "title": "Isekai Cheat Magician",
+    "originalTitle": "Isekai Cheat Magician",
+    "year": 2019,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101547-Y0uARlMRaARP.jpg",
+    "genres": [
+      "Acción",
+      "Aventura",
+      "Fantasía"
+    ],
+    "externalUrl": "https://anilist.co/anime/101547"
+  },
+  {
+    "id": "anilist-97592",
+    "title": "Interviews with Monster Girls",
+    "originalTitle": "Demi-chan wa Kataritai",
+    "year": 2017,
+    "posterUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97592-6I0sanu3MPiZ.jpg",
+    "genres": [
+      "Recuentos de la vida",
+      "Sobrenatural"
+    ],
+    "externalUrl": "https://anilist.co/anime/97592"
+  }
+]

@@ -13,11 +13,22 @@
     "noEmit": true,
     "resolveJsonModule": true,
 
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@data/*": ["./data/*"]
+    },
+
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["vite.config.ts", "scripts"]
+  "include": ["vite.config.ts", "vitest.config.ts", "scripts", "src/types"],
+  "exclude": [
+    "scripts/**/__tests__",
+    "scripts/**/*.test.ts",
+    "scripts/**/*.spec.ts"
+  ]
 }

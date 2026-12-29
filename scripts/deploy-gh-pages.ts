@@ -35,10 +35,12 @@ function verifyDistArtifacts(): void {
 }
 
 export function buildProject(): void {
-  console.log('\n[PosterTime] Compilando proyecto localmente (tsc + vite build)...');
+  console.log('\n[PosterTime] Ejecutando suite de tests (vitest run)...');
+  run('npm run test:run', ROOT_DIR);
+  console.log('[PosterTime] Compilando proyecto localmente (tsc + vite build)...');
   run('npm run build', ROOT_DIR);
   verifyDistArtifacts();
-  console.log('[PosterTime] Compilación verificada correctamente (dist/ listo).');
+  console.log('[PosterTime] Tests y compilación verificados correctamente (dist/ listo).');
 }
 
 export function publishDistToGhPages(remoteName = 'origin'): void {
