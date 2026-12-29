@@ -1,39 +1,128 @@
+import { useCallback, useEffect, useState } from 'react';
 import manifestData from '@data/manifest.json';
-import type { CatalogManifest } from '@/types/media';
+import { GameBoard } from '@/components/GameBoard';
+import { GameOverModal } from '@/components/GameOverModal';
+import { StartScreen } from '@/components/StartScreen';
+import {
+  createGameSession,
+  discardBrokenCurrentCard,
+  placeCurrentCard,
+} from '@/engine/gameSession';
+import {
+  loadCatalog,
+  preloadUpcomingPosters,
+} from '@/services/catalogLoader';
+import type { GameSessionState } from '@/types/game';
+import type {
+  CatalogManifest,
+  Difficulty,
+  GameMode,
+  MediaCard,
+} from '@/types/media';
 
-const manifest: CatalogManifest = manifestData;
+const defaultManifest: CatalogManifest = manifestData;
 
-export default function App() {
-  const totalMovies =
-    manifest.counts.movies.popular + manifest.counts.movies.extended;
-  const totalAnime =
-    manifest.counts.anime.popular + manifest.counts.anime.extended;
+export interface AppProps {
+  manifest?: CatalogManifest;
+  catalogProvider?: (
+    mode: GameMode,
+    difficulty: Difficulty,
+  ) => Promise<MediaCard[]>;
+  enablePreload?: boolean;
+  initialLives?: number;
+  targetScore?: number;
+  seed?: string | number;
+}
+
+export default function App({
+  manifest = defaultManifest,
+  catalogProvider = loadCatalog,
+  enablePreload = true,
+  initialLives,
+  targetScore,
+  seed,
+}: AppProps = {}) {
+  const [mode, setMode] = useState<GameMode>('movies');
+  const [difficulty, setDifficulty] = useState<Difficulty>('popular');
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [session, setSession] = useState<GameSessionState | null>(null);
+
+  const startNewGame = useCallback(
+    async (selectedMode: GameMode, selectedDifficulty: Difficulty) => {
+      setIsLoading(true);
+      setErrorMessage(null);
+      try {
+        const cards = await catalogProvider(selectedMode, selectedDifficulty);
+        const newSession = createGameSession(cards, {
+          mode: selectedMode,
+          difficulty: selectedDifficulty,
+          initialLives,
+          targetScore,
+          seed,
+        });
+        setSession(newSession);
+      } catch (err) {
+        setErrorMessage(
+          err instanceof Error
+            ? err.message
+            : 'No se pudo cargar el catálogo estático.',
+        );
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [catalogProvider, initialLives, seed, targetScore],
+  );
+
+  // Precargar silenciosamente las próximas 2 cartas mientras el jugador piensa su turno
+  useEffect(() => {
+    if (!enablePreload || !session || session.status !== 'playing') return;
+    if (session.upcomingDeck.length > 0) {
+      void preloadUpcomingPosters(session.upcomingDeck, 2);
+    }
+  }, [enablePreload, session]);
+
+  const handlePlaceCard = useCallback((insertIndex: number) => {
+    setSession((prev) => (prev ? placeCurrentCard(prev, insertIndex) : prev));
+  }, []);
+
+  const handleBrokenPoster = useCallback(() => {
+    setSession((prev) => (prev ? discardBrokenCurrentCard(prev) : prev));
+  }, []);
+
+  if (!session) {
+    return (
+      <StartScreen
+        manifest={manifest}
+        mode={mode}
+        difficulty={difficulty}
+        isLoading={isLoading}
+        errorMessage={errorMessage}
+        onModeChange={setMode}
+        onDifficultyChange={setDifficulty}
+        onStart={() => void startNewGame(mode, difficulty)}
+      />
+    );
+  }
+
+  if (session.status === 'won' || session.status === 'lost') {
+    return (
+      <GameOverModal
+        session={session}
+        onPlayAgain={() => void startNewGame(session.mode, session.difficulty)}
+        onChangeMode={() => setSession(null)}
+      />
+    );
+  }
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center p-6">
-      <div className="max-w-md w-full rounded-2xl border border-slate-800 bg-slate-900/80 p-8 text-center shadow-2xl">
-        <span className="inline-block rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-medium text-indigo-300 mb-4">
-          Catálogo estático v{manifest.version}
-        </span>
-        <h1 className="text-3xl font-bold tracking-tight text-white mb-2">
-          PosterTime
-        </h1>
-        <p className="text-sm text-slate-400 mb-6">
-          Ordena pósteres de películas y series de anime en su posición
-          cronológica correcta.
-        </p>
-
-        <div className="grid grid-cols-2 gap-3 text-left text-xs bg-slate-950/60 rounded-xl p-4 border border-slate-800/80">
-          <div>
-            <p className="text-slate-400">Películas en repo</p>
-            <p className="text-lg font-semibold text-white">{totalMovies}</p>
-          </div>
-          <div>
-            <p className="text-slate-400">Anime TV en repo</p>
-            <p className="text-lg font-semibold text-white">{totalAnime}</p>
-          </div>
-        </div>
-      </div>
-    </main>
+    <GameBoard
+      session={session}
+      onPlaceCard={handlePlaceCard}
+      onBrokenPoster={handleBrokenPoster}
+      onRestart={() => void startNewGame(session.mode, session.difficulty)}
+      onExitToMenu={() => setSession(null)}
+    />
   );
 }
