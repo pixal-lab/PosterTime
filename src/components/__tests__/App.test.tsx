@@ -2,7 +2,17 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import App from '@/App';
+import type { StorageLike } from '@/services/dailyStorage';
 import type { CatalogManifest, MediaCard } from '@/types/media';
+
+function createMemoryStorage(): StorageLike {
+  const data = new Map<string, string>();
+  return {
+    getItem: (k) => data.get(k) ?? null,
+    setItem: (k, v) => void data.set(k, v),
+    removeItem: (k) => void data.delete(k),
+  };
+}
 
 const testManifest: CatalogManifest = {
   version: '0.1.0',
@@ -313,5 +323,103 @@ describe('Integración UI MVP — PosterTime', () => {
     expect(
       screen.getByLabelText('Vidas restantes: 1 de 1'),
     ).toBeInTheDocument();
+  });
+
+  it('muestra el crédito a pahumada.cl con enlace en el Home y en Acerca de', async () => {
+    const user = userEvent.setup();
+    render(<App manifest={testManifest} enablePreload={false} />);
+
+    expect(
+      screen.getByRole('link', { name: /pahumada\.cl/i }),
+    ).toHaveAttribute('href', 'https://pahumada.cl');
+
+    await user.click(screen.getByRole('button', { name: /Acerca de/i }));
+    expect(
+      screen.getByRole('link', { name: /pahumada\.cl/i }),
+    ).toHaveAttribute('href', 'https://pahumada.cl');
+  });
+
+  it('juega el reto diario: sin reinicio, persiste el resultado, registra racha y no permite rejugarlo', async () => {
+    const user = userEvent.setup();
+    const writeTextSpy = vi.spyOn(navigator.clipboard, 'writeText');
+    const provider = vi.fn().mockResolvedValue(demoCards);
+    const storage = createMemoryStorage();
+    const now = () => new Date(2026, 11, 30, 12, 0, 0); // Diario #2
+
+    render(
+      <App
+        manifest={testManifest}
+        catalogProvider={provider}
+        enablePreload={false}
+        targetScore={2}
+        now={now}
+        storage={storage}
+      />,
+    );
+
+    // Aunque se elija "Todo", el diario usa siempre el catálogo Populares
+    await user.click(screen.getByRole('button', { name: /Todo/i }));
+    const dailyBtn = screen.getByRole('button', { name: 'Reto diario #2' });
+    expect(dailyBtn).toHaveAttribute('data-daily-status', 'new');
+    await user.click(dailyBtn);
+    expect(provider).toHaveBeenCalledWith('movies', 'popular');
+
+    // En el diario no existe el botón Reiniciar
+    expect(
+      screen.queryByRole('button', { name: 'Reiniciar' }),
+    ).not.toBeInTheDocument();
+
+    // Primera carta: acertar y salir a mitad del reto
+    const placeCorrectly = async () => {
+      const img = screen.getByAltText(
+        'Póster misterioso actual',
+      ) as HTMLImageElement;
+      const year = findYearByPosterSrc(img.src);
+      const years = getRenderedTimelineYears();
+      const idx = years.findIndex((y) => y >= year);
+      await user.click(
+        screen.getByTestId(`timeline-slot-${idx === -1 ? years.length : idx}`),
+      );
+    };
+
+    await placeCorrectly();
+    expect(screen.getByLabelText('Aciertos: 1 de 2')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Inicio' }));
+
+    // Al volver se retoma el mismo progreso
+    expect(
+      screen.getByRole('button', { name: 'Reto diario #2' }),
+    ).toHaveAttribute('data-daily-status', 'in-progress');
+    await user.click(screen.getByRole('button', { name: 'Reto diario #2' }));
+    expect(screen.getByLabelText('Aciertos: 1 de 2')).toBeInTheDocument();
+    expect(provider).toHaveBeenCalledTimes(1);
+
+    await placeCorrectly();
+    expect(screen.getByRole('heading', { name: 'Victoria' })).toBeInTheDocument();
+
+    const statsRegion = screen.getByRole('region', {
+      name: 'Estadísticas del reto diario',
+    });
+    expect(within(statsRegion).getByText('Diario #2')).toBeInTheDocument();
+    expect(within(statsRegion).getByTestId('daily-streak')).toHaveTextContent('1');
+    expect(within(statsRegion).getByTestId('daily-accuracy')).toHaveTextContent('100%');
+    expect(within(statsRegion).getByText('12h 0m')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Compartir/i }));
+    expect(String(writeTextSpy.mock.lastCall?.[0])).toContain('Diario #2');
+
+    // Volver: el diario queda como jugado y reabrirlo muestra el resultado, no una nueva partida
+    await user.click(screen.getByRole('button', { name: 'Inicio' }));
+    const doneBtn = screen.getByRole('button', { name: 'Reto diario #2' });
+    expect(doneBtn).toHaveAttribute('data-daily-status', 'done');
+    await user.click(doneBtn);
+    expect(screen.getByRole('heading', { name: 'Victoria' })).toBeInTheDocument();
+
+    // "Libre" inicia una partida normal (con Reiniciar disponible)
+    await user.click(screen.getByRole('button', { name: /Libre/i }));
+    expect(screen.getByRole('button', { name: 'Reiniciar' })).toBeInTheDocument();
+    expect(
+      JSON.parse(storage.getItem('postertime:daily:stats:movies') ?? '{}'),
+    ).toMatchObject({ played: 1, wins: 1, currentStreak: 1 });
   });
 });

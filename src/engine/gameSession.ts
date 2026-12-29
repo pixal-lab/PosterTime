@@ -8,8 +8,9 @@ import {
   type GameStatus,
   type TurnResolution,
 } from '@/types/game';
-import type { MediaCard } from '@/types/media';
-import { generateRandomSeed, shuffleDeck } from './deck';
+import type { GameMode, MediaCard } from '@/types/media';
+import { getDailyNumber, isValidDateIso } from './daily';
+import { buildDailySeed, generateRandomSeed, shuffleDeck } from './deck';
 import {
   findCorrectInsertIndex,
   insertCardAt,
@@ -41,6 +42,11 @@ export function createGameSession(
     );
   }
 
+  const variant = config.variant ?? 'free';
+  if (variant === 'daily' && !isValidDateIso(config.dailyDate ?? '')) {
+    throw new Error('El Modo Diario requiere una fecha válida (YYYY-MM-DD).');
+  }
+
   const resolvedSeed =
     config.seed !== undefined ? String(config.seed) : generateRandomSeed();
   const shuffled = shuffleDeck(catalog, resolvedSeed);
@@ -49,6 +55,8 @@ export function createGameSession(
 
   return {
     status: 'playing',
+    variant,
+    dailyDate: variant === 'daily' ? (config.dailyDate ?? null) : null,
     mode: config.mode,
     difficulty: config.difficulty,
     seed: resolvedSeed,
@@ -64,6 +72,26 @@ export function createGameSession(
     turns: [],
     lastTurn: null,
   };
+}
+
+/**
+ * Crea el reto diario: misma secuencia de cartas para todos los jugadores del mundo
+ * en una fecha dada. Siempre usa el catálogo `popular` para que sea justo y reconocible.
+ */
+export function createDailySession(
+  catalog: readonly MediaCard[],
+  mode: GameMode,
+  dateIso: string,
+  overrides: Pick<GameConfig, 'initialLives' | 'targetScore'> = {},
+): GameSessionState {
+  return createGameSession(catalog, {
+    ...overrides,
+    mode,
+    difficulty: 'popular',
+    variant: 'daily',
+    dailyDate: dateIso,
+    seed: buildDailySeed(dateIso, mode),
+  });
 }
 
 /**
@@ -251,8 +279,13 @@ export function formatShareResult(
       : `🔥 Mejor racha: ${bestStreak}`,
   ].join('\n');
 
+  const subtitle =
+    state.variant === 'daily' && state.dailyDate
+      ? `📅 Diario #${getDailyNumber(state.dailyDate)} · ${modeLabel}`
+      : `${modeLabel} (${difficultyLabel})`;
+
   return [
-    `${headline}\n${modeLabel} (${difficultyLabel})`,
+    `${headline}\n${subtitle}`,
     statsLines,
     track,
     `${cta}\n${siteUrl}`,

@@ -7,6 +7,7 @@ import {
   Layers,
   ShieldCheck,
   Tv,
+  UserRound,
 } from 'lucide-react';
 import type { CatalogManifest } from '@/types/media';
 
@@ -180,6 +181,23 @@ export function AboutScreen({ manifest, onBack }: AboutScreenProps) {
               derechos, mostrándose únicamente con fines culturales e
               informativos.
             </p>
+          </article>
+
+          {/* Crédito del autor */}
+          <article className="rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-white">
+              <UserRound className="h-4 w-4 text-amber-400 shrink-0" />
+              <h2>Creado por</h2>
+            </div>
+            <a
+              href="https://pahumada.cl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-300 hover:text-amber-200"
+            >
+              <span>pahumada.cl</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </article>
         </div>
       </section>

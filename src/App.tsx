@@ -1,10 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import manifestData from '@data/manifest.json';
 import { AboutScreen } from '@/components/AboutScreen';
 import { GameBoard } from '@/components/GameBoard';
 import { GameOverModal } from '@/components/GameOverModal';
-import { StartScreen } from '@/components/StartScreen';
 import {
+  StartScreen,
+  type DailyChallengeSummary,
+} from '@/components/StartScreen';
+import { getDailyNumber, toLocalDateIso } from '@/engine/daily';
+import {
+  createDailySession,
   createGameSession,
   discardBrokenCurrentCard,
   placeCurrentCard,
@@ -13,6 +18,14 @@ import {
   loadCatalog,
   preloadUpcomingPosters,
 } from '@/services/catalogLoader';
+import {
+  getDefaultStorage,
+  loadDailySession,
+  loadDailyStats,
+  recordDailyResult,
+  saveDailySession,
+  type StorageLike,
+} from '@/services/dailyStorage';
 import type { GameSessionState } from '@/types/game';
 import type {
   CatalogManifest,
@@ -22,6 +35,7 @@ import type {
 } from '@/types/media';
 
 const defaultManifest: CatalogManifest = manifestData;
+const defaultNow = () => new Date();
 
 export interface AppProps {
   manifest?: CatalogManifest;
@@ -33,6 +47,10 @@ export interface AppProps {
   initialLives?: number;
   targetScore?: number;
   seed?: string | number;
+  /** Reloj inyectable (tests) para resolver la fecha del reto diario. */
+  now?: () => Date;
+  /** Almacenamiento inyectable (tests). Por defecto `localStorage`. */
+  storage?: StorageLike | null;
 }
 
 export default function App({
@@ -42,6 +60,8 @@ export default function App({
   initialLives,
   targetScore,
   seed,
+  now = defaultNow,
+  storage = getDefaultStorage(),
 }: AppProps = {}) {
   const [mode, setMode] = useState<GameMode>('movies');
   const [difficulty, setDifficulty] = useState<Difficulty>('popular');
@@ -49,6 +69,10 @@ export default function App({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [session, setSession] = useState<GameSessionState | null>(null);
   const [showAbout, setShowAbout] = useState(false);
+  // Se incrementa al persistir el reto diario para refrescar resúmenes derivados
+  const [dailyVersion, setDailyVersion] = useState(0);
+
+  const todayIso = toLocalDateIso(now());
 
   const startNewGame = useCallback(
     async (selectedMode: GameMode, selectedDifficulty: Difficulty) => {
@@ -77,6 +101,51 @@ export default function App({
     [catalogProvider, initialLives, seed, targetScore],
   );
 
+  const startDailyGame = useCallback(
+    async (selectedMode: GameMode) => {
+      const dateIso = toLocalDateIso(now());
+
+      // Retomar el reto en curso o mostrar el resultado si ya se jugó hoy
+      const saved = loadDailySession(selectedMode, dateIso, storage);
+      if (saved) {
+        setErrorMessage(null);
+        setSession(saved);
+        return;
+      }
+
+      setIsLoading(true);
+      setErrorMessage(null);
+      try {
+        const cards = await catalogProvider(selectedMode, 'popular');
+        setSession(
+          createDailySession(cards, selectedMode, dateIso, {
+            initialLives,
+            targetScore,
+          }),
+        );
+      } catch (err) {
+        setErrorMessage(
+          err instanceof Error
+            ? err.message
+            : 'No se pudo cargar el reto diario.',
+        );
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [catalogProvider, initialLives, now, storage, targetScore],
+  );
+
+  // Persistir el reto diario en cada jugada y registrar estadísticas al terminar
+  useEffect(() => {
+    if (!session || session.variant !== 'daily') return;
+    saveDailySession(session, storage);
+    if (session.status !== 'playing') {
+      recordDailyResult(session, storage);
+    }
+    setDailyVersion((v) => v + 1);
+  }, [session, storage]);
+
   // Precargar silenciosamente las próximas 2 cartas mientras el jugador piensa su turno
   useEffect(() => {
     if (!enablePreload || !session || session.status !== 'playing') return;
@@ -84,6 +153,21 @@ export default function App({
       void preloadUpcomingPosters(session.upcomingDeck, 2);
     }
   }, [enablePreload, session]);
+
+  const dailySummary = useMemo<DailyChallengeSummary>(() => {
+    void dailyVersion;
+    const saved = loadDailySession(mode, todayIso, storage);
+    const stats = loadDailyStats(mode, todayIso, storage);
+    return {
+      number: getDailyNumber(todayIso),
+      status: !saved
+        ? 'new'
+        : saved.status === 'playing'
+          ? 'in-progress'
+          : 'done',
+      streak: stats.currentStreak,
+    };
+  }, [dailyVersion, mode, storage, todayIso]);
 
   const handlePlaceCard = useCallback((insertIndex: number) => {
     setSession((prev) => (prev ? placeCurrentCard(prev, insertIndex) : prev));
@@ -107,19 +191,31 @@ export default function App({
         difficulty={difficulty}
         isLoading={isLoading}
         errorMessage={errorMessage}
+        daily={dailySummary}
         onModeChange={setMode}
         onDifficultyChange={setDifficulty}
         onStart={() => void startNewGame(mode, difficulty)}
+        onStartDaily={() => void startDailyGame(mode)}
         onOpenAbout={() => setShowAbout(true)}
       />
     );
   }
 
   if (session.status === 'won' || session.status === 'lost') {
+    const isDaily = session.variant === 'daily';
     return (
       <GameOverModal
         session={session}
-        onPlayAgain={() => void startNewGame(session.mode, session.difficulty)}
+        dailyStats={
+          isDaily ? loadDailyStats(session.mode, todayIso, storage) : null
+        }
+        now={now}
+        onPlayAgain={() =>
+          void startNewGame(
+            session.mode,
+            isDaily ? 'popular' : session.difficulty,
+          )
+        }
         onChangeMode={() => setSession(null)}
       />
     );

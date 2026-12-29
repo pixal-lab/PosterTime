@@ -1,4 +1,5 @@
 import {
+  CalendarDays,
   CheckCircle2,
   Film,
   Flame,
@@ -10,6 +11,7 @@ import {
   Tv,
   XCircle,
 } from 'lucide-react';
+import { getDailyNumber } from '@/engine/daily';
 import type { GameSessionState } from '@/types/game';
 
 export interface GameHudProps {
@@ -27,6 +29,7 @@ export function GameHud({ session, onRestart, onExitToMenu }: GameHudProps) {
 
   const modeName = session.mode === 'movies' ? 'Películas' : 'Anime';
   const diffName = session.difficulty === 'popular' ? 'Populares' : 'Todo';
+  const isDaily = session.variant === 'daily' && session.dailyDate !== null;
 
   return (
     <aside
@@ -50,6 +53,12 @@ export function GameHud({ session, onRestart, onExitToMenu }: GameHudProps) {
             <DiffIcon className="h-3.5 w-3.5" />
           </span>
         </div>
+        {isDaily && session.dailyDate && (
+          <span className="inline-flex items-center gap-1.5 w-fit rounded-xl border border-amber-400/40 bg-amber-400/10 px-2.5 py-1.5 text-xs font-bold text-amber-200">
+            <CalendarDays className="h-3.5 w-3.5 shrink-0" />
+            <span>Diario #{getDailyNumber(session.dailyDate)}</span>
+          </span>
+        )}
       </div>
 
       {/* Botón único de Inicio: izquierda en móvil, abajo en escritorio */}
@@ -125,16 +134,26 @@ export function GameHud({ session, onRestart, onExitToMenu }: GameHudProps) {
         )}
       </div>
 
-      {/* Botón único de Reiniciar: derecha en móvil, sobre Inicio en escritorio */}
-      <button
-        type="button"
-        onClick={onRestart}
-        aria-label="Reiniciar"
-        className={`order-3 md:order-3 ${HUD_ACTION_BUTTON_CLASS}`}
-      >
-        <RotateCcw className="h-4 w-4 shrink-0" />
-        <span className="hidden md:inline">Reiniciar</span>
-      </button>
+      {/* Botón único de Reiniciar: derecha en móvil, sobre Inicio en escritorio.
+          En el reto diario no se puede reiniciar (habría ventaja al conocer las cartas). */}
+      {isDaily ? (
+        <span
+          aria-label="Reto diario"
+          className="order-3 md:hidden inline-flex items-center justify-center rounded-xl border border-amber-400/40 bg-amber-400/10 p-2.5 text-amber-300"
+        >
+          <CalendarDays className="h-4 w-4" />
+        </span>
+      ) : (
+        <button
+          type="button"
+          onClick={onRestart}
+          aria-label="Reiniciar"
+          className={`order-3 md:order-3 ${HUD_ACTION_BUTTON_CLASS}`}
+        >
+          <RotateCcw className="h-4 w-4 shrink-0" />
+          <span className="hidden md:inline">Reiniciar</span>
+        </button>
+      )}
     </aside>
   );
 }

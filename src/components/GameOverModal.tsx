@@ -3,6 +3,7 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
+  CalendarDays,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -12,6 +13,7 @@ import {
   Heart,
   Home,
   Layers,
+  Play,
   RotateCcw,
   Share2,
   Skull,
@@ -20,9 +22,16 @@ import {
   XCircle,
   ZoomIn,
 } from 'lucide-react';
+import {
+  formatCountdown,
+  getDailyNumber,
+  msUntilNextLocalDay,
+} from '@/engine/daily';
 import { computeBestStreak, formatShareResult } from '@/engine/gameSession';
+import { computeDailyAccuracy } from '@/services/dailyStorage';
 import type {
   AttemptedSlotBounds,
+  DailyStats,
   GameSessionState,
   TurnResolution,
 } from '@/types/game';
@@ -30,8 +39,11 @@ import { PosterZoomModal, type PosterZoomTarget } from './PosterZoomModal';
 
 export interface GameOverModalProps {
   session: GameSessionState;
+  /** En partida libre: rejugar. En reto diario: iniciar una partida libre del mismo modo. */
   onPlayAgain: () => void;
   onChangeMode: () => void;
+  dailyStats?: DailyStats | null;
+  now?: () => Date;
 }
 
 async function copyTextToClipboard(text: string): Promise<boolean> {
@@ -119,11 +131,14 @@ export function GameOverModal({
   session,
   onPlayAgain,
   onChangeMode,
+  dailyStats = null,
+  now = () => new Date(),
 }: GameOverModalProps) {
   const [copied, setCopied] = useState(false);
   const [zoomTarget, setZoomTarget] = useState<PosterZoomTarget | null>(null);
 
   const isVictory = session.status === 'won';
+  const isDaily = session.variant === 'daily' && session.dailyDate !== null;
   const bestStreak = computeBestStreak(session.history);
 
   const turnByCardId = useMemo(() => {
@@ -306,8 +321,17 @@ export function GameOverModal({
                 onClick={onPlayAgain}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-indigo-600/20 transition-colors cursor-pointer"
               >
-                <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-                <span>Rejugar</span>
+                {isDaily ? (
+                  <>
+                    <Play className="h-3.5 w-3.5 shrink-0 fill-current" />
+                    <span>Libre</span>
+                  </>
+                ) : (
+                  <>
+                    <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                    <span>Rejugar</span>
+                  </>
+                )}
               </button>
 
               <button
@@ -320,6 +344,51 @@ export function GameOverModal({
               </button>
             </div>
           </div>
+
+          {/* Estadísticas locales del reto diario */}
+          {isDaily && session.dailyDate && (
+            <div
+              role="region"
+              aria-label="Estadísticas del reto diario"
+              className="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs"
+            >
+              <span className="inline-flex items-center gap-1.5 font-bold text-amber-200">
+                <CalendarDays className="h-3.5 w-3.5 text-amber-300" />
+                <span>Diario #{getDailyNumber(session.dailyDate)}</span>
+              </span>
+
+              {dailyStats && (
+                <div className="flex items-center gap-3 text-slate-300">
+                  <span title="Racha de días" className="inline-flex items-center gap-1">
+                    <Flame className="h-3.5 w-3.5 text-orange-400" />
+                    <strong className="text-white" data-testid="daily-streak">
+                      {dailyStats.currentStreak}
+                    </strong>
+                    <span className="text-slate-500">/ {dailyStats.maxStreak}</span>
+                  </span>
+                  <span title="Porcentaje de aciertos" className="inline-flex items-center gap-1">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                    <strong className="text-white" data-testid="daily-accuracy">
+                      {computeDailyAccuracy(dailyStats)}%
+                    </strong>
+                  </span>
+                  <span title="Retos jugados" className="inline-flex items-center gap-1">
+                    <Layers className="h-3.5 w-3.5 text-indigo-400" />
+                    <strong className="text-white" data-testid="daily-played">
+                      {dailyStats.played}
+                    </strong>
+                  </span>
+                </div>
+              )}
+
+              <span className="text-slate-400">
+                Próximo reto en{' '}
+                <strong className="text-slate-200">
+                  {formatCountdown(msUntilNextLocalDay(now()))}
+                </strong>
+              </span>
+            </div>
+          )}
 
           {/* Tira interactiva de turnos: pulsar cualquiera centra esa carta en la línea */}
           {session.turns.length > 0 && (

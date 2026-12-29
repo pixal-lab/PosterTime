@@ -8,12 +8,28 @@ export type TurnOutcome = 'hit' | 'miss';
 
 export type GameStatus = 'playing' | 'won' | 'lost';
 
+/** `free`: partida libre con semilla aleatoria. `daily`: reto diario con semilla por fecha. */
+export type GameVariant = 'free' | 'daily';
+
 export interface GameConfig {
   mode: GameMode;
   difficulty: Difficulty;
   initialLives?: number;
   targetScore?: number;
   seed?: string | number;
+  variant?: GameVariant;
+  /** Obligatoria cuando `variant === 'daily'` (formato `YYYY-MM-DD`). */
+  dailyDate?: string;
+}
+
+export interface DailyStats {
+  played: number;
+  wins: number;
+  currentStreak: number;
+  maxStreak: number;
+  lastPlayedDate: string | null;
+  totalHits: number;
+  totalTurns: number;
 }
 
 export interface AttemptedSlotBounds {
@@ -32,6 +48,8 @@ export interface TurnResolution {
 
 export interface GameSessionState {
   status: GameStatus;
+  variant: GameVariant;
+  dailyDate: string | null;
   mode: GameMode;
   difficulty: Difficulty;
   seed: string;
