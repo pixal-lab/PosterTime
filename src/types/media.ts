@@ -9,6 +9,8 @@ export interface MediaCard {
   year: number;
   posterUrl: string;
   genres: string[];
+  /** Demografías de anime normalizadas (ej. `Shonen`, `Seinen`, `Shoujo`, `Josei`). */
+  demographics?: string[];
   externalUrl: string;
 }
 

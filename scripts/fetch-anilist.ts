@@ -11,7 +11,7 @@ const OUTPUT_FILE = path.join(CACHE_DIR, 'anilist-raw.json');
 
 const ANILIST_GRAPHQL_URL = 'https://graphql.anilist.co';
 const PER_PAGE = 50;
-const MAX_PAGES = Number(process.env.ANILIST_MAX_PAGES ?? 30); // Top 1500 entradas TV antes de filtrar secuelas
+const MAX_PAGES = Number(process.env.ANILIST_MAX_PAGES ?? 90); // Top 4500 entradas TV (~3000 tras filtrar secuelas)
 const REQUEST_DELAY_MS = 750; // < 80 req/min (límite público AniList: 90 req/min)
 
 const QUERY = `
@@ -37,6 +37,9 @@ query FetchPopularTvAnime($page: Int!, $perPage: Int!) {
         large
       }
       genres
+      tags {
+        name
+      }
       popularity
       relations {
         edges {

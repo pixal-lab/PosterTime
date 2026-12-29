@@ -21,10 +21,11 @@ const CONFIG_DIR = path.resolve(__dirname, 'config');
 
 const MOVIES_POPULAR_LIMIT = 450;
 const MOVIES_POPULAR_MIN_VOTES = 3500;
-const MOVIES_EXTENDED_LIMIT = 1200;
+const MOVIES_EXTENDED_LIMIT = 5550;
+const MOVIES_EXTENDED_MIN_VOTES = 500;
 
 const ANIME_POPULAR_LIMIT = 400;
-const ANIME_EXTENDED_LIMIT = 600;
+const ANIME_EXTENDED_LIMIT = 2600;
 
 interface TmdbCachePayload {
   fetchedAt: string;
@@ -88,7 +89,11 @@ function main(): void {
     });
 
     const normalizedMovies = tmdbCache.movies
-      .map((m) => normalizeTmdbMovie(m, tmdbCache.genres))
+      .map((m) =>
+        normalizeTmdbMovie(m, tmdbCache.genres, {
+          minVoteCount: MOVIES_EXTENDED_MIN_VOTES,
+        }),
+      )
       .filter((item): item is ScoredMediaCard => item !== null);
 
     const partitioned = curateAndPartitionCatalog(normalizedMovies, {

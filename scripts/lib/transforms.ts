@@ -36,6 +36,7 @@ export interface RawAnilistMedia {
     large?: string | null;
   } | null;
   genres?: string[] | null;
+  tags?: Array<{ name?: string | null } | null> | null;
   popularity?: number | null;
   relations?: {
     edges?: Array<RawAnilistRelationEdge | null> | null;
@@ -53,6 +54,30 @@ export interface OverridesConfig {
 }
 
 export type ScoredMediaCard = MediaCard & { score: number };
+
+export const ANILIST_DEMOGRAPHIC_MAP: Record<string, string> = {
+  Shounen: 'Shonen',
+  Seinen: 'Seinen',
+  Shoujo: 'Shoujo',
+  Josei: 'Josei',
+  Kids: 'Kodomo',
+};
+
+export function extractAnimeDemographics(
+  tags?: Array<{ name?: string | null } | null> | null,
+): string[] {
+  if (!Array.isArray(tags)) return [];
+  const found = new Set<string>();
+  for (const tag of tags) {
+    const rawName = tag?.name?.trim();
+    if (!rawName) continue;
+    const mapped = ANILIST_DEMOGRAPHIC_MAP[rawName];
+    if (mapped) {
+      found.add(mapped);
+    }
+  }
+  return Array.from(found);
+}
 
 export const ANILIST_GENRE_MAP: Record<string, string> = {
   Action: 'Acción',
@@ -216,6 +241,8 @@ export function normalizeAnilistAnime(
     ),
   );
 
+  const demographics = extractAnimeDemographics(raw.tags);
+
   return {
     id: `anilist-${raw.id}`,
     title,
@@ -223,6 +250,7 @@ export function normalizeAnilistAnime(
     year,
     posterUrl,
     genres,
+    ...(demographics.length > 0 ? { demographics } : {}),
     externalUrl: `https://anilist.co/anime/${raw.id}`,
     score: raw.popularity ?? 0,
   };
@@ -241,6 +269,9 @@ function stripScore(item: ScoredMediaCard): MediaCard {
     year: item.year,
     posterUrl: item.posterUrl,
     genres: item.genres,
+    ...(item.demographics && item.demographics.length > 0
+      ? { demographics: item.demographics }
+      : {}),
     externalUrl: item.externalUrl,
   };
 }
@@ -273,6 +304,9 @@ export function isValidMediaCard(
   if (!isValidHttpsUrl(card.posterUrl)) return false;
   if (!isValidHttpsUrl(card.externalUrl)) return false;
   if (!Array.isArray(card.genres)) return false;
+  if (card.demographics !== undefined && !Array.isArray(card.demographics)) {
+    return false;
+  }
   return true;
 }
 

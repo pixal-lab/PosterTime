@@ -10,9 +10,9 @@ const CACHE_DIR = path.resolve(ROOT_DIR, 'data-cache');
 const OUTPUT_FILE = path.join(CACHE_DIR, 'tmdb-raw.json');
 
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
-const MIN_VOTE_COUNT = Number(process.env.TMDB_MIN_VOTES ?? 1500);
+const MIN_VOTE_COUNT = Number(process.env.TMDB_MIN_VOTES ?? 500);
 const MIN_RELEASE_DATE = process.env.TMDB_MIN_DATE ?? '1970-01-01';
-const MAX_PAGES = Number(process.env.TMDB_MAX_PAGES ?? 80); // ~1600 películas top
+const MAX_PAGES = Number(process.env.TMDB_MAX_PAGES ?? 300); // ~6000 películas top
 const REQUEST_DELAY_MS = 120;
 
 interface TmdbDiscoverResponse {
