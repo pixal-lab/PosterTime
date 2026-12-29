@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { MediaCard } from '@/types/media';
 import {
+  computeBestStreak,
   createGameSession,
   discardBrokenCurrentCard,
   formatShareResult,
@@ -164,33 +165,40 @@ describe('Máquina de estados de partida (gameSession)', () => {
     expect(recovered.score).toBe(state.score);
   });
 
-  it('genera texto para compartir con emojis y URL oficial sin filtrar títulos (cero spoilers)', () => {
+  it('calcula la mejor racha y genera un mensaje estructurado por bloques sin spoilers', () => {
+    expect(
+      computeBestStreak(['hit', 'hit', 'miss', 'hit', 'hit', 'hit', 'miss']),
+    ).toBe(3);
+
     let state = createGameSession(sampleCatalog, {
       mode: 'movies',
       difficulty: 'popular',
       initialLives: 3,
-      targetScore: 2,
+      targetScore: 6,
       seed: 'share-test',
     });
 
-    // 1 fallo + 2 aciertos
+    // 1 fallo + 6 aciertos (7 turnos -> se agrupan en 5 + 2 bloques)
     const c1 = state.currentCard!;
     state = placeCurrentCard(
       state,
       c1.year < state.timeline[0].year ? 1 : 0,
     );
 
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 6; i++) {
       const c = state.currentCard!;
       const idx = state.timeline.findIndex((item) => item.year >= c.year);
       state = placeCurrentCard(state, idx === -1 ? state.timeline.length : idx);
     }
 
     const shareText = formatShareResult(state);
-    expect(shareText).toContain('PosterTime 🎬 Películas (Populares)');
-    expect(shareText).toContain('2/2');
+    expect(shareText).toContain('🏆 PosterTime · ¡Línea Completada!');
+    expect(shareText).toContain('🎬 Películas (Populares)');
+    expect(shareText).toContain('🎯 Aciertos: 6/6');
     expect(shareText).toContain('❤️❤️🖤');
-    expect(shareText).toContain('🟥🟩🟩');
+    expect(shareText).toContain('🔥 Mejor racha: 6');
+    expect(shareText).toContain('📅');
+    expect(shareText).toContain('🟥🟩🟩🟩🟩 🟩🟩');
     expect(shareText).toContain('http://postertime.pahumada.cl/');
     expect(shareText).not.toContain('Secreto Película');
   });

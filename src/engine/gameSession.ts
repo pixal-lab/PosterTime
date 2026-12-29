@@ -157,14 +157,43 @@ export function discardBrokenCurrentCard(
 }
 
 /**
+ * Calcula la mayor racha de aciertos consecutivos dentro de una partida.
+ */
+export function computeBestStreak(
+  history: readonly ('hit' | 'miss')[],
+): number {
+  let current = 0;
+  let best = 0;
+  for (const outcome of history) {
+    if (outcome === 'hit') {
+      current += 1;
+      if (current > best) best = current;
+    } else {
+      current = 0;
+    }
+  }
+  return best;
+}
+
+/**
  * Genera el texto libre de spoilers para compartir resultados en chats o redes sociales.
  */
 export function formatShareResult(
   state: GameSessionState,
   siteUrl = DEFAULT_SITE_URL,
 ): string {
+  const isVictory = state.status === 'won';
+  const isPerfect =
+    isVictory && state.lives === state.maxLives && !state.history.includes('miss');
+
+  const headline = isPerfect
+    ? '🏆 PosterTime · ¡Partida Perfecta!'
+    : isVictory
+      ? '🏆 PosterTime · ¡Línea Completada!'
+      : '🎞️ PosterTime · Reto Cronológico';
+
   const modeLabel =
-    state.mode === 'movies' ? '🎬 Películas' : '📺 Anime TV';
+    state.mode === 'movies' ? '🎬 Películas' : '📺 Series de Anime';
   const difficultyLabel =
     state.difficulty === 'popular' ? 'Populares' : 'Todo';
 
@@ -172,16 +201,44 @@ export function formatShareResult(
     '❤️'.repeat(state.lives) +
     '🖤'.repeat(Math.max(0, state.maxLives - state.lives));
 
-  const track = state.history
-    .map((outcome) => (outcome === 'hit' ? '🟩' : '🟥'))
-    .join('');
+  const bestStreak = computeBestStreak(state.history);
+  const years = state.timeline.map((c) => c.year);
+  const minYear = Math.min(...years);
+  const maxYear = Math.max(...years);
+  const yearSpan =
+    years.length > 0
+      ? minYear === maxYear
+        ? `${minYear}`
+        : `${minYear}–${maxYear}`
+      : '';
+
+  // Agrupar bloques de 5 turnos para lectura limpia en WhatsApp, Discord y X
+  const symbols = state.history.map((outcome) =>
+    outcome === 'hit' ? '🟩' : '🟥',
+  );
+  const groupedChunks: string[] = [];
+  for (let i = 0; i < symbols.length; i += 5) {
+    groupedChunks.push(symbols.slice(i, i + 5).join(''));
+  }
+  const track = groupedChunks.join(' ');
+
+  const cta = isVictory
+    ? '¿Cuánto sabes de estrenos? Juega aquí:'
+    : '¿Puedes superar mi marca? Juega aquí:';
+
+  const statsLines = [
+    `🎯 Aciertos: ${state.score}/${state.targetScore}  ·  ${hearts}`,
+    yearSpan
+      ? `🔥 Mejor racha: ${bestStreak}  ·  📅 ${yearSpan}`
+      : `🔥 Mejor racha: ${bestStreak}`,
+  ].join('\n');
 
   return [
-    `PosterTime ${modeLabel} (${difficultyLabel})`,
-    `Puntaje: ${state.score}/${state.targetScore} | ${hearts}`,
+    `${headline}\n${modeLabel} (${difficultyLabel})`,
+    statsLines,
     track,
-    siteUrl,
+    `${cta}\n${siteUrl}`,
   ]
-    .filter((line) => line.length > 0)
-    .join('\n');
+    .filter((block) => block.trim().length > 0)
+    .join('\n\n');
 }
