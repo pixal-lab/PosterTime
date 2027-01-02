@@ -14,6 +14,7 @@ import {
   Timer,
   Trophy,
   Tv,
+  Users,
 } from 'lucide-react';
 import {
   countCustomSettings,
@@ -48,6 +49,7 @@ export interface StartScreenProps {
   onStart: () => void;
   onStartDaily: () => void;
   onStartTimed: (durationSeconds: TimedDurationSeconds) => void;
+  onOpenMultiplayer?: () => void;
   onOpenAbout: () => void;
 }
 
@@ -104,6 +106,7 @@ export function StartScreen({
   onStart,
   onStartDaily,
   onStartTimed,
+  onOpenMultiplayer,
   onOpenAbout,
 }: StartScreenProps) {
   const moviesTotalCount =
@@ -434,6 +437,31 @@ export function StartScreen({
               ))}
             </div>
           </div>
+
+          {/* Modo Multijugador Party */}
+          {onOpenMultiplayer && (
+            <button
+              type="button"
+              disabled={isLoading}
+              onClick={onOpenMultiplayer}
+              className="w-full flex items-center justify-between gap-3 rounded-2xl border border-fuchsia-500/40 bg-fuchsia-500/10 hover:bg-fuchsia-500/15 hover:border-fuchsia-400/70 disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2.5 text-left transition-all cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2.5 min-w-0">
+                <Users className="h-5 w-5 text-fuchsia-300 shrink-0" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-extrabold text-white leading-tight">
+                    Multijugador
+                  </span>
+                  <span className="block text-[11px] font-medium text-slate-400">
+                    Salas con amigos · turnos y robos
+                  </span>
+                </span>
+              </span>
+              <span className="rounded-full bg-fuchsia-500/20 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-fuchsia-200">
+                Party
+              </span>
+            </button>
+          )}
         </div>
       </div>
 

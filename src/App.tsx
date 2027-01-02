@@ -8,6 +8,16 @@ import {
   StartScreen,
   type DailyChallengeSummary,
 } from '@/components/StartScreen';
+import {
+  readRoomCodeFromUrl,
+  useMultiplayerRoom,
+} from '@/multiplayer/client';
+import {
+  MultiplayerModal,
+  PartyBoard,
+  PartyGameOverModal,
+  RoomLobby,
+} from '@/multiplayer/components';
 import { getDailyNumber, toLocalDateIso } from '@/engine/daily';
 import {
   DEFAULT_MATCH_SETTINGS,
@@ -80,6 +90,10 @@ export default function App({
   const [session, setSession] = useState<GameSessionState | null>(null);
   const [showAbout, setShowAbout] = useState(false);
   const [showConfig, setShowConfig] = useState(false);
+  const [showMultiplayerModal, setShowMultiplayerModal] = useState(
+    () => readRoomCodeFromUrl() !== null,
+  );
+  const mp = useMultiplayerRoom();
   const [settings, setSettings] = useState<MatchSettings>(() => ({
     ...DEFAULT_MATCH_SETTINGS,
     targetScore: targetScore ?? DEFAULT_MATCH_SETTINGS.targetScore,
@@ -290,6 +304,55 @@ export default function App({
     setSession((prev) => (prev ? discardBrokenCurrentCard(prev) : prev));
   }, []);
 
+  // Si hay una sala multijugador activa, delegar la vista a la capa Party
+  if (mp.snapshot) {
+    if (mp.snapshot.phase === 'lobby') {
+      return (
+        <RoomLobby
+          snapshot={mp.snapshot}
+          errorMessage={mp.lastError}
+          onUpdateConfig={mp.updateConfig}
+          onStartMatch={mp.startMatch}
+          onKickPlayer={mp.kickPlayer}
+          onLeave={() => {
+            mp.leaveRoom();
+            setShowMultiplayerModal(false);
+          }}
+        />
+      );
+    }
+
+    if (mp.snapshot.phase === 'game_over' && mp.gameOver) {
+      return (
+        <PartyGameOverModal
+          snapshot={mp.snapshot}
+          gameOver={mp.gameOver}
+          onRematch={mp.rematch}
+          onLeave={() => {
+            mp.leaveRoom();
+            setShowMultiplayerModal(false);
+          }}
+        />
+      );
+    }
+
+    return (
+      <PartyBoard
+        snapshot={mp.snapshot}
+        connectionStatus={mp.status}
+        lastResolution={mp.lastResolution}
+        errorMessage={mp.lastError}
+        onPlaceCard={mp.placeCard}
+        onSkipCard={mp.skipCard}
+        onSteal={mp.steal}
+        onLeave={() => {
+          mp.leaveRoom();
+          setShowMultiplayerModal(false);
+        }}
+      />
+    );
+  }
+
   if (!session) {
     if (showAbout) {
       return (
@@ -316,6 +379,10 @@ export default function App({
           onStartTimed={(duration) =>
             void startTimedGame(mode, difficulty, duration)
           }
+          onOpenMultiplayer={() => {
+            mp.clearError();
+            setShowMultiplayerModal(true);
+          }}
           onOpenAbout={() => setShowAbout(true)}
         />
         {showConfig && (
@@ -327,6 +394,29 @@ export default function App({
             isLoadingCatalog={isLoadingPreview}
             onChange={setSettings}
             onClose={() => setShowConfig(false)}
+          />
+        )}
+        {showMultiplayerModal && (
+          <MultiplayerModal
+            isBusy={
+              mp.isCreating ||
+              mp.status === 'connecting' ||
+              mp.status === 'reconnecting'
+            }
+            errorMessage={mp.lastError}
+            onCreateRoom={(nickname) => {
+              void mp.createRoom(nickname, {
+                category: mode,
+                difficulty,
+                filters: hasActiveFilters(settings.filters)
+                  ? settings.filters
+                  : null,
+              });
+            }}
+            onJoinRoom={(code, nickname, asSpectator) => {
+              mp.joinRoom(code, nickname, asSpectator);
+            }}
+            onClose={() => setShowMultiplayerModal(false)}
           />
         )}
       </>
