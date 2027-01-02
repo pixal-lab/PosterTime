@@ -132,7 +132,7 @@ export function StartScreen({
   const showcase = SHOWCASE_POSTERS[mode];
 
   return (
-    <div className="relative min-h-[100dvh] w-full overflow-x-hidden overflow-y-auto flex flex-col justify-between gap-3 bg-slate-950 px-4 py-3 sm:py-4">
+    <div className="relative h-full w-full overflow-hidden flex flex-col justify-between gap-1.5 sm:gap-3 bg-slate-950 px-3 sm:px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))]">
       {/* Iluminación ambiental de fondo */}
       <div
         aria-hidden="true"
@@ -147,7 +147,7 @@ export function StartScreen({
         {/* Vitrina visual en abanico de 3 pósteres */}
         <div
           aria-hidden="true"
-          className="relative flex items-center justify-center mb-3 sm:mb-4 h-24 sm:h-32 select-none"
+          className="relative flex items-center justify-center mb-1.5 sm:mb-4 h-20 sm:h-32 select-none"
         >
           {/* Carta izquierda con año */}
           <div className="w-16 sm:w-20 aspect-[2/3] rounded-xl border border-slate-700/80 bg-slate-900 shadow-xl overflow-hidden -rotate-12 -mr-4 opacity-85 transition-transform duration-300">
@@ -189,7 +189,7 @@ export function StartScreen({
         </div>
 
         {/* Marca y propuesta de valor directa */}
-        <div className="text-center mb-3 sm:mb-4">
+        <div className="text-center mb-2 sm:mb-4">
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
             Poster
             <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-amber-300 bg-clip-text text-transparent">
@@ -236,7 +236,7 @@ export function StartScreen({
         </div>
 
         {/* Panel comercial de selección y CTA */}
-        <div className="w-full rounded-3xl border border-slate-800/90 bg-slate-900/75 p-3.5 sm:p-4 shadow-2xl backdrop-blur-md space-y-2.5 sm:space-y-3">
+        <div className="w-full rounded-3xl border border-slate-800/90 bg-slate-900/75 p-3 sm:p-4 shadow-2xl backdrop-blur-md space-y-2 sm:space-y-3">
           {/* Tarjetas de modo */}
           <div className="grid grid-cols-2 gap-2.5">
             <button

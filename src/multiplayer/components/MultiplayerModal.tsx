@@ -49,7 +49,7 @@ export function MultiplayerModal({
       aria-labelledby="mp-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
     >
-      <div className="relative w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900 p-5 shadow-2xl">
+      <div className="relative w-full max-w-md max-h-[92dvh] flex flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 p-4 sm:p-5 shadow-2xl">
         <button
           type="button"
           onClick={onClose}
@@ -103,7 +103,7 @@ export function MultiplayerModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3.5">
+        <form onSubmit={handleSubmit} className="no-scrollbar flex-1 min-h-0 overflow-y-auto space-y-3">
           <div>
             <label
               htmlFor="mp-nickname"
