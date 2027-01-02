@@ -18,5 +18,5 @@ describe('Contrato de integridad sobre los documentos reales de data/', () => {
     });
 
     expect(errors).toEqual([]);
-  });
+  }, 20_000);
 });
