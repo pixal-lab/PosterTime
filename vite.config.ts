@@ -17,4 +17,10 @@ export default defineConfig({
       '@data': path.resolve(__dirname, './data'),
     },
   },
+  server: {
+    watch: {
+      // Evita que Vite recargue la página cuando `wrangler dev` escribe su SQLite local
+      ignored: ['**/.wrangler/**', '**/worker/**'],
+    },
+  },
 });

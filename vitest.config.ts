@@ -10,6 +10,7 @@ export default mergeConfig(
       include: [
         'src/**/*.{test,spec}.{ts,tsx}',
         'scripts/**/*.{test,spec}.ts',
+        'worker/**/*.{test,spec}.ts',
       ],
       coverage: {
         provider: 'v8',
