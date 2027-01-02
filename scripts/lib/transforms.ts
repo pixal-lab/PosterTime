@@ -43,16 +43,6 @@ export interface RawAnilistMedia {
   } | null;
 }
 
-export interface BlacklistConfig {
-  movies: string[];
-  anime: string[];
-}
-
-export interface OverridesConfig {
-  movies: Record<string, Partial<MediaCard>>;
-  anime: Record<string, Partial<MediaCard>>;
-}
-
 export type ScoredMediaCard = MediaCard & { score: number };
 
 export const ANILIST_DEMOGRAPHIC_MAP: Record<string, string> = {
@@ -256,11 +246,6 @@ export function normalizeAnilistAnime(
   };
 }
 
-function normalizeIdWithPrefix(rawId: string, prefix: 'tmdb' | 'anilist'): string {
-  const trimmed = rawId.trim();
-  return trimmed.startsWith(`${prefix}-`) ? trimmed : `${prefix}-${trimmed}`;
-}
-
 function stripScore(item: ScoredMediaCard): MediaCard {
   return {
     id: item.id,
@@ -312,8 +297,6 @@ export function isValidMediaCard(
 
 export interface PartitionOptions {
   prefix: 'tmdb' | 'anilist';
-  blacklist?: string[];
-  overrides?: Record<string, Partial<MediaCard>>;
   popularLimit: number;
   minPopularScore?: number;
   extendedLimit?: number;
@@ -325,30 +308,15 @@ export function curateAndPartitionCatalog(
 ): { popular: MediaCard[]; extended: MediaCard[] } {
   const {
     prefix,
-    blacklist = [],
-    overrides = {},
     popularLimit,
     minPopularScore,
     extendedLimit,
   } = options;
 
-  const blacklistSet = new Set(
-    blacklist
-      .filter((id) => Boolean(id && id.trim()))
-      .map((id) => normalizeIdWithPrefix(id, prefix)),
-  );
-
-  const normalizedOverrides = new Map<string, Partial<MediaCard>>();
-  for (const [rawKey, patch] of Object.entries(overrides)) {
-    if (rawKey.trim() && patch && typeof patch === 'object') {
-      normalizedOverrides.set(normalizeIdWithPrefix(rawKey, prefix), patch);
-    }
-  }
-
   // Deduplicar conservando la entrada con mayor score
   const deduped = new Map<string, ScoredMediaCard>();
   for (const item of items) {
-    if (!item?.id || blacklistSet.has(item.id)) continue;
+    if (!item?.id) continue;
     const existing = deduped.get(item.id);
     if (!existing || item.score > existing.score) {
       deduped.set(item.id, item);
@@ -357,18 +325,8 @@ export function curateAndPartitionCatalog(
 
   const curated: ScoredMediaCard[] = [];
   for (const item of deduped.values()) {
-    const patch = normalizedOverrides.get(item.id);
-    const merged: ScoredMediaCard = patch
-      ? {
-          ...item,
-          ...patch,
-          id: item.id, // Nunca permitir mutar el ID canónico por accidente
-          score: item.score,
-        }
-      : item;
-
-    if (isValidMediaCard(merged, prefix)) {
-      curated.push(merged);
+    if (isValidMediaCard(item, prefix)) {
+      curated.push(item);
     }
   }
 

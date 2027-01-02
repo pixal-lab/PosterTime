@@ -3,11 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { CatalogManifest, MediaCard } from '../src/types/media';
 import {
-  type BlacklistConfig,
   curateAndPartitionCatalog,
   normalizeAnilistAnime,
   normalizeTmdbMovie,
-  type OverridesConfig,
   type RawAnilistMedia,
   type RawTmdbMovie,
   type ScoredMediaCard,
@@ -17,7 +15,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const CACHE_DIR = path.resolve(ROOT_DIR, 'data-cache');
 const DATA_DIR = path.resolve(ROOT_DIR, 'data');
-const CONFIG_DIR = path.resolve(__dirname, 'config');
 
 const MOVIES_POPULAR_LIMIT = 450;
 const MOVIES_POPULAR_MIN_VOTES = 3500;
@@ -49,18 +46,10 @@ function writeJsonFile(filePath: string, data: unknown): void {
 }
 
 function main(): void {
-  const blacklist = readJsonFile<BlacklistConfig>(
-    path.join(CONFIG_DIR, 'blacklist.json'),
-    { movies: [], anime: [] },
-  );
-  const overrides = readJsonFile<OverridesConfig>(
-    path.join(CONFIG_DIR, 'overrides.json'),
-    { movies: {}, anime: {} },
-  );
   const existingManifest = readJsonFile<CatalogManifest>(
     path.join(DATA_DIR, 'manifest.json'),
     {
-      version: '0.1.0',
+      version: '1.0.0',
       generatedAt: new Date().toISOString(),
       counts: {
         movies: { popular: 0, extended: 0 },
@@ -98,8 +87,6 @@ function main(): void {
 
     const partitioned = curateAndPartitionCatalog(normalizedMovies, {
       prefix: 'tmdb',
-      blacklist: blacklist.movies,
-      overrides: overrides.movies,
       popularLimit: MOVIES_POPULAR_LIMIT,
       minPopularScore: MOVIES_POPULAR_MIN_VOTES,
       extendedLimit: MOVIES_EXTENDED_LIMIT,
@@ -143,8 +130,6 @@ function main(): void {
 
     const partitioned = curateAndPartitionCatalog(normalizedAnime, {
       prefix: 'anilist',
-      blacklist: blacklist.anime,
-      overrides: overrides.anime,
       popularLimit: ANIME_POPULAR_LIMIT,
       extendedLimit: ANIME_EXTENDED_LIMIT,
     });

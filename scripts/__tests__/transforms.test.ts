@@ -153,7 +153,7 @@ describe('Normalización de Películas (TMDB)', () => {
   });
 });
 
-describe('Curaduría (blacklist, overrides, deduplicación y particionado)', () => {
+describe('Curaduría (deduplicación y particionado)', () => {
   const sampleItems = [
     {
       id: 'tmdb-1',
@@ -208,25 +208,18 @@ describe('Curaduría (blacklist, overrides, deduplicación y particionado)', () 
     },
   ];
 
-  it('aplica blacklist (con o sin prefijo), overrides, deduplica y separa popular/extended', () => {
+  it('deduplica conservando mayor score y separa popular/extended', () => {
     const { popular, extended } = curateAndPartitionCatalog(sampleItems, {
       prefix: 'tmdb',
-      blacklist: ['2'], // Sin prefijo también debe coincidir con tmdb-2
-      overrides: {
-        'tmdb-3': { title: 'Título Corregido', year: 1995 },
-      },
       popularLimit: 2,
       minPopularScore: 3500,
     });
 
     expect(popular).toHaveLength(2);
-    expect(popular.map((c) => c.id)).toEqual(['tmdb-1', 'tmdb-3']);
-    expect(popular[1].title).toBe('Título Corregido');
-    expect(popular[1].year).toBe(1995);
+    expect(popular.map((c) => c.id)).toEqual(['tmdb-1', 'tmdb-2']);
     expect('score' in popular[0]).toBe(false);
 
-    expect(extended).toHaveLength(1);
-    expect(extended[0].id).toBe('tmdb-4');
+    expect(extended.map((c) => c.id)).toEqual(['tmdb-3', 'tmdb-4']);
   });
 });
 
@@ -244,7 +237,7 @@ describe('Validador de archivos de catálogo', () => {
 
     const errors = validateCatalogFiles({
       manifest: {
-        version: '0.1.0',
+        version: '1.0.0',
         generatedAt: '2026-12-29T00:00:00.000Z',
         counts: {
           movies: { popular: 99, extended: 1 },
