@@ -32,7 +32,7 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-Para usar el subdominio propio `api.postertime.pahumada.cl`:
+Para usar el subdominio propio `postertime-api.pahumada.cl` (1 nivel bajo `pahumada.cl`, cubierto por Universal SSL gratuito de Cloudflare):
 1. Descomenta el bloque `routes` en `worker/wrangler.toml`.
 2. Ejecuta `npx wrangler deploy`.
-3. Configura `VITE_MULTIPLAYER_WS_URL=wss://api.postertime.pahumada.cl` en el entorno de build del frontend.
+3. Configura `VITE_MULTIPLAYER_WS_URL=wss://postertime-api.pahumada.cl` en el entorno de build del frontend.

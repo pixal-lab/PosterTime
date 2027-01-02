@@ -5,7 +5,7 @@ workers_dev = false
 preview_urls = false
 
 routes = [
-  { pattern = "api.postertime.pahumada.cl", custom_domain = true }
+  { pattern = "postertime-api.pahumada.cl", custom_domain = true }
 ]
 
 [vars]
