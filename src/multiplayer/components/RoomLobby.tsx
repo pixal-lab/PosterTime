@@ -56,8 +56,9 @@ export function RoomLobby({
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-slate-950 text-white px-4 py-6 flex flex-col items-center">
-      <div className="w-full max-w-2xl space-y-4">
+    <div className="min-h-[100dvh] h-[100dvh] w-full bg-slate-950 text-white flex flex-col overflow-hidden">
+      <div className="flex-1 overflow-y-auto px-4 py-3 sm:py-6 flex flex-col items-center">
+      <div className="w-full max-w-2xl space-y-3 sm:space-y-4 pb-3">
         {/* Cabecera */}
         <div className="flex items-center justify-between gap-3">
           <button
@@ -84,7 +85,7 @@ export function RoomLobby({
         </div>
 
         {/* Lista de jugadores */}
-        <section className="rounded-3xl border border-slate-800 bg-slate-900/75 p-4 space-y-3">
+        <section className="rounded-3xl border border-slate-800 bg-slate-900/75 p-3 sm:p-4 space-y-2.5 sm:space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="inline-flex items-center gap-2 text-sm font-extrabold text-white">
               <Users className="h-4 w-4 text-fuchsia-400" />
@@ -98,11 +99,11 @@ export function RoomLobby({
             )}
           </div>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <ul className="grid grid-cols-2 gap-1.5 sm:gap-2">
             {snapshot.players.map((player) => (
               <li
                 key={player.id}
-                className={`flex items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 ${
+                className={`flex items-center justify-between gap-1.5 rounded-2xl border px-2.5 py-2 sm:px-3 sm:py-2.5 ${
                   player.id === snapshot.you.playerId
                     ? 'border-indigo-500/50 bg-indigo-500/10'
                     : 'border-slate-800 bg-slate-950/70'
@@ -141,7 +142,7 @@ export function RoomLobby({
         </section>
 
         {/* Configuración de la sala */}
-        <section className="rounded-3xl border border-slate-800 bg-slate-900/75 p-4 space-y-4">
+        <section className="rounded-3xl border border-slate-800 bg-slate-900/75 p-3 sm:p-4 space-y-3 sm:space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-white">
               Reglas de la partida
@@ -291,35 +292,41 @@ export function RoomLobby({
           </div>
         </section>
 
-        {errorMessage && (
-          <div
-            role="alert"
-            className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200 text-center"
-          >
-            {errorMessage}
-          </div>
-        )}
+      </div>
+      </div>
 
-        {/* Botón iniciar */}
-        {isHost ? (
-          <button
-            type="button"
-            disabled={!canStart}
-            onClick={onStartMatch}
-            className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-indigo-600 to-fuchsia-600 hover:from-fuchsia-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed px-6 py-3.5 text-base font-extrabold text-white shadow-xl transition-all cursor-pointer"
-          >
-            <Play className="h-5 w-5 fill-current" />
-            <span>
-              {canStart
-                ? 'Iniciar partida'
-                : `Esperando jugadores (${snapshot.players.length}/${MIN_ROOM_PLAYERS})`}
-            </span>
-          </button>
-        ) : (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-3 text-center text-xs font-medium text-slate-400">
-            Esperando a que el host inicie la partida…
-          </div>
-        )}
+      {/* Barra inferior fija: el botón de iniciar siempre queda visible en móvil */}
+      <div className="shrink-0 w-full border-t border-slate-800/90 bg-slate-950/95 backdrop-blur-md px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col items-center">
+        <div className="w-full max-w-2xl space-y-2">
+          {errorMessage && (
+            <div
+              role="alert"
+              className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs text-rose-200 text-center"
+            >
+              {errorMessage}
+            </div>
+          )}
+
+          {isHost ? (
+            <button
+              type="button"
+              disabled={!canStart}
+              onClick={onStartMatch}
+              className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-indigo-600 to-fuchsia-600 hover:from-fuchsia-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed px-6 py-3.5 text-base font-extrabold text-white shadow-xl transition-all cursor-pointer"
+            >
+              <Play className="h-5 w-5 fill-current" />
+              <span>
+                {canStart
+                  ? 'Iniciar partida'
+                  : `Esperando jugadores (${snapshot.players.length}/${MIN_ROOM_PLAYERS})`}
+              </span>
+            </button>
+          ) : (
+            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-3 text-center text-xs font-medium text-slate-400">
+              Esperando a que el host inicie la partida…
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
